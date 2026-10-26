@@ -1,0 +1,19 @@
+year,record_count,distinct_users,in_analysis_scope,notes
+1970,369886,310,false,Unix Epoch placeholder (1970-01-01 00:00:00 UTC)
+1991,8,6,false,Isolated sparse records
+2000,2,1,false,Isolated sparse records
+2004,1,1,false,Isolated sparse record
+2005,2479347,290,false,Partial initial ramp-up year (starts 2005-02-13)
+2006,4426017,441,true,First full calendar year in analysis scope
+2007,6571327,635,true,In analysis scope (2006-2017)
+2008,8241289,802,true,In analysis scope (2006-2017)
+2009,10332497,943,true,In analysis scope (2006-2017)
+2010,10916567,1034,true,In analysis scope (2006-2017)
+2011,11727926,1109,true,In analysis scope (2006-2017)
+2012,12584358,1197,true,In analysis scope (2006-2017)
+2013,13192011,1289,true,In analysis scope (2006-2017)
+2014,13976162,1402,true,In analysis scope (2006-2017)
+2015,14321830,1516,true,In analysis scope (2006-2017)
+2016,15599457,1612,true,In analysis scope (2006-2017)
+2017,16806432,1893,true,Final full calendar year in analysis scope
+2018,5369140,1987,false,Partial year (ends 2018-07-24 16:57:19 UTC)

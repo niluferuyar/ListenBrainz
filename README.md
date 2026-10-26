@@ -17,7 +17,8 @@ ListenBrainz/
 │   ├── 02_inactivity_gap_summary_stats.sql          # BigQuery SQL: Inactivity gap summary & exact percentiles (>= 1d)
 │   └── 03_users_inactive_90plus_days.sql            # BigQuery SQL: DDL for users_inactive_90plus_days table
 ├── data/
-│   ├── yearly_record_counts_2006_2017.csv           # Yearly record & distinct user counts (12 rows)
+│   ├── yearly_record_counts_full_1970_2018.csv      # Full dataset yearly record & user counts (1970–2018, 18 rows)
+│   ├── yearly_record_counts_2006_2017.csv           # Scoped yearly record & distinct user counts (2006–2017, 12 rows)
 │   ├── inactivity_gap_distribution_1_to_180d.csv    # Daily user & gap counts for inactive_days 1..180
 │   └── users_inactive_90plus_days.csv               # All 853 users who returned after >= 90 inactive days
 └── assets/
@@ -35,15 +36,19 @@ ListenBrainz/
 
 ## Executive Summary of Findings
 
-### Step 1: Dataset Scope (2006–2017)
-- Out of **146,914,257** total records in `listenbrainz1.listenbrainz.listen_analysis`, **138,695,873 records (94.41%)** across **2,039 distinct users** fall within the **2006–2017 (inclusive)** analysis window.
-- Annual listening volume grew steadily every year from **4.43M** listens in 2006 to **16.81M** listens in 2017.
-- Annual distinct active users grew more than **4.2x** (+329.3%), rising every consecutive year from **441** users in 2006 to **1,893** users in 2017.
-- Full details: [`docs/01_data_scope_and_record_counts.md`](docs/01_data_scope_and_record_counts.md)
+### Step 1: Dataset Scope & Justification for the `2006–2017` Window
+- **Full Unfiltered Dataset (`1970–2018`)**: The `listenbrainz1.listenbrainz.listen_analysis` table contains **146,914,257 total records** across **2,684 distinct users**, spanning from `1970-01-01 00:00:00 UTC` to `2018-07-24 16:57:19 UTC`.
+- **Why `1970–2005` and `2018` Are Excluded**:
+  1. **Unix Epoch Placeholders (`1970`)**: There are **369,886 records** (`310` users) timestamped at `1970-01-01 00:00:00 UTC` (time zero of Unix time, stored when a system converts a missing, invalid, or uninitialised `0` timestamp into a datetime). After `1970`, the data jumps directly to `1991`.
+  2. **Sparse Pre-2005 Outliers (`1991`, `2000`, `2004`)**: Only **8 records** exist in `1991`, **2 records** in `2000`, and **1 record** in `2004`.
+  3. **Early Ramp-Up (`2005–2008`)**: Rich, continuous data begins in `2005` (`2,479,347` records, `290` users, starting mid-February on `2005-02-13`), though `2005–2008` have significantly lower record counts than later years (`2006` is the first complete calendar year).
+  4. **Truncated Final Year (`2018`)**: `2018` has significantly fewer records (**5,369,140** across `1,987` users) because the dataset ends mid-year on `2018-07-24 16:57:19 UTC`.
+- **Resulting Scoped Dataset (`2006–2017` Inclusive)**: Selecting the 12 complete calendar years from **2006 to 2017** captures **138,695,873 records (94.41% of the entire table)** and **2,039 distinct users**, with annual listening volume growing every year from **4.43M** (2006) to **16.81M** (2017) and annual active users rising from **441** (2006) to **1,893** (2017).
+- Full details & Unix Epoch breakdown: [`docs/01_data_scope_and_record_counts.md`](docs/01_data_scope_and_record_counts.md)
 
-![ListenBrainz Yearly Listening Volume (2006–2017)](assets/figures/yearly_record_counts.svg)
+![ListenBrainz Yearly Listening Volume Across Full Dataset (1970–2018)](assets/figures/yearly_record_counts.svg)
 
-![ListenBrainz Yearly Distinct User Count (2006–2017)](assets/figures/yearly_distinct_users.svg)
+![ListenBrainz Yearly Distinct User Count Across Full Dataset (1970–2018)](assets/figures/yearly_distinct_users.svg)
 
 ---
 
