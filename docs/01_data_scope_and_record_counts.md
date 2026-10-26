@@ -1,6 +1,9 @@
 # Step 1: Dataset Scope, Yearly Listening Volume & Distinct Users
 
 ## 1. Full Unfiltered Dataset Overview (`1970–2018`)
+
+> **Historical & Platform Context**: This dataset captures digital music listening histories mirroring the macro-evolution of modern audio tracking. Beyond `1970` Unix Epoch placeholders (missing temporal data) and a few fragmented early records, the timeline expands into a continuous stream around **2005–2006**—when **Audioscrobbler** (the underlying tracking engine) merged into **Last.fm** to popularise automated web-scrobbling. The legacy timeline has since been preserved and archived via **ListenBrainz**, an open-source platform launched by **MetaBrainz** in **2015** that natively supports the original Audioscrobbler protocol to safeguard user data ownership.
+
 Before narrowing the analysis window, we profile the entire `listenbrainz1.listenbrainz.listen_analysis` BigQuery table:
 
 - **BigQuery Table**: `listenbrainz1.listenbrainz.listen_analysis` (Location: `US`)
@@ -83,10 +86,10 @@ Following the `1970` epoch-zero records, the dataset jumps to `1991` and contain
 - **2004**: `1` record (`1` distinct user)
 - No records exist in `1971–1990`, `1992–1999`, or `2001–2003`.
 
-### 3.3 Initial Ramp-Up in `2005` & Early Adoption Volume (`2005–2008`)
-- Meaningful, continuous listening data effectively starts in **2005** (`2,479,347` records across `290` users), beginning mid-February (`2005-02-13 10:15:05 UTC`).
-- Because `2005` is an incomplete initial launch/onboarding year with `290` users and `2.48M` listens, **2006** (`4,426,017` records, `441` users) represents the **first complete calendar year** (`2006-01-01` through `2006-12-31`).
-- Note that while **2005–2008** exhibit lower overall record counts (`2.48M` to `8.24M` listens/year) compared to the mature platform years (`2009–2017`, which exceed `10.33M` listens/year), starting the scope at `2006-01-01` captures the full 12-year continuous growth trajectory across complete calendar years.
+### 3.3 Historical Platform Inflection (`2005–2006`) & Early Adoption Volume (`2005–2008`)
+- **Macro-Evolution of Audio Scrobbling**: The dataset's expansion into a continuous stream between **2005 and 2006** directly reflects the history of digital music tracking—specifically the era when **Audioscrobbler** (the underlying tracking engine) merged into **Last.fm** to popularise automated web-scrobbling. These legacy histories were subsequently preserved and archived on **ListenBrainz** (launched by **MetaBrainz** in **2015** with native support for the original Audioscrobbler protocol).
+- **Why `2006` Is the Natural Starting Boundary**: Meaningful, continuous listening data begins mid-February **2005** (`2,479,347` records across `290` users, starting `2005-02-13 10:15:05 UTC`), making `2005` a partial initial launch/onboarding year. **2006** (`4,426,017` records, `441` users) is therefore the **first complete calendar year** (`2006-01-01` through `2006-12-31`) following the Audioscrobbler/Last.fm inflection.
+- Note that while **2005–2008** exhibit lower overall record counts (`2.48M` to `8.24M` listens/year) compared to mature platform years (`2009–2017`, which exceed `10.33M` listens/year), starting the scope at `2006-01-01` captures the full 12-year continuous growth trajectory across complete calendar years.
 
 ### 3.4 Truncated Partial Year in `2018` (`5,369,140` Records)
 - Although `2018` reaches `1,987` distinct users, its listening volume drops sharply to **5,369,140 records** (down from `16,806,432` in `2017`) because data collection in the table ends mid-year on **`2018-07-24 16:57:19 UTC`**.
