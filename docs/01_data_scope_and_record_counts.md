@@ -71,7 +71,7 @@ There are **369,886 records** (across `310` distinct users) from `1970` timestam
 > - `1` → `1970-01-01 00:00:01 UTC`
 > - `86400` → `1970-01-02 00:00:00 UTC`
 >
-> **Why are ~370,000 (`369,886`) ListenBrainz records showing this timestamp?**
+> **Why are 369,886  ListenBrainz records showing this timestamp?**
 > When a system has a missing, invalid, or uninitialised timestamp, it may store `0` instead of a valid timestamp. When that zero is converted into a datetime, it becomes `1970-01-01 00:00:00 UTC`. This is often called an **epoch-zero timestamp** or **Unix Epoch placeholder**.
 
 Because these `1970` timestamps represent missing/uninitialised metadata rather than real 1970 listening activity, retaining them in a sequential inactivity gap calculation (`LEAD(active_date) - active_date`) would fabricate artificial `35+ year` inactivity gaps between `1970` and a user's actual modern listening history.
