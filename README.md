@@ -39,7 +39,7 @@ ListenBrainz/
 ### Step 1: Dataset Scope & Justification for the `2006–2017` Window
 - **Full Unfiltered Dataset (`1970–2018`)**: The `listenbrainz1.listenbrainz.listen_analysis` table contains **146,914,257 total records** across **2,684 distinct users**, spanning from `1970-01-01 00:00:00 UTC` to `2018-07-24 16:57:19 UTC`.
 - **Why `1970–2005` and `2018` Are Excluded**:
-  1. **Unix Epoch Placeholders (`1970`)**: There are **369,886 records** (`310` users) timestamped at `1970-01-01 00:00:00 UTC` (time zero of Unix time, stored when a system converts a missing, invalid, or uninitialised `0` timestamp into a datetime). After `1970`, the data jumps directly to `1991`.
+  1. **Unix Epoch Placeholders (`1970`)**: There are **369,886 records** timestamped at `1970-01-01 00:00:00 UTC` (time zero of Unix time, stored when a system converts a missing, invalid, or uninitialised `0` timestamp into a datetime). After `1970`, the data jumps directly to `1991`.
   2. **Sparse Pre-2005 Outliers (`1991`, `2000`, `2004`)**: Only **8 records** exist in `1991`, **2 records** in `2000`, and **1 record** in `2004`.
   3. **Early Ramp-Up (`2005–2008`)**: Rich, continuous data begins in `2005` (`2,479,347` records, `290` users, starting mid-February on `2005-02-13`), though `2005–2008` have significantly lower record counts than later years (`2006` is the first complete calendar year).
   4. **Truncated Final Year (`2018`)**: `2018` has significantly fewer records (**5,369,140** across `1,987` users) because the dataset ends mid-year on `2018-07-24 16:57:19 UTC`.
