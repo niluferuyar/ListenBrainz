@@ -63,3 +63,69 @@ SELECT
   ROUND(100.0 * COUNTIF(inactive_days > 180) / COUNT(*), 2) AS pct_exceeding_180d
 FROM completed_gaps
 CROSS JOIN exact_percentiles p;
+
+-- =============================================================================
+-- Step 2B: Right-Censoring & Filtered User / Listening Activity Accounting
+-- Quantifies the 67 filtered users (25 single-day right-censored + 42 unbroken
+-- daily streak then right-censored) and their listening records (660,638 total).
+-- =============================================================================
+
+WITH scoped_listens AS (
+  SELECT
+    user_name,
+    listened_at,
+    DATE(listened_at) AS active_date
+  FROM `listenbrainz1.listenbrainz.listen_analysis`
+  WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
+    AND listened_at < TIMESTAMP('2018-01-01 00:00:00 UTC')
+    AND user_name IS NOT NULL
+),
+user_listen_counts AS (
+  SELECT
+    user_name,
+    COUNT(*) AS total_listens,
+    COUNT(DISTINCT active_date) AS active_days_count
+  FROM scoped_listens
+  GROUP BY user_name
+),
+active_days AS (
+  SELECT DISTINCT user_name, active_date
+  FROM scoped_listens
+),
+gaps AS (
+  SELECT
+    user_name,
+    active_date,
+    LEAD(active_date) OVER (PARTITION BY user_name ORDER BY active_date) AS next_active_date,
+    DATE_DIFF(
+      LEAD(active_date) OVER (PARTITION BY user_name ORDER BY active_date),
+      active_date,
+      DAY
+    ) - 1 AS inactive_days
+  FROM active_days
+),
+user_gap_summary AS (
+  SELECT
+    user_name,
+    COUNTIF(next_active_date IS NULL) AS right_censored_rows,
+    COUNTIF(next_active_date IS NOT NULL) AS total_completed_transitions,
+    COUNTIF(next_active_date IS NOT NULL AND inactive_days = 0) AS zero_day_transitions,
+    COUNTIF(next_active_date IS NOT NULL AND inactive_days >= 1) AS positive_completed_gaps
+  FROM gaps
+  GROUP BY user_name
+)
+SELECT
+  CASE
+    WHEN g.positive_completed_gaps >= 1 THEN '1. Included in Step 2 (>=1 completed inactivity gap of >=1 day)'
+    WHEN u.active_days_count = 1 THEN '2. Filtered: Single Active Day Only (purely right-censored, 0 transitions)'
+    WHEN g.total_completed_transitions >= 1 AND g.positive_completed_gaps = 0 THEN '3. Filtered: Consecutive Daily Streaks Only (inactive_days=0) then Right-Censored'
+  END AS user_category,
+  COUNT(*) AS user_count,
+  SUM(u.total_listens) AS total_listening_records,
+  SUM(u.active_days_count) AS total_active_days,
+  ROUND(AVG(u.total_listens), 2) AS avg_listens_per_user,
+  ROUND(AVG(u.active_days_count), 2) AS avg_active_days_per_user
+FROM user_listen_counts u
+JOIN user_gap_summary g USING (user_name)
+GROUP BY user_category
+ORDER BY user_category;

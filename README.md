@@ -55,13 +55,20 @@ ListenBrainz/
 ---
 
 ### Step 2: Completed Inactivity Gap Statistics (`inactive_days >= 1`)
-Multiple listens on the same UTC calendar day are collapsed into a single active day per user. Completed inactivity gaps between consecutive active days are measured as:
+Multiple listens on the same UTC calendar day are collapsed into a single active day per user (**2,765,823 total user-active days** across the **2,039** scoped users). Completed inactivity gaps between consecutive active days are measured as:
 
 ```sql
 inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
 ```
 
-Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions) represent continuous daily listening rather than inactivity, summary statistics are computed over **strictly positive completed inactivity gaps (`inactive_days >= 1`)**:
+#### Right-Censoring & Filtered User / Listening Activity Accounting (`2,039 → 1,972` Users)
+- **Active-Day Level Filtering**:
+  - **Right-Censored Final Active Days (`next_active_date IS NULL`)**: Every user's final observed active day in `2006–2017` (**2,039 active-day rows**, representing **169,473 listening records** or `0.12%` of scoped listens) has no subsequent return date in the window and is excluded as an open-ended right-censored observation.
+  - **Zero-Day Consecutive Transitions (`inactive_days = 0`)**: Back-to-back active days (**2,322,640 transitions**, or **84.04%** of non-censored transitions, representing **127,172,759 listening records**) reflect continuous daily listening rather than an inactivity break and are excluded.
+- **User-Level Filtering (`67` Users Filtered Out | `660,638` Listening Records)**:
+  - **25 Users (Single Active Day Only — Purely Right-Censored)**: Active on only 1 calendar day in `2006–2017` (`next_active_date IS NULL`, 0 transitions), accounting for **309 listening records** (`25` active days; avg `12.36` listens/user).
+  - **42 Users (Unbroken Consecutive Streak Then Right-Censored)**: Listened strictly on consecutive back-to-back days (`inactive_days = 0`) before their final right-censored day without ever completing a `>= 1` day break, accounting for **660,329 listening records** (`3,819` active days; avg `15,722.12` listens/user).
+  - **1,972 Included Users (`96.71%` of Scoped Users | `99.52%` of Scoped Listens)**: The remaining **1,972 users** (representing **138,035,235 total listening records** across **2,761,979 active days**) experienced at least one completed inactivity break (`inactive_days >= 1`), generating **441,144 strictly positive completed inactivity gaps**:
 
 | Metric | Value |
 | :--- | ---: |
