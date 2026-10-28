@@ -1,6 +1,6 @@
 # ListenBrainz Behavioral Churn & Inactivity Gap Analysis (2006–2017)
 
-Descriptive and percentile analysis of user listening activity in the `listenbrainz1.listenbrainz.listen_analysis` BigQuery dataset (**2006–2017 inclusive**) to establish an evidence-based behavioral churn threshold.
+Descriptive and percentile analysis of user listening activity in the ListenBrainz dataset (**2006–2017 inclusive**) to establish an evidence-based behavioral churn threshold.
 
 > **Dataset Background & Evolution of Audio Scrobbling**: This dataset captures digital music listening histories that mirror the macro-evolution of modern audio tracking. Aside from `1970` Unix Epoch placeholder entries (caused by missing temporal metadata) and a handful of fragmented early-2000s records, continuous data expands into a robust stream starting in **2005–2006**—the exact era when **Audioscrobbler** merged into **Last.fm** to popularise automated web-scrobbling. These legacy listening histories have since been preserved and archived on **ListenBrainz**, an open-source platform launched by the **MetaBrainz Foundation** in **2015** that natively supports the original Audioscrobbler protocol to safeguard user data ownership.
 
