@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Step 3: Returning Users After Extended Inactivity (>= 90 Days)
--- Creates table: listenbrainz1.listenbrainz.users_inactive_90plus_days
+-- Source Table:  listenbrainz1.listenbrainz.listen_analysis_main (2006–2017)
+-- Creates Table: listenbrainz1.listenbrainz.users_inactive_90plus_days
 -- =============================================================================
 
 CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.users_inactive_90plus_days` AS
@@ -8,10 +9,8 @@ WITH active_days AS (
   SELECT DISTINCT
     user_name,
     DATE(listened_at) AS active_date
-  FROM `listenbrainz1.listenbrainz.listen_analysis`
-  WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
-    AND listened_at < TIMESTAMP('2018-01-01 00:00:00 UTC')
-    AND user_name IS NOT NULL
+  FROM `listenbrainz1.listenbrainz.listen_analysis_main`
+  WHERE user_name IS NOT NULL
 ),
 gaps AS (
   SELECT

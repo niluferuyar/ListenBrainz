@@ -6,11 +6,11 @@
 
 Before narrowing the analysis window, we profile the entire `listenbrainz1.listenbrainz.listen_analysis` BigQuery table:
 
-- **BigQuery Table**: `listenbrainz1.listenbrainz.listen_analysis` (Location: `US`)
+- **Raw BigQuery Table**: `listenbrainz1.listenbrainz.listen_analysis` (Location: `US`)
 - **Total Unfiltered Records**: **146,914,257**
 - **Total Distinct Users (Unfiltered)**: **2,684**
 - **Full Observed Timestamp Range**: `1970-01-01 00:00:00 UTC` to `2018-07-24 16:57:19 UTC`
-- **Selected Analysis Scope (`2006–2017` Inclusive)**: **138,695,873 records** (**94.41%** of all records) across **2,039 distinct users**
+- **Scoped BigQuery Analysis Table (`2006–2017` Inclusive)**: `listenbrainz1.listenbrainz.listen_analysis_main` — **138,695,873 records** (**94.41%** of all records) across **2,039 distinct users** (`2006-01-01 00:01:59 UTC` to `2017-12-31 23:59:54 UTC`)
 
 | Column | Type | Description |
 | :--- | :--- | :--- |
@@ -97,7 +97,17 @@ Following the `1970` epoch-zero records, the dataset jumps to `1991` and contain
 
 ---
 
-## 4. Reproducible SQL Queries & Data Exports
+## 4. Scoped Table Creation (`listen_analysis_main`) & Reproducible SQL
+To ensure all downstream steps operate cleanly on the `2006–2017` (inclusive) scope, we materialise the filtered table `listenbrainz1.listenbrainz.listen_analysis_main`:
+
+```sql
+CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_main` AS
+SELECT *
+FROM `listenbrainz1.listenbrainz.listen_analysis`
+WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
+  AND listened_at < TIMESTAMP('2018-01-01 00:00:00 UTC');
+```
+
 - **SQL Script**: [`sql/01_yearly_record_counts.sql`](../sql/01_yearly_record_counts.sql)
 - **Full Dataset Yearly CSV (`1970–2018`)**: [`data/yearly_record_counts_full_1970_2018.csv`](../data/yearly_record_counts_full_1970_2018.csv)
 - **Scoped Dataset Yearly CSV (`2006–2017`)**: [`data/yearly_record_counts_2006_2017.csv`](../data/yearly_record_counts_2006_2017.csv)

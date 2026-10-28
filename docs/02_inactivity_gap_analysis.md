@@ -1,7 +1,7 @@
 # Step 2: Completed Inactivity Gap Analysis & Behavioral Churn Thresholding
 
 ## 1. Methodology & Definitions
-To establish an evidence-based behavioral churn threshold, we analyze completed inactivity gaps between consecutive active listening days for each user across **2006–2017**:
+To establish an evidence-based behavioral churn threshold, we query the scoped table `listenbrainz1.listenbrainz.listen_analysis_main` (**2006–2017 inclusive**, `138,695,873` records across `2,039` users) and analyze completed inactivity gaps between consecutive active listening days for each user:
 
 1. **Daily Aggregation**: Collapse multiple listens on the same UTC calendar day into a single active day per user (`active_date = DATE(listened_at)`).
 2. **Chronological Ordering & Gap Calculation**: Order each user's active days chronologically and compute the number of inactive calendar days between consecutive active days:
