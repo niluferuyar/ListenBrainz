@@ -129,3 +129,54 @@ FROM user_listen_counts u
 JOIN user_gap_summary g USING (user_name)
 GROUP BY user_category
 ORDER BY user_category;
+
+-- =============================================================================
+-- Step 2C: Active-Day Level Right-Censoring & Transition Breakdown
+-- Quantifies all 2,765,823 user-active days (138,695,873 listens) across:
+--   1. Right-Censored Final Active Day (next_active_date IS NULL): 2,039 rows
+--   2. Zero-Day Consecutive Transition (inactive_days = 0): 2,322,640 rows
+--   3. Completed Inactivity Gap (inactive_days >= 1): 441,144 rows
+-- =============================================================================
+
+WITH scoped_listens AS (
+  SELECT
+    user_name,
+    DATE(listened_at) AS active_date
+  FROM `listenbrainz1.listenbrainz.listen_analysis`
+  WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
+    AND listened_at < TIMESTAMP('2018-01-01 00:00:00 UTC')
+    AND user_name IS NOT NULL
+),
+active_days_with_listens AS (
+  SELECT
+    user_name,
+    active_date,
+    COUNT(*) AS listens_on_day
+  FROM scoped_listens
+  GROUP BY user_name, active_date
+),
+gaps AS (
+  SELECT
+    user_name,
+    active_date,
+    listens_on_day,
+    LEAD(active_date) OVER (PARTITION BY user_name ORDER BY active_date) AS next_active_date,
+    DATE_DIFF(
+      LEAD(active_date) OVER (PARTITION BY user_name ORDER BY active_date),
+      active_date,
+      DAY
+    ) - 1 AS inactive_days
+  FROM active_days_with_listens
+)
+SELECT
+  CASE
+    WHEN next_active_date IS NULL THEN 'Right-Censored Final Active Day (next_active_date IS NULL)'
+    WHEN inactive_days = 0 THEN 'Zero-Day Consecutive Transition (inactive_days = 0)'
+    WHEN inactive_days >= 1 THEN 'Completed Inactivity Gap (inactive_days >= 1)'
+  END AS active_day_type,
+  COUNT(*) AS active_day_rows,
+  COUNT(DISTINCT user_name) AS distinct_users,
+  SUM(listens_on_day) AS listening_records_on_those_days
+FROM gaps
+GROUP BY active_day_type
+ORDER BY active_day_type;
