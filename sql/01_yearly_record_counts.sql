@@ -2,8 +2,8 @@
 -- Step 1: Dataset Scope, Yearly Record Counts & Scoped Table Creation
 -- Project:      listenbrainz1
 -- Dataset:      listenbrainz
--- Raw Table:    listen_analysis      (146,914,257 rows | 1970–2018)
--- Scoped Table: listen_analysis_main (138,695,873 rows | 2006–2017 inclusive)
+-- Raw Table:    listen_analysis          (146,914,257 rows | 1970–2018)
+-- Scoped Table: listen_analysis_filtered (138,695,873 rows | 2006–2017 inclusive)
 -- =============================================================================
 
 -- 1A. Full Unfiltered Dataset Overview (1970-01-01 00:00:00 UTC to 2018-07-24 16:57:19 UTC)
@@ -32,7 +32,7 @@ FROM `listenbrainz1.listenbrainz.listen_analysis`
 WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
   AND listened_at < TIMESTAMP('2018-01-01 00:00:00 UTC');
 
--- 1D. Verify Scoped Analysis Table (listen_analysis_main) Yearly Breakdown
+-- 1D. Verify Scoped Analysis Table (listen_analysis_filtered) Yearly Breakdown
 SELECT
   EXTRACT(YEAR FROM listened_at) AS listen_year,
   COUNT(*) AS record_count,

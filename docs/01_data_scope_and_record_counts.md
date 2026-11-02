@@ -10,7 +10,7 @@ Before narrowing the analysis window, we profile the entire `listenbrainz1.liste
 - **Total Unfiltered Records**: **146,914,257**
 - **Total Distinct Users (Unfiltered)**: **2,684**
 - **Full Observed Timestamp Range**: `1970-01-01 00:00:00 UTC` to `2018-07-24 16:57:19 UTC`
-- **Scoped BigQuery Analysis Table (`2006–2017` Inclusive)**: `listenbrainz1.listenbrainz.listen_analysis_main` — **138,695,873 records** (**94.41%** of all records) across **2,039 distinct users** (`2006-01-01 00:01:59 UTC` to `2017-12-31 23:59:54 UTC`)
+- **Scoped BigQuery Analysis Table (`2006–2017` Inclusive)**: `listenbrainz1.listenbrainz.listen_analysis_filtered` — **138,695,873 records** (**94.41%** of all records) across **2,039 distinct users** (`2006-01-01 00:01:59 UTC` to `2017-12-31 23:59:54 UTC`)
 
 | Column | Type | Description |
 | :--- | :--- | :--- |
@@ -97,8 +97,8 @@ Following the `1970` epoch-zero records, the dataset jumps to `1991` and contain
 
 ---
 
-## 4. Scoped Table Creation (`listen_analysis_main`) & Reproducible SQL
-To ensure all downstream steps operate cleanly on the `2006–2017` (inclusive) scope, we materialise the filtered table `listenbrainz1.listenbrainz.listen_analysis_main`:
+## 4. Scoped Table Creation (`listen_analysis_filtered`) & Reproducible SQL
+To ensure all downstream steps operate cleanly on the `2006–2017` (inclusive) scope, we materialise the filtered table `listenbrainz1.listenbrainz.listen_analysis_filtered`:
 
 ```sql
 CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_filtered` AS

@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Step 2: Completed Inactivity Gap Summary & Percentile Statistics
--- Source Table: listenbrainz1.listenbrainz.listen_analysis_main (2006–2017)
+-- Source Table: listenbrainz1.listenbrainz.listen_analysis_filtered (2006–2017)
 -- Scope:        Strictly positive completed gaps (inactive_days >= 1)
 -- Note:         Back-to-back active days (inactive_days = 0) represent continuous
 --               daily engagement and are excluded so they do not skew inactivity stats.
@@ -11,8 +11,7 @@ WITH active_days AS (
   SELECT DISTINCT
     user_name,
     DATE(listened_at) AS active_date
-  FROM `listenbrainz1.listenbrainz.listen_analysis_main`
-  WHERE user_name IS NOT NULL
+  FROM `listenbrainz1.listenbrainz.listen_analysis_filtered`
 ),
 gaps AS (
   -- 2. Order active days chronologically and measure inactive_days between consecutive active days
@@ -74,8 +73,7 @@ WITH scoped_listens AS (
     user_name,
     listened_at,
     DATE(listened_at) AS active_date
-  FROM `listenbrainz1.listenbrainz.listen_analysis_main`
-  WHERE user_name IS NOT NULL
+  FROM `listenbrainz1.listenbrainz.listen_analysis_filtered`
 ),
 user_listen_counts AS (
   SELECT
@@ -139,8 +137,7 @@ WITH scoped_listens AS (
   SELECT
     user_name,
     DATE(listened_at) AS active_date
-  FROM `listenbrainz1.listenbrainz.listen_analysis_main`
-  WHERE user_name IS NOT NULL
+  FROM `listenbrainz1.listenbrainz.listen_analysis_filtered`
 ),
 active_days_with_listens AS (
   SELECT
