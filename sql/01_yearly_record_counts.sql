@@ -26,7 +26,7 @@ GROUP BY listen_year
 ORDER BY listen_year ASC;
 
 -- 1C. Create Scoped Analysis Table (2006–2017 Inclusive; 2018 Exclusive)
-CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_main` AS
+CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_filtered` AS
 SELECT *
 FROM `listenbrainz1.listenbrainz.listen_analysis`
 WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
