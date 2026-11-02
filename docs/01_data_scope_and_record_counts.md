@@ -101,7 +101,7 @@ Following the `1970` epoch-zero records, the dataset jumps to `1991` and contain
 To ensure all downstream steps operate cleanly on the `2006–2017` (inclusive) scope, we materialise the filtered table `listenbrainz1.listenbrainz.listen_analysis_main`:
 
 ```sql
-CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_main` AS
+CREATE OR REPLACE TABLE `listenbrainz1.listenbrainz.listen_analysis_filtered` AS
 SELECT *
 FROM `listenbrainz1.listenbrainz.listen_analysis`
 WHERE listened_at >= TIMESTAMP('2006-01-01 00:00:00 UTC')
