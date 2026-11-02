@@ -37,6 +37,6 @@ SELECT
   EXTRACT(YEAR FROM listened_at) AS listen_year,
   COUNT(*) AS record_count,
   COUNT(DISTINCT user_name) AS distinct_users
-FROM `listenbrainz1.listenbrainz.listen_analysis_main`
+FROM `listenbrainz1.listenbrainz.listen_analysis_filtered`
 GROUP BY listen_year
 ORDER BY listen_year ASC;
