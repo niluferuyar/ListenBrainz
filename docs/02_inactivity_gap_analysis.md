@@ -15,30 +15,27 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 
 ---
 
-## 2. Summary & Percentile Statistics (`inactive_days >= 1`): Pooled vs. Per-User Comparison
+## 2. Per-User Aggregated Summary & Percentile Statistics (`inactive_days >= 1`)
 
-Pooling all **441,144** completed gaps into a single distribution weights frequent listeners (who accumulate hundreds of short 1–2 day gaps) much more heavily than users with fewer gaps. To prevent high-frequency listeners from dominating the summary metrics, we compute `mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, `max`, and threshold percentages **for each user individually first (`N = 1,972`)** and then aggregate across all users side-by-side with the pooled event-level statistics:
+> **Why Per-User Statistics Are Calculated First**: In order to avoid heavy listeners biasing the statistics (since frequent daily listeners generate hundreds of short 1–2 day breaks), summary statistics (`mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, `max`, and threshold rates) are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users**.
+>
+> **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day inactivity gap (`441,144` total gaps).
 
-| Metric (`inactive_days >= 1`) | Pooled Event-Level *(All 441,144 Gaps Pooled)* | Per-User Level: **Mean Across Users** *(Equal Weight per User, N = 1,972)* | Per-User Level: **Median Across Users** *(Typical User, N = 1,972)* |
-| :--- | ---: | ---: | ---: |
-| **Sample Size / Gaps per User** | **441,144** total gaps | **223.70** gaps / user | **182.00** gaps / user |
-| **Mean (`inactive_days`)** | **4.71** days | **11.76** days | **3.29** days |
-| **Standard Deviation (`inactive_days`)** | **35.17** days | **30.61** days | **6.53** days |
-| **Median (`P50`)** | **2.00** days | **3.85** days | **1.00** day |
-| **`P75` Percentile** | **3.00** days | **8.58** days | **3.00** days |
-| **`P90` Percentile** | **6.00** days | **20.29** days | **5.00** days |
-| **`P95` Percentile** | **11.00** days | **34.00** days | **8.67** days |
-| **`P99` Percentile** | **43.00** days | **94.40** days | **22.38** days |
-| **Max Completed Gap (`max`)** | **3,979** days *(global max)* | **234.52** days *(mean user max)* | **60.00** days *(median user max)* |
-| **Gaps > 30 Days** | **1.46%** *(6,439 gaps)* | **3.01%** *(mean user % > 30d)* | **64.35%** of users had `>= 1` gap `> 30d` |
-| **Gaps > 60 Days** | **0.70%** *(3,106 gaps)* | **1.79%** *(mean user % > 60d)* | **49.95%** of users had `>= 1` gap `> 60d` |
-| **Gaps > 90 Days** | **0.47%** *(2,092 gaps)* | **1.42%** *(mean user % > 90d)* | **43.00%** of users had `>= 1` gap `> 90d` |
-| **Gaps > 180 Days** | **0.23%** *(1,029 gaps)* | **0.91%** *(mean user % > 180d)* | **30.88%** of users had `>= 1` gap `> 180d` |
-
-### Key Takeaways from the Side-by-Side Comparison
-- **Why Pooled Stats Understate Inactivity Length**: Because the average user has `223.7` gaps (and heavy daily listeners have `500–1,500+` short 1–2 day gaps), pooling all events pulls the overall mean down to **4.71 days** and `P95` down to **11 days**.
-- **Equal-Weighted User Averages Are 2.5x–3x Higher**: When each user's personal distribution is calculated first and averaged equally across all `1,972` users, the mean of user means rises to **11.76 days**, the mean of user `P90` rises from **6.00 to 20.29 days**, the mean of user `P95` triples from **11.00 to 34.00 days**, and the mean of user `P99` more than doubles from **43.00 to 94.40 days**.
-- **Median User Max Gap Is Exactly 60 Days**: Half of all returning users (`Median Across Users` of `max`) experienced a maximum completed inactivity break of **60 days or longer** before returning.
+| Metric (`inactive_days >= 1`, `N = 1,972` Users) | Mean Across Users *(Equal Weight per User)* | Median Across Users *(Typical User)* |
+| :--- | ---: | ---: |
+| **Completed Gaps per User (`inactive_days >= 1`)** | **223.70** gaps / user *(441,144 total)* | **182.00** gaps / user |
+| **Mean (`inactive_days`)** | **11.76** days | **3.29** days |
+| **Standard Deviation (`inactive_days`)** | **30.61** days | **6.53** days |
+| **Median (`P50`)** | **3.85** days | **1.00** day |
+| **`P75` Percentile** | **8.58** days | **3.00** days |
+| **`P90` Percentile** | **20.29** days | **5.00** days |
+| **`P95` Percentile** | **34.00** days | **8.67** days |
+| **`P99` Percentile** | **94.40** days | **22.38** days |
+| **Max Completed Gap (`max`)** | **234.52** days | **60.00** days |
+| **Gaps > 30 Days** | **3.01%** *(mean user % > 30d)* | **64.35%** of users had `>= 1` gap `> 30d` |
+| **Gaps > 60 Days** | **1.79%** *(mean user % > 60d)* | **49.95%** of users had `>= 1` gap `> 60d` |
+| **Gaps > 90 Days** | **1.42%** *(mean user % > 90d)* | **43.00%** of users had `>= 1` gap `> 90d` |
+| **Gaps > 180 Days** | **0.91%** *(mean user % > 180d)* | **30.88%** of users had `>= 1` gap `> 180d` |
 
 ---
 
