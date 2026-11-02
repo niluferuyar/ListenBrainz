@@ -1,10 +1,10 @@
 -- =============================================================================
 -- Step 2: Per-User Aggregated Inactivity Gap Summary & Percentile Statistics
 -- Source Table: listenbrainz1.listenbrainz.listen_analysis_filtered (2006–2017)
--- Methodology:  To avoid heavy listeners biasing the statistics, summary stats
---               (mean, stddev, P50, P75, P90, P95, P99, max, and >Xd rates) are
---               first calculated for each user individually (N = 1,972 users)
---               and then aggregated across all users.
+-- Methodology:  To avoid heavy listeners and extreme outliers biasing the stats,
+--               summary stats (mean, stddev, P50, P75, P90, P95, P99, and max)
+--               are first calculated for each user individually (N = 1,972 users)
+--               and then aggregated across all users via the median.
 -- =============================================================================
 
 WITH active_days AS (
@@ -55,10 +55,6 @@ per_user_stats AS (
     MAX(p.user_p90) AS user_p90,
     MAX(p.user_p95) AS user_p95,
     MAX(p.user_p99) AS user_p99,
-    100.0 * COUNTIF(g.inactive_days > 30) / COUNT(*) AS user_pct_gt_30d,
-    100.0 * COUNTIF(g.inactive_days > 60) / COUNT(*) AS user_pct_gt_60d,
-    100.0 * COUNTIF(g.inactive_days > 90) / COUNT(*) AS user_pct_gt_90d,
-    100.0 * COUNTIF(g.inactive_days > 180) / COUNT(*) AS user_pct_gt_180d,
     IF(COUNTIF(g.inactive_days > 30) > 0, 1, 0) AS has_gap_gt_30d,
     IF(COUNTIF(g.inactive_days > 60) > 0, 1, 0) AS has_gap_gt_60d,
     IF(COUNTIF(g.inactive_days > 90) > 0, 1, 0) AS has_gap_gt_90d,
@@ -83,16 +79,7 @@ median_of_user_stats AS (
 SELECT
   COUNT(*) AS distinct_users,
   SUM(user_gap_count) AS total_completed_gaps,
-  ROUND(AVG(user_gap_count), 2) AS avg_gaps_per_user,
   ROUND(MAX(m.med_user_gap_count), 2) AS median_gaps_per_user,
-  ROUND(AVG(user_mean), 2) AS mean_of_user_means,
-  ROUND(AVG(user_stddev), 2) AS mean_of_user_stddevs,
-  ROUND(AVG(user_p50), 2) AS mean_of_user_p50,
-  ROUND(AVG(user_p75), 2) AS mean_of_user_p75,
-  ROUND(AVG(user_p90), 2) AS mean_of_user_p90,
-  ROUND(AVG(user_p95), 2) AS mean_of_user_p95,
-  ROUND(AVG(user_p99), 2) AS mean_of_user_p99,
-  ROUND(AVG(user_max), 2) AS mean_of_user_max,
   ROUND(MAX(m.med_user_mean), 2) AS median_of_user_means,
   ROUND(MAX(m.med_user_stddev), 2) AS median_of_user_stddevs,
   ROUND(MAX(m.med_user_p50), 2) AS median_of_user_p50,
@@ -101,10 +88,6 @@ SELECT
   ROUND(MAX(m.med_user_p95), 2) AS median_of_user_p95,
   ROUND(MAX(m.med_user_p99), 2) AS median_of_user_p99,
   ROUND(MAX(m.med_user_max), 2) AS median_of_user_max,
-  ROUND(AVG(user_pct_gt_30d), 2) AS mean_user_pct_gt_30d,
-  ROUND(AVG(user_pct_gt_60d), 2) AS mean_user_pct_gt_60d,
-  ROUND(AVG(user_pct_gt_90d), 2) AS mean_user_pct_gt_90d,
-  ROUND(AVG(user_pct_gt_180d), 2) AS mean_user_pct_gt_180d,
   ROUND(100.0 * AVG(has_gap_gt_30d), 2) AS pct_users_with_gap_gt_30d,
   ROUND(100.0 * AVG(has_gap_gt_60d), 2) AS pct_users_with_gap_gt_60d,
   ROUND(100.0 * AVG(has_gap_gt_90d), 2) AS pct_users_with_gap_gt_90d,
