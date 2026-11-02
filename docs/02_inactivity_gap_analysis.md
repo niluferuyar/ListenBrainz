@@ -8,32 +8,10 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
    ```sql
    inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
    ```
-3. **Completed Gaps Only (`next_active_date IS NOT NULL`)**: Exclude right-censored trailing periods after a user's final observed active day.
+3. **Completed Gaps Only (`next_active_date IS NOT NULL`)**: Include only transitions between two observed active days.
 4. **Exclusion of Zero-Day Transitions (`inactive_days >= 1`)**:
    - Back-to-back active listening days yield `inactive_days = 0` (**2,322,640** transitions, or **84.04%** of all consecutive active-day pairs).
    - Because listening on consecutive calendar days represents continuous daily engagement rather than an inactivity break—and heavily zero-inflates percentile statistics—all descriptive statistics below are computed strictly over **true inactivity breaks (`inactive_days >= 1`)**.
-
-### 1.1 Right-Censoring & Filtered User / Listening Activity Accounting (`2,039 → 1,972` Users)
-In survival and behavioral churn analysis, a user's **final observed active day** in the `2006–2017` window has no subsequent return date (`next_active_date IS NULL`). Because we only know the user remained inactive *at least* until the end of the observation window—not when (or if) a future return occurred—that trailing open-ended period is **right-censored** and must be excluded from completed gap distributions.
-
-#### A. Active-Day & Listening Record Breakdown (`2,765,823` Total Active Days | `138,695,873` Listens)
-| Active-Day Transition Category | Active-Day Rows | Distinct Users | Listening Records on Those Days | % of Scoped Listens | Status in Step 2 |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| **Right-Censored Final Active Day (`next_active_date IS NULL`)** | **2,039** | **2,039** | **169,473** | **0.12%** | **Excluded** *(open-ended trailing period)* |
-| **Zero-Day Consecutive Transition (`inactive_days = 0`)** | **2,322,640** | **2,004** | **127,172,759** | **91.69%** | **Excluded** *(continuous daily streak, not a break)* |
-| **Completed Inactivity Gap (`inactive_days >= 1`)** | **441,144** | **1,972** | **11,353,641** | **8.19%** | **Included** *(strictly positive completed breaks)* |
-| **Total Scoped Dataset (`2006–2017`)** | **2,765,823** | **2,039** | **138,695,873** | **100.00%** | — |
-
-#### B. User-Level Filtering: Why `67` Users (`2,039 → 1,972`) Were Filtered Out
-Filtering out right-censored final days (`next_active_date IS NULL`) and zero-day consecutive transitions (`inactive_days = 0`) removes **67 distinct users** (**3.29%** of the `2,039` scoped users), accounting for **660,638 total listening records** (**0.48%** of scoped listening activity) across **3,844 active days**:
-
-| User Cohort (`2006–2017`) | Distinct Users | Total Listening Records | % of Scoped Listens | Total Active Days | Mean Listens / User | Mean Active Days / User | Explanation |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **1. Filtered: Single Active Day Only (Purely Right-Censored)** | **25** | **309** | **<0.01%** | **25** | 12.36 | 1.00 | Active on only 1 calendar day (`next_active_date IS NULL`); 0 completed transitions |
-| **2. Filtered: Unbroken Daily Streak Then Right-Censored** | **42** | **660,329** | **0.48%** | **3,819** | 15,722.12 | 90.93 | Active only on consecutive back-to-back days (`inactive_days = 0`) before permanent right-censoring; 0 breaks of `>= 1` day |
-| **Subtotal — All Filtered Users (`1 + 2`)** | **67** | **660,638** | **0.48%** | **3,844** | **9,860.27** | **57.37** | **Zero completed inactivity gaps (`inactive_days >= 1`)** |
-| **3. Included Users (`>= 1` Completed Gap of `>= 1` Day)** | **1,972** | **138,035,235** | **99.52%** | **2,761,979** | **69,997.58** | **1,400.60** | **Contribute all 441,144 completed inactivity gaps (`inactive_days >= 1`)** |
-| **Total Scoped Users (`2006–2017`)** | **2,039** | **138,695,873** | **100.00%** | **2,765,823** | **68,021.52** | **1,356.46** | **Full `2006–2017` user base** |
 
 ---
 
