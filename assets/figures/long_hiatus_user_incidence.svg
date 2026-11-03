@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
   <defs>
     <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.92"/>
       <stop offset="100%" stop-color="#d97706" stop-opacity="0.72"/>
     </linearGradient>
   </defs>
-  <rect width="960" height="480" rx="12" fill="#1e1e22"/>
+  <rect width="100%" height="100%" rx="12" fill="#1e1e22"/>
   <text x="78" y="34" fill="#f4f4f5" font-size="18" font-weight="600">Users Experiencing Extended Inactivity Hiatuses Before Returning (2006–2017)</text>
   <text x="78" y="55" fill="#a1a1aa" font-size="13">Percentage &amp; Count of Active Users (N = 1,972) with &gt;= 1 Completed Gap Exceeding Candidate Thresholds (Median User Max = 60.00d)</text>
   <line x1="78" y1="400.0" x2="918" y2="400.0" stroke="#2d2d33" stroke-width="1"/>
