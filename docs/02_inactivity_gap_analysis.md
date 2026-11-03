@@ -17,47 +17,56 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 
 ---
 
-## 2. Per-User Aggregated Summary & Percentile Statistics (`inactive_days >= 1`)
+## 2. Per-User Aggregated Inactivity Statistics (`inactive_days >= 1`, `N = 1,972` Users)
 
-> **Why Per-User Statistics Are Calculated First**: In order to avoid heavy listeners and extreme outlier users biasing the statistics (since frequent daily listeners generate hundreds of short 1–2 day breaks, while rare returners can have multi-year gaps), summary statistics (`mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, and `max`) are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**.
+> **Why Per-User Statistics Are Calculated First**: In order to avoid heavy listeners and extreme outlier users biasing the statistics (since frequent daily listeners generate hundreds of short 1–2 day breaks, while rare returners can have multi-year gaps), percentiles (`P50`, `P75`, `P90`, `P95`, `P99`) and maximum gap lengths are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**.
 >
 > **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day completed inactivity gap.
 
-| Metric (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* |
+Because **day-to-day habitual listening rhythm** (what fraction of a user's gaps resolve within `X` days) and **multi-year hiatus incidence** (what percentage of users ever experience at least one extended break `> X` days over `2006–2017`) measure two distinct behavioral dimensions, we separate them into two dedicated tables and charts below.
+
+---
+
+### 2.1 Habitual Listening Rhythm — Per-User Median Percentiles & CDF (`0%` to `100%`)
+Computing each percentile (`P50`, `P75`, `P90`, `P95`, `P99`) within each user's completed gaps first—and taking the **median across all `1,972` users**—cleanly isolates true habitual rhythm from one-off multi-month outliers:
+- **50% (`P50`)** of a typical user's completed breaks last **1.00 day**.
+- **75% (`P75`)** resolve within **3.00 days**.
+- **90% (`P90`)** resolve within **5.00 days**.
+- **95% (`P95`)** resolve within **8.67 days**.
+- **99% (`P99`)** resolve within **22.38 days** (~3 weeks).
+
+| Habitual Rhythm Percentile (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* |
 | :--- | ---: |
-| **Mean (`inactive_days`)** | **3.29** days |
-| **Standard Deviation (`inactive_days`)** | **6.53** days |
-| **Median (`P50`)** | **1.00** day |
-| **`P75` Percentile** | **3.00** days |
-| **`P90` Percentile** | **5.00** days |
-| **`P95` Percentile** | **8.67** days |
-| **`P99` Percentile** | **22.38** days |
-| **Median of User Max Gaps (`user_max`)** | **60.00** days |
+| **Median (`P50`)** — 50% of a user's gaps are `<=` | **1.00** day |
+| **`P75` Percentile** — 75% of a user's gaps are `<=` | **3.00** days |
+| **`P90` Percentile** — 90% of a user's gaps are `<=` | **5.00** days |
+| **`P95` Percentile** — 95% of a user's gaps are `<=` | **8.67** days |
+| **`P99` Percentile** — 99% of a user's gaps are `<=` | **22.38** days |
+
+![Cumulative Distribution Function (CDF) of Per-User Inactivity Gaps](../assets/figures/inactivity_gap_cdf.svg)
+
+---
+
+### 2.2 Long Hiatus & Extended Break Incidence Across Users
+While **99%** of a typical user's gaps are **22.38 days or shorter**, a typical user's **single longest completed break (`user_max`, the 100th percentile of their personal gap distribution)** has a median of **60.00 days** across the `1,972` users. Consequently, over the 12-year observation window (`2006–2017`), a large proportion of users take at least one extended break (`> 30d`, `> 60d`, `> 90d`, or `> 180d`) and subsequently return:
+
+| Long Hiatus / Extended Break Metric (`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
+| :--- | ---: |
+| **Users with `>= 1` Completed Gap `> 30` Days** | **64.35%** *(1,269 users)* |
+| **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
+| **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
+| **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
+| **Median of User Max Completed Gaps (`user_max`)** | **60.00** days |
 | **Max Completed Gap Among All Users (`global_max`)** | **3,979** days |
-| **Users with `>= 1` Gap `> 30` Days** | **64.35%** *(1,269 users)* |
-| **Users with `>= 1` Gap `> 60` Days** | **49.95%** *(985 users)* |
-| **Users with `>= 1` Gap `> 90` Days** | **43.00%** *(848 users)* |
-| **Users with `>= 1` Gap `> 180` Days** | **30.88%** *(609 users)* |
+
+![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
+
+> **Interactive Widget**: Open [`assets/interactive/inactivity_gaps_chart.html`](../assets/interactive/inactivity_gaps_chart.html) in any browser to switch interactively between the **Habitual Rhythm CDF (0%–100%)** and the **Long Hiatus User Incidence Bar Chart**.
 
 ---
 
-## 3. Distribution Visualizations (1 to 180 Days)
-
-### 3.1 Linear Scale (1–180 Days, Distinct User Count)
-![Completed Inactivity Gap Distribution — Linear Scale](../assets/figures/inactivity_gap_distribution_linear.svg)
-
-### 3.2 Log10 Scale (1–180 Days, Distinct User Count)
-![Completed Inactivity Gap Distribution — Log10 Scale](../assets/figures/inactivity_gap_distribution_log.svg)
-
-### 3.3 Zoomed Tail View (30–180 Days, Distinct User Count)
-![Completed Inactivity Gap Distribution — 30 to 180 Day Tail](../assets/figures/inactivity_gap_distribution_tail.svg)
-
-> **Interactive Widget**: Open [`assets/interactive/inactivity_gaps_chart.html`](../assets/interactive/inactivity_gaps_chart.html) in any browser to toggle scales dynamically and inspect day-by-day hover tooltips.
-
----
-
-## 4. User-Level Return Behavior Across Candidate Churn Windows
-While long breaks represent a small percentage of total gap events (**1.46%** exceed 30 days), over a 12-year observation window many users take at least one extended break and return:
+## 3. User-Level Return Behavior Across Candidate Churn Windows
+To complement the cumulative hiatus incidence above (`> 30d`, `> 60d`, `> 90d`, `> 180d`), the table below breaks down user return counts and total completed gap occurrences across specific candidate inactivity windows:
 
 | Inactivity Window (`inactive_days`) | Distinct Users Returning | % of Active User Base (N = 1,972) | Completed Gaps |
 | :--- | ---: | ---: | ---: |
@@ -72,6 +81,6 @@ While long breaks represent a small percentage of total gap events (**1.46%** ex
 
 ---
 
-## 5. Reproducible SQL Queries
-- Summary & Percentile Statistics: [`sql/02_inactivity_gap_summary_stats.sql`](../sql/02_inactivity_gap_summary_stats.sql)
+## 4. Reproducible SQL Queries
+- Per-User Median Percentiles & Long Hiatus Incidence: [`sql/02_inactivity_gap_summary_stats.sql`](../sql/02_inactivity_gap_summary_stats.sql)
 - Returning Users (>= 90 Days) Table DDL: [`sql/03_users_inactive_90plus_days.sql`](../sql/03_users_inactive_90plus_days.sql)

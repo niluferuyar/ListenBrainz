@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="cdfAreaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="480" rx="12" fill="#0f172a"/>
+  <text x="78" y="34" fill="#f8fafc" font-size="18" font-weight="600">Cumulative Distribution Function (CDF) of Per-User Inactivity Gaps (2006–2017)</text>
+  <text x="78" y="55" fill="#94a3b8" font-size="13">Median Across Users (Typical Habitual Rhythm, N = 1,972 Users | P50 = 1.00d at 50% up to P99 = 22.38d at 99%)</text>
+  <line x1="78" y1="418.0" x2="918" y2="418.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="68" y="422.0" fill="#94a3b8" font-size="12" text-anchor="end">0%</text>
+  <line x1="78" y1="334.0" x2="918" y2="334.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="68" y="338.0" fill="#94a3b8" font-size="12" text-anchor="end">25%</text>
+  <line x1="78" y1="250.0" x2="918" y2="250.0" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="68" y="254.0" fill="#94a3b8" font-size="12" text-anchor="end">50%</text>
+  <line x1="78" y1="166.0" x2="918" y2="166.0" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="68" y="170.0" fill="#94a3b8" font-size="12" text-anchor="end">75%</text>
+  <line x1="78" y1="115.6" x2="918" y2="115.6" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="68" y="119.6" fill="#94a3b8" font-size="12" text-anchor="end">90%</text>
+  <line x1="78" y1="98.8" x2="918" y2="98.8" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="68" y="102.8" fill="#94a3b8" font-size="12" text-anchor="end">95%</text>
+  <line x1="78" y1="82.0" x2="918" y2="82.0" stroke="#1e293b" stroke-width="1"/>
+  <text x="68" y="86.0" fill="#94a3b8" font-size="12" text-anchor="end">100%</text>
+  <line x1="78.0" y1="82" x2="78.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="78.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">0d</text>
+  <line x1="106.0" y1="82" x2="106.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="106.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">1d</text>
+  <line x1="162.0" y1="82" x2="162.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="162.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">3d</text>
+  <line x1="218.0" y1="82" x2="218.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="218.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">5d</text>
+  <line x1="358.0" y1="82" x2="358.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="358.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">10d</text>
+  <line x1="498.0" y1="82" x2="498.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="498.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">15d</text>
+  <line x1="638.0" y1="82" x2="638.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="638.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">20d</text>
+  <line x1="778.0" y1="82" x2="778.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="778.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">25d</text>
+  <line x1="918.0" y1="82" x2="918.0" y2="418" stroke="#1e293b" stroke-width="1"/>
+  <text x="918.0" y="438" fill="#94a3b8" font-size="12" text-anchor="middle">30d</text>
+  <text x="498.0" y="466" fill="#cbd5e1" font-size="13" font-weight="500" text-anchor="middle">Completed Inactivity Gap Duration (inactive_days)</text>
+  <text x="22" y="250.0" fill="#cbd5e1" font-size="13" font-weight="500" text-anchor="middle" transform="rotate(-90, 22, 250.0)">Cumulative Probability / Percentile (%)</text>
+  <polygon points="78.0,418.0 78.0,418.0 92.0,317.2 106.0,250.0 120.0,218.1 134.0,194.6 148.0,178.4 162.0,166.0 176.0,150.9 190.0,137.4 204.0,125.7 218.0,115.6 246.0,108.9 274.0,104.2 302.0,100.8 320.8,98.8 358.0,95.4 414.0,92.1 498.0,88.7 582.0,87.0 704.6,85.4 806.0,84.5 918.0,83.9 918.0,418.0" fill="url(#cdfAreaGrad)"/>
+  <line x1="106.0" y1="250.0" x2="106.0" y2="418.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="78.0" y1="250.0" x2="106.0" y2="250.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="162.0" y1="166.0" x2="162.0" y2="418.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="78.0" y1="166.0" x2="162.0" y2="166.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="218.0" y1="115.6" x2="218.0" y2="418.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="78.0" y1="115.6" x2="218.0" y2="115.6" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="320.8" y1="98.8" x2="320.8" y2="418.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="78.0" y1="98.8" x2="320.8" y2="98.8" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="704.6" y1="85.4" x2="704.6" y2="418.0" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <line x1="78.0" y1="85.4" x2="704.6" y2="85.4" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" stroke-opacity="0.55"/>
+  <polyline points="78.0,418.0 92.0,317.2 106.0,250.0 120.0,218.1 134.0,194.6 148.0,178.4 162.0,166.0 176.0,150.9 190.0,137.4 204.0,125.7 218.0,115.6 246.0,108.9 274.0,104.2 302.0,100.8 320.8,98.8 358.0,95.4 414.0,92.1 498.0,88.7 582.0,87.0 704.6,85.4 806.0,84.5 918.0,83.9" fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="112.0" y="240.0" width="134" height="19" rx="4" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="106.0" cy="250.0" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="116.0" y="254.0" fill="#34d399" font-size="12.5" font-weight="600" text-anchor="start">P50 (1.00d → 50%)</text>
+  <rect x="168.0" y="156.0" width="134" height="19" rx="4" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="162.0" cy="166.0" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="172.0" y="170.0" fill="#34d399" font-size="12.5" font-weight="600" text-anchor="start">P75 (3.00d → 75%)</text>
+  <rect x="224.0" y="116.6" width="136" height="19" rx="4" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="218.0" cy="115.6" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="228.0" y="130.6" fill="#34d399" font-size="12.5" font-weight="600" text-anchor="start">P90 (5.00d → 90%)</text>
+  <rect x="328.8" y="99.8" width="136" height="19" rx="4" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="320.8" cy="98.8" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="332.8" y="113.8" fill="#34d399" font-size="12.5" font-weight="600" text-anchor="start">P95 (8.67d → 95%)</text>
+  <rect x="632.6" y="59.4" width="144" height="19" rx="4" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="704.6" cy="85.4" r="5.5" fill="#10b981" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="704.6" y="73.4" fill="#34d399" font-size="12.5" font-weight="600" text-anchor="middle">P99 (22.38d → 99%)</text>
+</svg>
