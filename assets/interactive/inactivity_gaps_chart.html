@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ListenBrainz (2006–2017): Habitual Rhythm CDF & Long Hiatus Incidence</title>
+<title>ListenBrainz (2006–2017): Habitual Listening Frequency & Long Hiatus Incidence</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -114,7 +114,7 @@
     background: #0f172a;
     padding: 10px;
   }
-  .chart-panel img, .chart-panel object {
+  .chart-panel img {
     width: 100%;
     height: auto;
     display: block;
@@ -128,39 +128,39 @@
   <div class="header">
     <div>
       <h1>ListenBrainz (2006–2017): Completed Inactivity Gap Analysis (N = 1,972 Users)</h1>
-      <div class="subtitle">Separated into Chart 1: Per-User Habitual Rhythm CDF (0%–100%) and Chart 2: Long Hiatus User Incidence (&gt; 30d to &gt; 180d)</div>
+      <div class="subtitle">Separated into Chart 1: Habitual Listening Frequency (Cumulative User Count) and Chart 2: Long Hiatus User Incidence (&gt; 30d to &gt; 180d)</div>
     </div>
     <div class="controls">
-      <button class="btn active" id="btn-cdf" onclick="showTab('cdf')">Chart 1: Habitual Rhythm CDF (0%–100%)</button>
+      <button class="btn active" id="btn-freq" onclick="showTab('freq')">Chart 1: Habitual Listening Frequency</button>
       <button class="btn" id="btn-hiatus" onclick="showTab('hiatus')">Chart 2: Long Hiatus Incidence Bar Chart</button>
     </div>
   </div>
 
-  <div class="kpi-grid" id="kpi-cdf">
+  <div class="kpi-grid" id="kpi-freq">
     <div class="kpi-card">
       <div class="kpi-label">Median (P50)</div>
       <div class="kpi-val" style="color:#34d399">1.00 day</div>
-      <div class="kpi-sub">50% of user gaps &lt;= 1.00d</div>
+      <div class="kpi-sub">986 users (50%)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">P75 Percentile</div>
       <div class="kpi-val" style="color:#34d399">3.00 days</div>
-      <div class="kpi-sub">75% of user gaps &lt;= 3.00d</div>
+      <div class="kpi-sub">1,479 users (75%)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">P90 Percentile</div>
       <div class="kpi-val" style="color:#34d399">5.00 days</div>
-      <div class="kpi-sub">90% of user gaps &lt;= 5.00d</div>
+      <div class="kpi-sub">1,775 users (90%)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">P95 Percentile</div>
       <div class="kpi-val" style="color:#34d399">8.67 days</div>
-      <div class="kpi-sub">95% of user gaps &lt;= 8.67d</div>
+      <div class="kpi-sub">1,873 users (95%)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">P99 Percentile</div>
       <div class="kpi-val" style="color:#34d399">22.38 days</div>
-      <div class="kpi-sub">99% of user gaps &lt;= 22.38d</div>
+      <div class="kpi-sub">1,952 users (99%)</div>
     </div>
   </div>
 
@@ -192,8 +192,8 @@
     </div>
   </div>
 
-  <div class="chart-panel" id="panel-cdf">
-    <img src="../figures/inactivity_gap_cdf.svg" alt="Cumulative Distribution Function (CDF) of Per-User Inactivity Gaps" />
+  <div class="chart-panel" id="panel-freq">
+    <img src="../figures/habitual_listening_frequency.svg" alt="Habitual Listening Frequency Across Users" />
   </div>
 
   <div class="chart-panel hidden" id="panel-hiatus">
@@ -203,13 +203,13 @@
 
 <script>
 function showTab(tab) {
-  const isCdf = tab === 'cdf';
-  document.getElementById('btn-cdf').classList.toggle('active', isCdf);
-  document.getElementById('btn-hiatus').classList.toggle('active', !isCdf);
-  document.getElementById('kpi-cdf').classList.toggle('hidden', !isCdf);
-  document.getElementById('kpi-hiatus').classList.toggle('hidden', isCdf);
-  document.getElementById('panel-cdf').classList.toggle('hidden', !isCdf);
-  document.getElementById('panel-hiatus').classList.toggle('hidden', isCdf);
+  const isFreq = tab === 'freq';
+  document.getElementById('btn-freq').classList.toggle('active', isFreq);
+  document.getElementById('btn-hiatus').classList.toggle('active', !isFreq);
+  document.getElementById('kpi-freq').classList.toggle('hidden', !isFreq);
+  document.getElementById('kpi-hiatus').classList.toggle('hidden', isFreq);
+  document.getElementById('panel-freq').classList.toggle('hidden', !isFreq);
+  document.getElementById('panel-hiatus').classList.toggle('hidden', isFreq);
 }
 </script>
 </body>

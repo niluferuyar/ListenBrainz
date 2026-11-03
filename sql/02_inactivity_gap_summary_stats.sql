@@ -1,10 +1,11 @@
 -- =============================================================================
--- Step 2: Per-User Median Inactivity Gap Percentiles & Long Hiatus Incidence
+-- Step 2: Habitual Listening Frequency (Per-User Median Percentiles) & Long Hiatus Incidence
 -- Source Table: listenbrainz1.listenbrainz.listen_analysis_filtered (2006–2017)
 -- Methodology:  To avoid heavy listeners and one-off outliers biasing the stats,
 --               percentiles (P50, P75, P90, P95, P99) and max gap are first
 --               calculated for each user individually (N = 1,972 users) and then
---               aggregated across all users via the median.
+--               aggregated across all users via the median, along with the
+--               corresponding cumulative user counts (user_count).
 -- =============================================================================
 
 WITH active_days AS (
@@ -73,10 +74,15 @@ median_of_user_stats AS (
 SELECT
   COUNT(*) AS distinct_users,
   ROUND(MAX(m.med_user_p50), 2) AS median_of_user_p50,
+  CAST(ROUND(0.50 * COUNT(*)) AS INT64) AS p50_user_count,
   ROUND(MAX(m.med_user_p75), 2) AS median_of_user_p75,
+  CAST(ROUND(0.75 * COUNT(*)) AS INT64) AS p75_user_count,
   ROUND(MAX(m.med_user_p90), 2) AS median_of_user_p90,
+  CAST(ROUND(0.90 * COUNT(*)) AS INT64) AS p90_user_count,
   ROUND(MAX(m.med_user_p95), 2) AS median_of_user_p95,
+  CAST(ROUND(0.95 * COUNT(*)) AS INT64) AS p95_user_count,
   ROUND(MAX(m.med_user_p99), 2) AS median_of_user_p99,
+  CAST(ROUND(0.99 * COUNT(*)) AS INT64) AS p99_user_count,
   ROUND(MAX(m.med_user_max), 2) AS median_of_user_max,
   MAX(user_max) AS max_completed_gap_among_users,
   COUNTIF(has_gap_gt_30d = 1) AS users_with_gap_gt_30d,
