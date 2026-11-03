@@ -91,19 +91,19 @@ While **99%** of users resolve routine breaks within **22.4 days**, multi-year o
 - Nearly two-thirds (**65.01%**, `1,282` users) experience at least one break of **30 days or more** (`>= 30` days) before returning.
 - Over half (**50.25%**, `991` users) experience at least one break of **60 days or more** (`>= 60` days) before returning.
 
-| Long Hiatus / Extended Break Metric (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
+| Long Hiatus / Extended Break (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
 | :--- | ---: | ---: |
-| **Completed Inactivity Gap `>= 30`** | **65.01%** | **1,282** |
-| **Completed Inactivity Gap `>= 60`** | **50.25%** | **991** |
-| **Completed Inactivity Gap `>= 90`** | **43.26%** | **853** |
-| **Completed Inactivity Gap `>= 180`** | **30.98%** | **611** |
-| **Completed Inactivity Gap `>= 210`** | **28.30%** | **558** |
-| **Completed Inactivity Gap `>= 240`** | **25.30%** | **499** |
-| **Completed Inactivity Gap `>= 270`** | **23.38%** | **461** |
-| **Completed Inactivity Gap `>= 300`** | **21.86%** | **431** |
-| **Completed Inactivity Gap `>= 330`** | **20.33%** | **401** |
-| **Completed Inactivity Gap `>= 365`** | **18.66%** | **368** |
-| **Completed Inactivity Gap `>= 395`** | **17.24%** | **340** |
+| **`>= 30`** | **65.01%** | **1,282** |
+| **`>= 60`** | **50.25%** | **991** |
+| **`>= 90`** | **43.26%** | **853** |
+| **`>= 180`** | **30.98%** | **611** |
+| **`>= 210`** | **28.30%** | **558** |
+| **`>= 240`** | **25.30%** | **499** |
+| **`>= 270`** | **23.38%** | **461** |
+| **`>= 300`** | **21.86%** | **431** |
+| **`>= 330`** | **20.33%** | **401** |
+| **`>= 365`** | **18.66%** | **368** |
+| **`>= 395`** | **17.24%** | **340** |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
 
