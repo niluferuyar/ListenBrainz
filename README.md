@@ -96,8 +96,11 @@ While **99%** of users resolve routine breaks within **22.4 days**, multi-year o
 | **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
 | **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
 | **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
-| **Median of User Max Completed Gaps (`user_max`)** | **60** days |
-| **Max Completed Gap Among All Users (`global_max`)** | **3,979** days |
+| **Median (`P50`) of User Max Completed Gaps (`user_max`)** | **60** days |
+| **`P90` of User Max Completed Gaps (`user_max`)** | **664.6** days |
+| **`P95` of User Max Completed Gaps (`user_max`)** | **1,103.2** days |
+| **`P99` of User Max Completed Gaps (`user_max`)** | **2,120.5** days |
+| **Max Completed Gap Among All Users (`global_max`)** | **3,507** days |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
 

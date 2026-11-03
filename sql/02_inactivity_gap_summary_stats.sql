@@ -68,7 +68,10 @@ median_of_user_stats AS (
     PERCENTILE_CONT(user_p90, 0.50) OVER() AS med_user_p90,
     PERCENTILE_CONT(user_p95, 0.50) OVER() AS med_user_p95,
     PERCENTILE_CONT(user_p99, 0.50) OVER() AS med_user_p99,
-    PERCENTILE_CONT(user_max, 0.50) OVER() AS med_user_max
+    PERCENTILE_CONT(user_max, 0.50) OVER() AS p50_user_max,
+    PERCENTILE_CONT(user_max, 0.90) OVER() AS p90_user_max,
+    PERCENTILE_CONT(user_max, 0.95) OVER() AS p95_user_max,
+    PERCENTILE_CONT(user_max, 0.99) OVER() AS p99_user_max
   FROM per_user_stats
 )
 SELECT
@@ -78,7 +81,10 @@ SELECT
   CAST(ROUND(MAX(m.med_user_p90), 0) AS INT64) AS median_of_user_p90,
   ROUND(MAX(m.med_user_p95), 1) AS median_of_user_p95,
   ROUND(MAX(m.med_user_p99), 1) AS median_of_user_p99,
-  CAST(ROUND(MAX(m.med_user_max), 0) AS INT64) AS median_of_user_max,
+  CAST(ROUND(MAX(m.p50_user_max), 0) AS INT64) AS p50_of_user_max,
+  ROUND(MAX(m.p90_user_max), 1) AS p90_of_user_max,
+  ROUND(MAX(m.p95_user_max), 1) AS p95_of_user_max,
+  ROUND(MAX(m.p99_user_max), 1) AS p99_of_user_max,
   MAX(user_max) AS max_completed_gap_among_users,
   COUNTIF(has_gap_gt_30d = 1) AS users_with_gap_gt_30d,
   ROUND(100.0 * AVG(has_gap_gt_30d), 2) AS pct_users_with_gap_gt_30d,
