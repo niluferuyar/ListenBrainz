@@ -59,7 +59,7 @@ The percentiles below describe the distribution of **user-level median inactivit
 ### 2.2 Extended Inactivity Gap Incidence Across Users
 Although 99% of users have a typical (median) inactivity gap of 22.4 days or less, most users still take at least one much longer break at some point during the 2006–2017 observation window and later return to the platform. The table below shows the proportion and number of users (out of `N = 1,972`) who experienced at least one completed inactivity gap at or above each duration threshold:
 
-- **30 to 90 days (1–3 months):** Nearly two-thirds of users (**65.01%**, 1,282 users) return after an inactivity gap of at least 30 days. More than half (**50.25%**, 991 users) return after at least 60 days, and **43.26%** (853 users) return after at least 90 days.
+- **30 to 150 days (1–5 months):** Nearly two-thirds of users (**65.01%**, 1,282 users) return after an inactivity gap of at least 30 days. More than half (**50.25%**, 991 users) return after at least 60 days, **43.26%** (853 users) after 90 days, **38.08%** (751 users) after 120 days, and **34.03%** (671 users) after 150 days.
 - **180 to 330 days (6–11 months):** Almost one-third of users (**30.98%**, 611 users) return after a six-month break (180+ days). Beyond six months, the share of returning users declines gradually by roughly 1.5 to 3 percentage points for each additional 30 days, reaching **21.86%** (431 users) at 300 days and **20.33%** (401 users) at 330 days.
 - **365 to 395 days (1 year+):** Even after a full year or more without listening, **18.66%** of users (368 users) return after at least 365 days of inactivity, and **17.24%** (340 users) return after at least 395 days.
 
@@ -68,6 +68,8 @@ Although 99% of users have a typical (median) inactivity gap of 22.4 days or les
 | **`>= 30`** | **65.01%** | **1,282** |
 | **`>= 60`** | **50.25%** | **991** |
 | **`>= 90`** | **43.26%** | **853** |
+| **`>= 120`** | **38.08%** | **751** |
+| **`>= 150`** | **34.03%** | **671** |
 | **`>= 180`** | **30.98%** | **611** |
 | **`>= 210`** | **28.30%** | **558** |
 | **`>= 240`** | **25.30%** | **499** |
