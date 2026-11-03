@@ -71,13 +71,13 @@ Isolating the **median across users** for each percentile cleanly captures the t
 - **90% (`P90`, `1,775` users)** resolve within **5.00 days**.
 - **99% (`P99`, `1,952` users)** resolve within **22.38 days** (~3 weeks).
 
-| Habitual Listening Frequency Percentile (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* | Cumulative User Count (`user_count`) |
+| Habitual Listening Frequency (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* | Cumulative User Count (`user_count`) |
 | :--- | ---: | ---: |
-| **Median (`P50`)** — 50% of a user's gaps are `<=` | **1.00** day | **986** users *(50%)* |
-| **`P75` Percentile** — 75% of a user's gaps are `<=` | **3.00** days | **1,479** users *(75%)* |
-| **`P90` Percentile** — 90% of a user's gaps are `<=` | **5.00** days | **1,775** users *(90%)* |
-| **`P95` Percentile** — 95% of a user's gaps are `<=` | **8.67** days | **1,873** users *(95%)* |
-| **`P99` Percentile** — 99% of a user's gaps are `<=` | **22.38** days | **1,952** users *(99%)* |
+| **Median (`P50`)** | **1.00** day | **986** users *(50%)* |
+| **`P75`** | **3.00** days | **1,479** users *(75%)* |
+| **`P90`** | **5.00** days | **1,775** users *(90%)* |
+| **`P95`** | **8.67** days | **1,873** users *(95%)* |
+| **`P99`** | **22.38** days | **1,952** users *(99%)* |
 
 ![Habitual Listening Frequency Across Users](assets/figures/habitual_listening_frequency.svg)
 
