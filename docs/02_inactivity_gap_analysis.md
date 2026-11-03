@@ -50,19 +50,19 @@ The percentiles below describe the distribution of **user-level median inactivit
 ### 2.2 Long Hiatus & Extended Break Incidence Across Users
 While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`>= 30d`, `>= 60d`, `>= 90d`, or `>= 180d`) and subsequently return:
 
-| Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
-| :--- | ---: |
-| **Users with `>= 1` Completed Gap `>= 30` Days** | **65.01%** *(1,282 users)* |
-| **Users with `>= 1` Completed Gap `>= 60` Days** | **50.25%** *(991 users)* |
-| **Users with `>= 1` Completed Gap `>= 90` Days** | **43.26%** *(853 users)* |
-| **Users with `>= 1` Completed Gap `>= 180` Days** | **30.98%** *(611 users)* |
-| **Users with `>= 1` Completed Gap `>= 210` Days** | **28.30%** *(558 users)* |
-| **Users with `>= 1` Completed Gap `>= 240` Days** | **25.30%** *(499 users)* |
-| **Users with `>= 1` Completed Gap `>= 270` Days** | **23.38%** *(461 users)* |
-| **Users with `>= 1` Completed Gap `>= 300` Days** | **21.86%** *(431 users)* |
-| **Users with `>= 1` Completed Gap `>= 330` Days** | **20.33%** *(401 users)* |
-| **Users with `>= 1` Completed Gap `>= 365` Days** | **18.66%** *(368 users)* |
-| **Users with `>= 1` Completed Gap `>= 395` Days** | **17.24%** *(340 users)* |
+| Long Hiatus / Extended Break Metric (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
+| :--- | ---: | ---: |
+| **Completed Inactivity Gap `>= 30`** | **65.01%** | **1,282** |
+| **Completed Inactivity Gap `>= 60`** | **50.25%** | **991** |
+| **Completed Inactivity Gap `>= 90`** | **43.26%** | **853** |
+| **Completed Inactivity Gap `>= 180`** | **30.98%** | **611** |
+| **Completed Inactivity Gap `>= 210`** | **28.30%** | **558** |
+| **Completed Inactivity Gap `>= 240`** | **25.30%** | **499** |
+| **Completed Inactivity Gap `>= 270`** | **23.38%** | **461** |
+| **Completed Inactivity Gap `>= 300`** | **21.86%** | **431** |
+| **Completed Inactivity Gap `>= 330`** | **20.33%** | **401** |
+| **Completed Inactivity Gap `>= 365`** | **18.66%** | **368** |
+| **Completed Inactivity Gap `>= 395`** | **17.24%** | **340** |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
 
