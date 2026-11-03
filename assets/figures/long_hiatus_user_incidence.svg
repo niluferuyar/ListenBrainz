@@ -7,7 +7,7 @@
   </defs>
   <rect width="100%" height="100%" rx="12" fill="#1e1e22"/>
   <text x="78" y="34" fill="#f4f4f5" font-size="18" font-weight="600">Users Experiencing Extended Inactivity Hiatuses Before Returning (2006–2017)</text>
-  <text x="78" y="55" fill="#a1a1aa" font-size="13">Percentage &amp; Count of Active Users (N = 1,972) with &gt;= 1 Completed Gap Exceeding Candidate Thresholds (Median User Max = 60.00d)</text>
+  <text x="78" y="55" fill="#a1a1aa" font-size="12">Percentage &amp; Count of Active Users (N = 1,972) with &gt;= 1 Completed Gap Exceeding Candidate Thresholds (Median User Max = 60.00d)</text>
   <line x1="78" y1="400.0" x2="918" y2="400.0" stroke="#2d2d33" stroke-width="1"/>
   <text x="68" y="404.0" fill="#a1a1aa" font-size="12" text-anchor="end">0%</text>
   <line x1="78" y1="321.5" x2="918" y2="321.5" stroke="#2d2d33" stroke-width="1"/>
