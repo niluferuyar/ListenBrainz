@@ -78,8 +78,6 @@ median_of_user_stats AS (
 )
 SELECT
   COUNT(*) AS distinct_users,
-  SUM(user_gap_count) AS total_completed_gaps,
-  ROUND(MAX(m.med_user_gap_count), 2) AS median_gaps_per_user,
   ROUND(MAX(m.med_user_mean), 2) AS median_of_user_means,
   ROUND(MAX(m.med_user_stddev), 2) AS median_of_user_stddevs,
   ROUND(MAX(m.med_user_p50), 2) AS median_of_user_p50,
@@ -88,6 +86,7 @@ SELECT
   ROUND(MAX(m.med_user_p95), 2) AS median_of_user_p95,
   ROUND(MAX(m.med_user_p99), 2) AS median_of_user_p99,
   ROUND(MAX(m.med_user_max), 2) AS median_of_user_max,
+  MAX(user_max) AS max_completed_gap_among_users,
   ROUND(100.0 * AVG(has_gap_gt_30d), 2) AS pct_users_with_gap_gt_30d,
   ROUND(100.0 * AVG(has_gap_gt_60d), 2) AS pct_users_with_gap_gt_60d,
   ROUND(100.0 * AVG(has_gap_gt_90d), 2) AS pct_users_with_gap_gt_90d,

@@ -3,15 +3,17 @@
 ## 1. Methodology & Definitions
 To establish an evidence-based behavioral churn threshold, we query the scoped table `listenbrainz1.listenbrainz.listen_analysis_filtered` (**2006–2017 inclusive**, `138,695,873` records across `2,039` users) and analyze completed inactivity gaps between consecutive active listening days for each user:
 
+> **Definition of a Completed Inactivity Gap**: A **completed inactivity gap** is a period of one or more full UTC calendar days without any listening activity (`inactive_days >= 1`) that is bounded on **both sides** by observed active listening days (`active_date` followed by a subsequent `next_active_date`). In other words, the user paused listening for `inactive_days` full calendar days and subsequently **returned** to listen again.
+
 1. **Daily Aggregation**: Collapse multiple listens on the same UTC calendar day into a single active day per user (`active_date = DATE(listened_at)`).
 2. **Chronological Ordering & Gap Calculation**: Order each user's active days chronologically and compute the number of inactive calendar days between consecutive active days:
    ```sql
    inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
    ```
-3. **Completed Gaps Only (`next_active_date IS NOT NULL`)**: Include only transitions between two observed active days.
+3. **Completed Gaps Only (`next_active_date IS NOT NULL`)**: Include only transitions between two observed active days (where a return date `next_active_date` exists).
 4. **Exclusion of Zero-Day Transitions (`inactive_days >= 1`)**:
    - Back-to-back active listening days yield `inactive_days = 0` (**2,322,640** transitions, or **84.04%** of all consecutive active-day pairs).
-   - Because listening on consecutive calendar days represents continuous daily engagement rather than an inactivity break—and heavily zero-inflates percentile statistics—all descriptive statistics below are computed strictly over **true inactivity breaks (`inactive_days >= 1`)**.
+   - Because listening on consecutive calendar days represents continuous daily engagement rather than an inactivity break—and heavily zero-inflates percentile statistics—all descriptive statistics below are computed strictly over **true completed inactivity gaps (`inactive_days >= 1`)**.
 
 ---
 
@@ -19,11 +21,10 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 
 > **Why Per-User Statistics Are Calculated First**: In order to avoid heavy listeners and extreme outlier users biasing the statistics (since frequent daily listeners generate hundreds of short 1–2 day breaks, while rare returners can have multi-year gaps), summary statistics (`mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, and `max`) are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**.
 >
-> **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day inactivity gap (`441,144` total gaps).
+> **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day completed inactivity gap.
 
 | Metric (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* |
 | :--- | ---: |
-| **Completed Gaps per User (`inactive_days >= 1`)** | **182.00** gaps / user *(441,144 total gaps)* |
 | **Mean (`inactive_days`)** | **3.29** days |
 | **Standard Deviation (`inactive_days`)** | **6.53** days |
 | **Median (`P50`)** | **1.00** day |
@@ -31,7 +32,8 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 | **`P90` Percentile** | **5.00** days |
 | **`P95` Percentile** | **8.67** days |
 | **`P99` Percentile** | **22.38** days |
-| **Max Completed Gap (`max`)** | **60.00** days |
+| **Median of User Max Gaps (`user_max`)** | **60.00** days |
+| **Max Completed Gap Among All Users (`global_max`)** | **3,979** days |
 | **Users with `>= 1` Gap `> 30` Days** | **64.35%** *(1,269 users)* |
 | **Users with `>= 1` Gap `> 60` Days** | **49.95%** *(985 users)* |
 | **Users with `>= 1` Gap `> 90` Days** | **43.00%** *(848 users)* |

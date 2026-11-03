@@ -55,7 +55,8 @@ ListenBrainz/
 ---
 
 ### Step 2: Completed Inactivity Gap Statistics (`inactive_days >= 1`)
-Multiple listens on the same UTC calendar day are collapsed into a single active day per user. Completed inactivity gaps between consecutive active days are measured as:
+- **Definition of a Completed Inactivity Gap**: An inactivity break of one or more full UTC calendar days (`inactive_days >= 1`) bounded on **both sides** by observed listening activity (`active_date` followed by a subsequent `next_active_date`), meaning the user paused listening and later **returned** to the platform.
+- Multiple listens on the same UTC calendar day are collapsed into a single active day per user. Completed inactivity gaps between consecutive active days are measured as:
 
 ```sql
 inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
@@ -63,11 +64,10 @@ inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
 
 Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions) represent continuous daily listening rather than inactivity, summary statistics are computed over **strictly positive completed inactivity gaps (`inactive_days >= 1`)**.
 
-> **Per-User Aggregation Methodology**: In order to avoid heavy listeners and extreme outlier users biasing the statistics, summary statistics (`mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, and `max`) are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**. *(Note: Out of the `2,039` scoped users, `25` users were active on only 1 single day and `42` users listened on unbroken consecutive days with `inactive_days = 0`, leaving **1,972 users** who experienced at least one `>= 1` day inactivity gap followed by a return.)*
+> **Per-User Aggregation Methodology**: In order to avoid heavy listeners and extreme outlier users biasing the statistics, summary statistics (`mean`, `stddev`, `P50`, `P75`, `P90`, `P95`, `P99`, and `max`) are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**. *(Note: Out of the `2,039` scoped users, `25` users were active on only 1 single day and `42` users listened on unbroken consecutive days with `inactive_days = 0`, leaving **1,972 users** who experienced at least one `>= 1` day completed inactivity gap.)*
 
 | Metric (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* |
 | :--- | ---: |
-| **Completed Gaps per User (`inactive_days >= 1`)** | **182.00** gaps / user *(441,144 total gaps)* |
 | **Mean (`inactive_days`)** | **3.29** days |
 | **Standard Deviation (`inactive_days`)** | **6.53** days |
 | **Median (`P50`)** | **1.00** day |
@@ -75,7 +75,8 @@ Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions
 | **`P90` Percentile** | **5.00** days |
 | **`P95` Percentile** | **8.67** days |
 | **`P99` Percentile** | **22.38** days |
-| **Max Completed Gap (`max`)** | **60.00** days |
+| **Median of User Max Gaps (`user_max`)** | **60.00** days |
+| **Max Completed Gap Among All Users (`global_max`)** | **3,979** days |
 | **Users with `>= 1` Gap `> 30` Days** | **64.35%** *(1,269 users)* |
 | **Users with `>= 1` Gap `> 60` Days** | **49.95%** *(985 users)* |
 | **Users with `>= 1` Gap `> 90` Days** | **43.00%** *(848 users)* |
