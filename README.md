@@ -86,11 +86,12 @@ The percentiles below describe the distribution of **user-level median inactivit
 
 ---
 
-#### 2.2 Long Hiatus & Extended Break Incidence Across Users (`N = 1,972` Users)
-While **99%** of users resolve routine breaks within **22.4 days**, multi-year observation windows (`2006–2017`) mean that most users eventually take at least one extended seasonal or multi-month hiatus (`user_max`) and still return to the platform:
-- **1 to 3 Months (`>= 30` to `>= 90` days):** Nearly two-thirds (**65.01%**, `1,282` users) return after a break of `>= 30` days, over half (**50.25%**, `991` users) return after `>= 60` days, and **43.26%** (`853` users) return after `>= 90` days.
-- **6 to 11 Months (`>= 180` to `>= 330` days):** Nearly one-third (**30.98%**, `611` users) return after `>= 180` days, tapering steadily across 30-day increments from **28.30%** (`558` users) at `>= 210` days, **25.30%** (`499` users) at `>= 240` days, **23.38%** (`461` users) at `>= 270` days, and **21.86%** (`431` users) at `>= 300` days to **20.33%** (`401` users) at `>= 330` days.
-- **1 Year & Beyond (`>= 365` and `>= 395` days):** **18.66%** (`368` users) return after a full year or more (`>= 365` days) of inactivity, and **17.24%** (`340` users) still return after `>= 395` days.
+#### 2.2 Extended Inactivity Gap Incidence Across Users
+Although 99% of users have a typical (median) inactivity gap of 22.4 days or less, most users still take at least one much longer break at some point during the 2006–2017 observation window and later return to the platform. The table below shows the proportion and number of users (out of `N = 1,972`) who experienced at least one completed inactivity gap at or above each duration threshold:
+
+- **30 to 90 days (1–3 months):** Nearly two-thirds of users (**65.01%**, 1,282 users) return after an inactivity gap of at least 30 days. More than half (**50.25%**, 991 users) return after at least 60 days, and **43.26%** (853 users) return after at least 90 days.
+- **180 to 330 days (6–11 months):** Almost one-third of users (**30.98%**, 611 users) return after a six-month break (180+ days). Beyond six months, the share of returning users declines gradually by roughly 1.5 to 3 percentage points for each additional 30 days, reaching **21.86%** (431 users) at 300 days and **20.33%** (401 users) at 330 days.
+- **365 to 395 days (1 year+):** Even after a full year or more without listening, **18.66%** of users (368 users) return after at least 365 days of inactivity, and **17.24%** (340 users) return after at least 395 days.
 
 | Minimum Completed Inactivity Gap (Days) | Users Experiencing at Least One Qualifying Gap (%) | Number of Users |
 | :--- | ---: | ---: |
