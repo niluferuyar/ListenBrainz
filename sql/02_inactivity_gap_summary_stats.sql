@@ -53,10 +53,10 @@ per_user_stats AS (
     MAX(p.user_p90) AS user_p90,
     MAX(p.user_p95) AS user_p95,
     MAX(p.user_p99) AS user_p99,
-    IF(COUNTIF(g.inactive_days > 30) > 0, 1, 0) AS has_gap_gt_30d,
-    IF(COUNTIF(g.inactive_days > 60) > 0, 1, 0) AS has_gap_gt_60d,
-    IF(COUNTIF(g.inactive_days > 90) > 0, 1, 0) AS has_gap_gt_90d,
-    IF(COUNTIF(g.inactive_days > 180) > 0, 1, 0) AS has_gap_gt_180d
+    IF(COUNTIF(g.inactive_days >= 30) > 0, 1, 0) AS has_gap_ge_30d,
+    IF(COUNTIF(g.inactive_days >= 60) > 0, 1, 0) AS has_gap_ge_60d,
+    IF(COUNTIF(g.inactive_days >= 90) > 0, 1, 0) AS has_gap_ge_90d,
+    IF(COUNTIF(g.inactive_days >= 180) > 0, 1, 0) AS has_gap_ge_180d
   FROM completed_gaps g
   JOIN per_user_percentiles p USING (user_name)
   GROUP BY g.user_name
@@ -88,13 +88,13 @@ SELECT
   ROUND(MAX(m.p95_user_max), 1) AS p95_of_user_max,
   ROUND(MAX(m.p99_user_max), 1) AS p99_of_user_max,
   MAX(user_max) AS max_completed_gap_among_users,
-  COUNTIF(has_gap_gt_30d = 1) AS users_with_gap_gt_30d,
-  ROUND(100.0 * AVG(has_gap_gt_30d), 2) AS pct_users_with_gap_gt_30d,
-  COUNTIF(has_gap_gt_60d = 1) AS users_with_gap_gt_60d,
-  ROUND(100.0 * AVG(has_gap_gt_60d), 2) AS pct_users_with_gap_gt_60d,
-  COUNTIF(has_gap_gt_90d = 1) AS users_with_gap_gt_90d,
-  ROUND(100.0 * AVG(has_gap_gt_90d), 2) AS pct_users_with_gap_gt_90d,
-  COUNTIF(has_gap_gt_180d = 1) AS users_with_gap_gt_180d,
-  ROUND(100.0 * AVG(has_gap_gt_180d), 2) AS pct_users_with_gap_gt_180d
+  COUNTIF(has_gap_ge_30d = 1) AS users_with_gap_ge_30d,
+  ROUND(100.0 * AVG(has_gap_ge_30d), 2) AS pct_users_with_gap_ge_30d,
+  COUNTIF(has_gap_ge_60d = 1) AS users_with_gap_ge_60d,
+  ROUND(100.0 * AVG(has_gap_ge_60d), 2) AS pct_users_with_gap_ge_60d,
+  COUNTIF(has_gap_ge_90d = 1) AS users_with_gap_ge_90d,
+  ROUND(100.0 * AVG(has_gap_ge_90d), 2) AS pct_users_with_gap_ge_90d,
+  COUNTIF(has_gap_ge_180d = 1) AS users_with_gap_ge_180d,
+  ROUND(100.0 * AVG(has_gap_ge_180d), 2) AS pct_users_with_gap_ge_180d
 FROM per_user_stats
 CROSS JOIN median_of_user_stats m;

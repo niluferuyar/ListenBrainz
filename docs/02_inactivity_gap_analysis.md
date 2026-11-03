@@ -48,14 +48,14 @@ The percentiles below describe the distribution of **user-level median inactivit
 ---
 
 ### 2.2 Long Hiatus & Extended Break Incidence Across Users
-While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`> 30d`, `> 60d`, `> 90d`, or `> 180d`) and subsequently return:
+While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`>= 30d`, `>= 60d`, `>= 90d`, or `>= 180d`) and subsequently return:
 
 | Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
 | :--- | ---: |
-| **Users with `>= 1` Completed Gap `> 30` Days** | **64.35%** *(1,269 users)* |
-| **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
-| **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
-| **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
+| **Users with `>= 1` Completed Gap `>= 30` Days** | **65.01%** *(1,282 users)* |
+| **Users with `>= 1` Completed Gap `>= 60` Days** | **50.25%** *(991 users)* |
+| **Users with `>= 1` Completed Gap `>= 90` Days** | **43.26%** *(853 users)* |
+| **Users with `>= 1` Completed Gap `>= 180` Days** | **30.98%** *(611 users)* |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
 

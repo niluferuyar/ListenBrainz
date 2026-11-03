@@ -28,7 +28,7 @@ ListenBrainz/
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
     │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (0%–100%)
-    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>30d..>180d)
+    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=180d)
     │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (0%–100%)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
@@ -88,15 +88,15 @@ The percentiles below describe the distribution of **user-level median inactivit
 
 #### 2.2 Long Hiatus & Extended Break Incidence Across Users (`N = 1,972` Users)
 While **99%** of users resolve routine breaks within **22.4 days**, multi-year observation windows (`2006–2017`) mean that most users eventually take at least one extended seasonal or multi-month hiatus (`user_max`) and still return to the platform:
-- Nearly two-thirds (**64.35%**, `1,269` users) experience at least one break exceeding **30 days** before returning.
-- Roughly half (**49.95%**, `985` users) experience at least one break exceeding **60 days** before returning.
+- Nearly two-thirds (**65.01%**, `1,282` users) experience at least one break of **30 days or more** (`>= 30` days) before returning.
+- Over half (**50.25%**, `991` users) experience at least one break of **60 days or more** (`>= 60` days) before returning.
 
 | Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
 | :--- | ---: |
-| **Users with `>= 1` Completed Gap `> 30` Days** | **64.35%** *(1,269 users)* |
-| **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
-| **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
-| **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
+| **Users with `>= 1` Completed Gap `>= 30` Days** | **65.01%** *(1,282 users)* |
+| **Users with `>= 1` Completed Gap `>= 60` Days** | **50.25%** *(991 users)* |
+| **Users with `>= 1` Completed Gap `>= 90` Days** | **43.26%** *(853 users)* |
+| **Users with `>= 1` Completed Gap `>= 180` Days** | **30.98%** *(611 users)* |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
 
