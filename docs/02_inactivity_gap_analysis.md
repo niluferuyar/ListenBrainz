@@ -43,7 +43,7 @@ The percentiles below describe the distribution of **user-level median inactivit
 | P95 | 8.67 days |
 | P99 | 22.38 days |
 
-![Empirical Cumulative Distribution Function (ECDF) of User-Level Median Inactivity Gaps](../assets/figures/habitual_listening_frequency.svg)
+![User-Level Median Inactivity Gaps (Days)](../assets/figures/habitual_listening_frequency.svg)
 
 ---
 

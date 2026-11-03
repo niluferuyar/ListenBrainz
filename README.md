@@ -27,7 +27,7 @@ ListenBrainz/
     ├── figures/                                     # Crisp SVG vector charts & 300-DPI PNG exports
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
-    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: ECDF of user-level median inactivity gaps (0%–100%)
+    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (0%–100%)
     │   └── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>30d..>180d)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
@@ -81,7 +81,7 @@ The percentiles below describe the distribution of **user-level median inactivit
 | P95 | 8.67 days |
 | P99 | 22.38 days |
 
-![Empirical Cumulative Distribution Function (ECDF) of User-Level Median Inactivity Gaps](assets/figures/habitual_listening_frequency.svg)
+![User-Level Median Inactivity Gaps (Days)](assets/figures/habitual_listening_frequency.svg)
 
 ---
 

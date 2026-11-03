@@ -6,7 +6,7 @@
   </linearGradient>
 </defs>
 <rect width="980" height="490" rx="12" fill="#100122"/>
-<text x="88" y="32" fill="#f4f4f5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="700">Empirical Cumulative Distribution Function (ECDF) of User-Level Median Inactivity Gaps</text>
+<text x="88" y="32" fill="#f4f4f5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="18" font-weight="700">User-Level Median Inactivity Gaps (Days)</text>
 <text x="88" y="53" fill="#a1a1aa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12.5">Habitual Listening Frequency Across N = 1,972 Users (2006–2017) | P50 = 1.00d, P75 = 3.00d, P90 = 5.00d, P95 = 8.67d, P99 = 22.38d</text>
 <line x1="88" y1="422.0" x2="938" y2="422.0" stroke="#3b2854" stroke-width="1" />
 <text x="78" y="426.0" text-anchor="end" fill="#a1a1aa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="11" font-weight="400">0%</text>
