@@ -73,12 +73,12 @@ median_of_user_stats AS (
 )
 SELECT
   COUNT(*) AS distinct_users,
-  ROUND(MAX(m.med_user_p50), 2) AS median_of_user_p50,
-  ROUND(MAX(m.med_user_p75), 2) AS median_of_user_p75,
-  ROUND(MAX(m.med_user_p90), 2) AS median_of_user_p90,
-  ROUND(MAX(m.med_user_p95), 2) AS median_of_user_p95,
-  ROUND(MAX(m.med_user_p99), 2) AS median_of_user_p99,
-  ROUND(MAX(m.med_user_max), 2) AS median_of_user_max,
+  CAST(ROUND(MAX(m.med_user_p50), 0) AS INT64) AS median_of_user_p50,
+  CAST(ROUND(MAX(m.med_user_p75), 0) AS INT64) AS median_of_user_p75,
+  CAST(ROUND(MAX(m.med_user_p90), 0) AS INT64) AS median_of_user_p90,
+  ROUND(MAX(m.med_user_p95), 1) AS median_of_user_p95,
+  ROUND(MAX(m.med_user_p99), 1) AS median_of_user_p99,
+  CAST(ROUND(MAX(m.med_user_max), 0) AS INT64) AS median_of_user_max,
   MAX(user_max) AS max_completed_gap_among_users,
   COUNTIF(has_gap_gt_30d = 1) AS users_with_gap_gt_30d,
   ROUND(100.0 * AVG(has_gap_gt_30d), 2) AS pct_users_with_gap_gt_30d,

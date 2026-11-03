@@ -67,27 +67,27 @@ Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions
 
 #### 2.1 Habitual Listening Frequency — Per-User Median Percentiles (`N = 1,972` Users)
 The percentiles below describe the distribution of **user-level median inactivity gaps** across the `1,972` users (each user contributing one observation), rather than the pooled distribution of all individual inactivity gaps or the percentage of listening sessions followed by a return within a given number of days:
-- **P50:** 50% of users have a typical median inactivity gap of 1.00 day or less.
-- **P75:** 75% of users have a typical median inactivity gap of 3.00 days or less.
-- **P90:** 90% of users have a typical median inactivity gap of 5.00 days or less.
-- **P95:** 95% of users have a typical median inactivity gap of 8.67 days or less.
-- **P99:** 99% of users have a typical median inactivity gap of 22.38 days or less. This indicates a relatively long-tailed distribution, with approximately the highest 1% of users having larger typical inactivity gaps.
+- **P50:** 50% of users have a typical median inactivity gap of 1 day or less.
+- **P75:** 75% of users have a typical median inactivity gap of 3 days or less.
+- **P90:** 90% of users have a typical median inactivity gap of 5 days or less.
+- **P95:** 95% of users have a typical median inactivity gap of 8.7 days or less.
+- **P99:** 99% of users have a typical median inactivity gap of 22.4 days or less. This indicates a relatively long-tailed distribution, with approximately the highest 1% of users having larger typical inactivity gaps.
 
 | **Habitual Listening Frequency (N = 1,972 Users)** | **Median Inactivity Gap Across Users** |
 |---|---:|
-| Median (P50) | 1.00 day |
-| P75 | 3.00 days |
-| P90 | 5.00 days |
-| P95 | 8.67 days |
-| P99 | 22.38 days |
+| Median (P50) | 1 day |
+| P75 | 3 days |
+| P90 | 5 days |
+| P95 | 8.7 days |
+| P99 | 22.4 days |
 
 ![User-Level Median Inactivity Gaps (Days)](assets/figures/habitual_listening_frequency.svg)
 
 ---
 
 #### 2.2 Long Hiatus & Extended Break Incidence Across Users (`N = 1,972` Users)
-While **99%** (`1,952` users) of routine breaks resolve within **22.38 days**, multi-year observation windows (`2006–2017`) mean that most users eventually take at least one extended seasonal or multi-month hiatus (`user_max`) and still return to the platform:
-- The **median longest completed gap (`Median of user_max`)** across all `1,972` users is **60.00 days**—meaning roughly half (**49.95%**, `985` users) experience at least one break exceeding **60 days** before returning.
+While **99%** of users resolve routine breaks within **22.4 days**, multi-year observation windows (`2006–2017`) mean that most users eventually take at least one extended seasonal or multi-month hiatus (`user_max`) and still return to the platform:
+- The **median longest completed gap (`Median of user_max`)** across all `1,972` users is **60 days**—meaning roughly half (**49.95%**, `985` users) experience at least one break exceeding **60 days** before returning.
 - Nearly two-thirds (**64.35%**, `1,269` users) experience at least one break exceeding **30 days** before returning.
 
 | Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
@@ -96,7 +96,7 @@ While **99%** (`1,952` users) of routine breaks resolve within **22.38 days**, m
 | **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
 | **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
 | **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
-| **Median of User Max Completed Gaps (`user_max`)** | **60.00** days |
+| **Median of User Max Completed Gaps (`user_max`)** | **60** days |
 | **Max Completed Gap Among All Users (`global_max`)** | **3,979** days |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
