@@ -28,7 +28,7 @@ ListenBrainz/
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
     │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (0%–100%)
-    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=180d)
+    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=300d)
     │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (0%–100%)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
@@ -97,6 +97,10 @@ While **99%** of users resolve routine breaks within **22.4 days**, multi-year o
 | **Users with `>= 1` Completed Gap `>= 60` Days** | **50.25%** *(991 users)* |
 | **Users with `>= 1` Completed Gap `>= 90` Days** | **43.26%** *(853 users)* |
 | **Users with `>= 1` Completed Gap `>= 180` Days** | **30.98%** *(611 users)* |
+| **Users with `>= 1` Completed Gap `>= 210` Days** | **28.30%** *(558 users)* |
+| **Users with `>= 1` Completed Gap `>= 240` Days** | **25.30%** *(499 users)* |
+| **Users with `>= 1` Completed Gap `>= 270` Days** | **23.38%** *(461 users)* |
+| **Users with `>= 1` Completed Gap `>= 300` Days** | **21.86%** *(431 users)* |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
 

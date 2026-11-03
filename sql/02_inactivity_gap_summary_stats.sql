@@ -56,7 +56,11 @@ per_user_stats AS (
     IF(COUNTIF(g.inactive_days >= 30) > 0, 1, 0) AS has_gap_ge_30d,
     IF(COUNTIF(g.inactive_days >= 60) > 0, 1, 0) AS has_gap_ge_60d,
     IF(COUNTIF(g.inactive_days >= 90) > 0, 1, 0) AS has_gap_ge_90d,
-    IF(COUNTIF(g.inactive_days >= 180) > 0, 1, 0) AS has_gap_ge_180d
+    IF(COUNTIF(g.inactive_days >= 180) > 0, 1, 0) AS has_gap_ge_180d,
+    IF(COUNTIF(g.inactive_days >= 210) > 0, 1, 0) AS has_gap_ge_210d,
+    IF(COUNTIF(g.inactive_days >= 240) > 0, 1, 0) AS has_gap_ge_240d,
+    IF(COUNTIF(g.inactive_days >= 270) > 0, 1, 0) AS has_gap_ge_270d,
+    IF(COUNTIF(g.inactive_days >= 300) > 0, 1, 0) AS has_gap_ge_300d
   FROM completed_gaps g
   JOIN per_user_percentiles p USING (user_name)
   GROUP BY g.user_name
@@ -95,6 +99,14 @@ SELECT
   COUNTIF(has_gap_ge_90d = 1) AS users_with_gap_ge_90d,
   ROUND(100.0 * AVG(has_gap_ge_90d), 2) AS pct_users_with_gap_ge_90d,
   COUNTIF(has_gap_ge_180d = 1) AS users_with_gap_ge_180d,
-  ROUND(100.0 * AVG(has_gap_ge_180d), 2) AS pct_users_with_gap_ge_180d
+  ROUND(100.0 * AVG(has_gap_ge_180d), 2) AS pct_users_with_gap_ge_180d,
+  COUNTIF(has_gap_ge_210d = 1) AS users_with_gap_ge_210d,
+  ROUND(100.0 * AVG(has_gap_ge_210d), 2) AS pct_users_with_gap_ge_210d,
+  COUNTIF(has_gap_ge_240d = 1) AS users_with_gap_ge_240d,
+  ROUND(100.0 * AVG(has_gap_ge_240d), 2) AS pct_users_with_gap_ge_240d,
+  COUNTIF(has_gap_ge_270d = 1) AS users_with_gap_ge_270d,
+  ROUND(100.0 * AVG(has_gap_ge_270d), 2) AS pct_users_with_gap_ge_270d,
+  COUNTIF(has_gap_ge_300d = 1) AS users_with_gap_ge_300d,
+  ROUND(100.0 * AVG(has_gap_ge_300d), 2) AS pct_users_with_gap_ge_300d
 FROM per_user_stats
 CROSS JOIN median_of_user_stats m;

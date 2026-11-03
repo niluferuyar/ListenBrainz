@@ -56,6 +56,10 @@ While **99%** of users have a typical median gap of **22.4 days or shorter**, ov
 | **Users with `>= 1` Completed Gap `>= 60` Days** | **50.25%** *(991 users)* |
 | **Users with `>= 1` Completed Gap `>= 90` Days** | **43.26%** *(853 users)* |
 | **Users with `>= 1` Completed Gap `>= 180` Days** | **30.98%** *(611 users)* |
+| **Users with `>= 1` Completed Gap `>= 210` Days** | **28.30%** *(558 users)* |
+| **Users with `>= 1` Completed Gap `>= 240` Days** | **25.30%** *(499 users)* |
+| **Users with `>= 1` Completed Gap `>= 270` Days** | **23.38%** *(461 users)* |
+| **Users with `>= 1` Completed Gap `>= 300` Days** | **21.86%** *(431 users)* |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
 
