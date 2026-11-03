@@ -53,7 +53,7 @@ While **99%** of users have a typical median gap of **22.4 days or shorter**, ov
 - **6 to 11 Months (`>= 180` to `>= 330` days):** Nearly one-third (**30.98%**, `611` users) return after `>= 180` days, tapering steadily across 30-day increments from **28.30%** (`558` users) at `>= 210` days, **25.30%** (`499` users) at `>= 240` days, **23.38%** (`461` users) at `>= 270` days, and **21.86%** (`431` users) at `>= 300` days to **20.33%** (`401` users) at `>= 330` days.
 - **1 Year & Beyond (`>= 365` and `>= 395` days):** **18.66%** (`368` users) return after at least 1 full year (`>= 365` days) of inactivity, and **17.24%** (`340` users) still return after `>= 395` days.
 
-| Long Hiatus / Extended Break (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
+| Minimum Completed Inactivity Gap (Days) | Users Experiencing at Least One Qualifying Gap (%) | Number of Users |
 | :--- | ---: | ---: |
 | **`>= 30`** | **65.01%** | **1,282** |
 | **`>= 60`** | **50.25%** | **991** |
