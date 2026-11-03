@@ -64,7 +64,12 @@ inactive_days = DATE_DIFF(next_active_date, active_date, DAY) - 1
 
 Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions) represent continuous daily listening rather than inactivity, summary statistics are computed over **strictly positive completed inactivity gaps (`inactive_days >= 1`)**.
 
-> **Per-User Aggregation Methodology**: The analysis follows four steps: (1) collapse each user's listening activity into unique calendar activity days; (2) calculate the completed inactivity gaps (`inactive_days >= 1`) between consecutive activity days for each user; (3) calculate descriptive statistics, including the median gap, for each user; and (4) calculate the distribution of individual users' typical inactivity gaps across the population of `N = 1,972` eligible users (with each user contributing one observation). *(Note: Out of the `2,039` scoped users, `25` users were active on only 1 single day and `42` users listened on unbroken consecutive days with `inactive_days = 0`, leaving **1,972 users** who experienced at least one `>= 1` day completed inactivity gap.)*
+> **Why Per-User Statistics Are Calculated First (`N = 1,972` Users)**
+> Frequent daily listeners generate hundreds of short 1–2 day breaks, whereas occasional listeners may have only a few multi-year gaps. To prevent heavy listeners from dominating the results, inactivity statistics are **first calculated for each user individually and then summarized across the user population** (with each user contributing one observation):
+> 1. Collapse each user's listening history into unique active UTC calendar days.
+> 2. Calculate all completed inactivity gaps (`inactive_days >= 1`) between consecutive active days for each user.
+> 3. Compute user-level summary metrics—including each user's typical (median) gap and longest (`user_max`) gap.
+> 4. Summarize those user-level metrics across the **1,972** eligible users. *(Out of the 2,039 scoped users, 25 were active on only a single day and 42 listened strictly on consecutive days with `inactive_days = 0`, leaving 1,972 users with at least one completed inactivity gap of 1 day or longer.)*
 
 #### 2.1 Habitual Listening Frequency — Per-User Median Percentiles (`N = 1,972` Users)
 The percentiles below describe the distribution of **user-level median inactivity gaps** across the `1,972` users (each user contributing one observation), rather than the pooled distribution of all individual inactivity gaps or the percentage of listening sessions followed by a return within a given number of days:

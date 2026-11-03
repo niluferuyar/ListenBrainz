@@ -19,11 +19,20 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 
 ## 2. Per-User Aggregated Inactivity Statistics (`inactive_days >= 1`, `N = 1,972` Users)
 
-> **Why Per-User Statistics Are Calculated First**: In order to avoid heavy listeners and extreme outlier users biasing the statistics (since frequent daily listeners generate hundreds of short 1–2 day breaks, while rare returners can have multi-year gaps), percentiles (`P50`, `P75`, `P90`, `P95`, `P99`) and maximum gap lengths are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**.
+> **Why Per-User Statistics Are Calculated First**
+> Frequent daily listeners generate hundreds of short 1–2 day breaks, whereas occasional listeners may have only a few multi-year gaps. Pooling all inactivity gaps together would allow heavy listeners to dominate the distribution. To give every user equal weight, summary statistics (such as median and maximum gap lengths) are **first calculated for each user individually (`N = 1,972` users) and then summarized across the user population**.
 >
-> **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day completed inactivity gap.
+> **Why `N = 1,972` Out of `2,039` Scoped Users?**
+> Recording a completed inactivity gap (`inactive_days >= 1`) requires a user to listen on one day, pause for at least one full calendar day, and return on a later day. Out of the **2,039** users in the 2006–2017 dataset, **67 users** had no completed gaps of 1 day or longer:
+> - **25 users** were active on only a single calendar day.
+> - **42 users** listened on consecutive days (`inactive_days = 0`) without ever taking a 1+ day break before their final recorded activity.
+>
+> The remaining **1,972 users** experienced at least one completed inactivity gap of 1 day or longer and form the analysis cohort below.
 
-Because **day-to-day habitual listening frequency** (each user's typical median gap `user_p50`), **extended hiatus incidence** (what percentage of users ever experience at least one break `>= X` days over `2006–2017`), and **maximum user gap distribution** (each user's single longest completed break `user_max`) measure three distinct behavioral dimensions, we separate them into three dedicated tables and charts below.
+To capture both routine listening habits and long-term return behavior across the 2006–2017 window, the analysis is organized into three complementary views:
+1. **Habitual Listening Frequency (Section 2.1):** The distribution of each user's typical (median) inactivity gap.
+2. **Extended Inactivity Gap Incidence (Section 2.2):** The share of users who experience at least one break meeting or exceeding candidate thresholds (30 to 395 days) before returning.
+3. **User-Level Maximum Inactivity Gaps (Section 2.3):** The distribution of each user's single longest completed break (`user_max`).
 
 ---
 
