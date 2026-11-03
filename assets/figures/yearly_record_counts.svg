@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="100%" height="100%" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-  <rect width="100%" height="100%" rx="12" fill="#100122"/>
+  <rect width="100%" height="100%" rx="12" fill="#0b1528"/>
   <text x="76" y="34" fill="#f4f4f5" font-size="18" font-weight="600">ListenBrainz Yearly Listening Volume Across Full Dataset (1970–2018)</text>
   <text x="76" y="54" fill="#a1a1aa" font-size="12.5">Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)</text>
   <rect x="76" y="66" width="12" height="12" rx="3" fill="#3b82f6"/>
@@ -7,17 +7,17 @@
   <rect x="330" y="66" width="12" height="12" rx="3" fill="#52525b"/>
   <text x="348" y="76" fill="#a1a1aa" font-size="12">Excluded Out-of-Scope Years (1970 Epoch Placeholder, 1991–2005 Ramp-Up, 2018 Partial Year)</text>
 
-  <line x1="76.0" y1="420.0" x2="954.0" y2="420.0" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="420.0" x2="954.0" y2="420.0" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="424.0" fill="#a1a1aa" font-size="11.5" text-anchor="end">0</text>
-  <line x1="76.0" y1="351.1" x2="954.0" y2="351.1" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="351.1" x2="954.0" y2="351.1" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="355.1" fill="#a1a1aa" font-size="11.5" text-anchor="end">4M</text>
-  <line x1="76.0" y1="282.2" x2="954.0" y2="282.2" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="282.2" x2="954.0" y2="282.2" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="286.2" fill="#a1a1aa" font-size="11.5" text-anchor="end">8M</text>
-  <line x1="76.0" y1="213.3" x2="954.0" y2="213.3" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="213.3" x2="954.0" y2="213.3" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="217.3" fill="#a1a1aa" font-size="11.5" text-anchor="end">12M</text>
-  <line x1="76.0" y1="144.4" x2="954.0" y2="144.4" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="144.4" x2="954.0" y2="144.4" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="148.4" fill="#a1a1aa" font-size="11.5" text-anchor="end">16M</text>
-  <line x1="76.0" y1="110.0" x2="954.0" y2="110.0" stroke="#241338" stroke-width="1"/>
+  <line x1="76.0" y1="110.0" x2="954.0" y2="110.0" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="114.0" fill="#a1a1aa" font-size="11.5" text-anchor="end">18M</text>
   <rect x="84.4" y="413.6" width="32.0" height="6.4" rx="4" fill="#52525b"/>
   <text x="100.4" y="407.6" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">370K</text>
