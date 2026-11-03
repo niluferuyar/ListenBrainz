@@ -23,7 +23,7 @@ To establish an evidence-based behavioral churn threshold, we query the scoped t
 >
 > **Why `N = 1,972` Users Out of `2,039` Scoped Users?** To have a completed inactivity gap (`inactive_days >= 1`), a user must be active on a day, pause for at least 1 full calendar day, and return on a later active day. Out of the `2,039` users in `listen_analysis_filtered`, **67 users** had zero `>= 1` day completed gaps (**25 users** were active on only 1 single day in the dataset, and **42 users** listened every single consecutive day with `inactive_days = 0` without ever taking a `>= 1` day break before stopping). The remaining **1,972 users** experienced at least one `>= 1` day completed inactivity gap.
 
-Because **day-to-day habitual listening frequency** (what fraction of a user's gaps resolve within `X` days) and **multi-year hiatus incidence** (what percentage of users ever experience at least one extended break `> X` days over `2006–2017`) measure two distinct behavioral dimensions, we separate them into two dedicated tables and charts below.
+Because **day-to-day habitual listening frequency** (each user's typical median gap `user_p50`), **extended hiatus incidence** (what percentage of users ever experience at least one break `>= X` days over `2006–2017`), and **maximum user gap distribution** (each user's single longest completed break `user_max`) measure three distinct behavioral dimensions, we separate them into three dedicated tables and charts below.
 
 ---
 
@@ -48,7 +48,10 @@ The percentiles below describe the distribution of **user-level median inactivit
 ---
 
 ### 2.2 Long Hiatus & Extended Break Incidence Across Users
-While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`>= 30d`, `>= 60d`, `>= 90d`, or `>= 180d`) and subsequently return:
+While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`>= 30` through `>= 395` days) and subsequently return:
+- **1 to 3 Months (`>= 30` to `>= 90` days):** Nearly two-thirds (**65.01%**, `1,282` users) return after a break of `>= 30` days, over half (**50.25%**, `991` users) return after `>= 60` days, and **43.26%** (`853` users) return after `>= 90` days.
+- **6 to 11 Months (`>= 180` to `>= 330` days):** Nearly one-third (**30.98%**, `611` users) return after `>= 180` days, tapering steadily across 30-day increments from **28.30%** (`558` users) at `>= 210` days, **25.30%** (`499` users) at `>= 240` days, **23.38%** (`461` users) at `>= 270` days, and **21.86%** (`431` users) at `>= 300` days to **20.33%** (`401` users) at `>= 330` days.
+- **1 Year & Beyond (`>= 365` and `>= 395` days):** **18.66%** (`368` users) return after at least 1 full year (`>= 365` days) of inactivity, and **17.24%** (`340` users) still return after `>= 395` days.
 
 | Long Hiatus / Extended Break (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
 | :--- | ---: | ---: |
@@ -92,7 +95,7 @@ Examining the distribution of each user's single longest completed break (`user_
 ---
 
 ## 3. User-Level Return Behavior Across Candidate Churn Windows
-To complement the cumulative hiatus incidence above (`> 30d`, `> 60d`, `> 90d`, `> 180d`), the table below breaks down user return counts and total completed gap occurrences across specific candidate inactivity windows:
+To complement the cumulative hiatus incidence above (`>= 30` through `>= 395` days), the table below breaks down user return counts and total completed gap occurrences across specific candidate inactivity windows:
 
 | Inactivity Window (`inactive_days`) | Distinct Users Returning | % of Active User Base (N = 1,972) | Completed Gaps |
 | :--- | ---: | ---: | ---: |

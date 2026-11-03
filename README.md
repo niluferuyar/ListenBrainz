@@ -27,9 +27,9 @@ ListenBrainz/
     ├── figures/                                     # Crisp SVG vector charts & 300-DPI PNG exports
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
-    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (0%–100%)
-    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=390d)
-    │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (0%–100%)
+    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (1d–30d, 0%–100%)
+    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=395d)
+    │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (1d–3,507d, 0%–100%)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
 ```
@@ -88,8 +88,9 @@ The percentiles below describe the distribution of **user-level median inactivit
 
 #### 2.2 Long Hiatus & Extended Break Incidence Across Users (`N = 1,972` Users)
 While **99%** of users resolve routine breaks within **22.4 days**, multi-year observation windows (`2006–2017`) mean that most users eventually take at least one extended seasonal or multi-month hiatus (`user_max`) and still return to the platform:
-- Nearly two-thirds (**65.01%**, `1,282` users) experience at least one break of **30 days or more** (`>= 30` days) before returning.
-- Over half (**50.25%**, `991` users) experience at least one break of **60 days or more** (`>= 60` days) before returning.
+- **1 to 3 Months (`>= 30` to `>= 90` days):** Nearly two-thirds (**65.01%**, `1,282` users) return after a break of `>= 30` days, over half (**50.25%**, `991` users) return after `>= 60` days, and **43.26%** (`853` users) return after `>= 90` days.
+- **6 to 11 Months (`>= 180` to `>= 330` days):** Nearly one-third (**30.98%**, `611` users) return after `>= 180` days, tapering steadily across 30-day increments from **28.30%** (`558` users) at `>= 210` days, **25.30%** (`499` users) at `>= 240` days, **23.38%** (`461` users) at `>= 270` days, and **21.86%** (`431` users) at `>= 300` days to **20.33%** (`401` users) at `>= 330` days.
+- **1 Year & Beyond (`>= 365` and `>= 395` days):** **18.66%** (`368` users) return after a full year or more (`>= 365` days) of inactivity, and **17.24%** (`340` users) still return after `>= 395` days.
 
 | Long Hiatus / Extended Break (Days) | % of Active User Base (N = 1,972) | Distinct Users Returning |
 | :--- | ---: | ---: |
