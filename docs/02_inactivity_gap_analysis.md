@@ -28,20 +28,20 @@ Because **day-to-day habitual listening frequency** (what fraction of a user's g
 ---
 
 ### 2.1 Habitual Listening Frequency — Per-User Median Percentiles (`N = 1,972` Users)
-Computing each percentile (`P50`, `P75`, `P90`, `P95`, `P99`) within each user's completed gaps first—and taking the **median across all `1,972` users**—cleanly isolates true habitual listening frequency from one-off multi-month outliers:
-- **50% (`P50`, `986` users)** of a typical user's completed breaks last **1.00 day**.
-- **75% (`P75`, `1,479` users)** resolve within **3.00 days**.
-- **90% (`P90`, `1,775` users)** resolve within **5.00 days**.
-- **95% (`P95`, `1,873` users)** resolve within **8.67 days**.
-- **99% (`P99`, `1,952` users)** resolve within **22.38 days** (~3 weeks).
+Computing each percentile (`P50`, `P75`, `P90`, `P95`, `P99`) within each user's completed gaps first—and taking the **median across all `1,972` users**—cleanly isolates true habitual listening frequency from one-off multi-month outliers, while the non-cumulative daily user count (`1d` to `30d`) shows the immediate drop-off from Day 1 onward:
+- **`P50` (`1.00` day)**: **1,935 users** (**98.12%**) experience 1-day completed breaks.
+- **`P75` (`3.00` days)**: **1,742 users** (**88.34%**) experience 3-day completed breaks.
+- **`P90` (`5.00` days)**: **1,592 users** (**80.73%**) experience 5-day completed breaks.
+- **`P95` (`8.67` days)**: **1,178 users** (**59.74%**) experience 9-day completed breaks.
+- **`P99` (`22.38` days)**: **352 users** (**17.85%**) experience 22-day completed breaks.
 
-| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Cumulative User Count<br>(`user_count`) |
+| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Distinct User Count<br>*(Non-Cumulative)* |
 | :--- | ---: | ---: |
-| **Median (`P50`)** | **1.00** day | **986** users *(50%)* |
-| **`P75`** | **3.00** days | **1,479** users *(75%)* |
-| **`P90`** | **5.00** days | **1,775** users *(90%)* |
-| **`P95`** | **8.67** days | **1,873** users *(95%)* |
-| **`P99`** | **22.38** days | **1,952** users *(99%)* |
+| **Median (`P50`)** | **1.00** day | **1,935** users *(98.12%)* |
+| **`P75`** | **3.00** days | **1,742** users *(88.34%)* |
+| **`P90`** | **5.00** days | **1,592** users *(80.73%)* |
+| **`P95`** | **8.67** days | **1,178** users *(59.74%, Day 9)* |
+| **`P99`** | **22.38** days | **352** users *(17.85%, Day 22)* |
 
 ![Habitual Listening Frequency Across Users](../assets/figures/habitual_listening_frequency.svg)
 

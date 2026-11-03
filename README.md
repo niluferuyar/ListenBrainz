@@ -27,7 +27,7 @@ ListenBrainz/
     ├── figures/                                     # Crisp SVG vector charts & 300-DPI PNG exports
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
-    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: Habitual listening frequency by cumulative user count (0–1,972)
+    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: Non-cumulative distinct user count per day (1–30d) + percentiles
     │   └── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>30d..>180d)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
@@ -66,18 +66,20 @@ Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions
 > **Per-User Aggregation Methodology**: In order to avoid heavy listeners and extreme outlier users biasing the statistics, percentiles (`P50`, `P75`, `P90`, `P95`, `P99`) and maximum gap lengths are **first calculated for each user individually (`N = 1,972` users) and then aggregated across all users using the median**. *(Note: Out of the `2,039` scoped users, `25` users were active on only 1 single day and `42` users listened on unbroken consecutive days with `inactive_days = 0`, leaving **1,972 users** who experienced at least one `>= 1` day completed inactivity gap.)*
 
 #### 2.1 Habitual Listening Frequency — Per-User Median Percentiles (`N = 1,972` Users)
-Isolating the **median across users** for each percentile cleanly captures the typical listener's day-to-day habitual listening frequency without distortion from rare, multi-month hiatuses:
-- **50% (`P50`, `986` users)** correspond to a completed inactivity gap of **1.00 day**.
-- **90% (`P90`, `1,775` users)** resolve within **5.00 days**.
-- **99% (`P99`, `1,952` users)** resolve within **22.38 days** (~3 weeks).
+Isolating the **median across users** for each percentile cleanly captures the typical listener's day-to-day habitual listening frequency without distortion from rare, multi-month hiatuses, while the daily distinct user count (`1d` to `30d`) shows the non-cumulative drop-off across gap durations:
+- **`P50` (`1.00` day)**: **1,935 users** (**98.12%**) experience 1-day completed breaks.
+- **`P75` (`3.00` days)**: **1,742 users** (**88.34%**) experience 3-day completed breaks.
+- **`P90` (`5.00` days)**: **1,592 users** (**80.73%**) experience 5-day completed breaks.
+- **`P95` (`8.67` days)**: **1,178 users** (**59.74%**) experience 9-day completed breaks.
+- **`P99` (`22.38` days)**: **352 users** (**17.85%**) experience 22-day completed breaks.
 
-| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Cumulative User Count<br>(`user_count`) |
+| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Distinct User Count<br>*(Non-Cumulative)* |
 | :--- | ---: | ---: |
-| **Median (`P50`)** | **1.00** day | **986** users *(50%)* |
-| **`P75`** | **3.00** days | **1,479** users *(75%)* |
-| **`P90`** | **5.00** days | **1,775** users *(90%)* |
-| **`P95`** | **8.67** days | **1,873** users *(95%)* |
-| **`P99`** | **22.38** days | **1,952** users *(99%)* |
+| **Median (`P50`)** | **1.00** day | **1,935** users *(98.12%)* |
+| **`P75`** | **3.00** days | **1,742** users *(88.34%)* |
+| **`P90`** | **5.00** days | **1,592** users *(80.73%)* |
+| **`P95`** | **8.67** days | **1,178** users *(59.74%, Day 9)* |
+| **`P99`** | **22.38** days | **352** users *(17.85%, Day 22)* |
 
 ![Habitual Listening Frequency Across Users](assets/figures/habitual_listening_frequency.svg)
 
