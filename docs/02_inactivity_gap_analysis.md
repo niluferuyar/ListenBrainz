@@ -48,7 +48,7 @@ The percentiles below describe the distribution of **user-level median inactivit
 ---
 
 ### 2.2 Long Hiatus & Extended Break Incidence Across Users
-While **99%** of users have a typical median gap of **22.4 days or shorter**, a typical user's **single longest completed break (`user_max`, the 100th percentile of their personal gap distribution)** has a median of **60 days** across the `1,972` users. Consequently, over the 12-year observation window (`2006–2017`), a large proportion of users take at least one extended break (`> 30d`, `> 60d`, `> 90d`, or `> 180d`) and subsequently return:
+While **99%** of users have a typical median gap of **22.4 days or shorter**, over the 12-year observation window (`2006–2017`) a large proportion of users take at least one extended break (`> 30d`, `> 60d`, `> 90d`, or `> 180d`) and subsequently return:
 
 | Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
 | :--- | ---: |
@@ -56,13 +56,29 @@ While **99%** of users have a typical median gap of **22.4 days or shorter**, a 
 | **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
 | **Users with `>= 1` Completed Gap `> 90` Days** | **43.00%** *(848 users)* |
 | **Users with `>= 1` Completed Gap `> 180` Days** | **30.88%** *(609 users)* |
-| **Median (`P50`) of User Max Completed Gaps (`user_max`)** | **60** days |
-| **`P90` of User Max Completed Gaps (`user_max`)** | **664.6** days |
-| **`P95` of User Max Completed Gaps (`user_max`)** | **1,103.2** days |
-| **`P99` of User Max Completed Gaps (`user_max`)** | **2,120.5** days |
-| **Max Completed Gap Among All Users (`global_max`)** | **3,507** days |
 
 ![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
+
+---
+
+### 2.3 User-Level Maximum Completed Inactivity Gaps (`user_max`, `N = 1,972` Users)
+Examining the distribution of each user's single longest completed break (`user_max`) across the `1,972` users shows the full range of multi-month and multi-year returns:
+- **P50 (Median):** 50% of users have a maximum completed gap of **60 days** or less.
+- **P75:** 75% of users have a maximum completed gap of **242 days** or less.
+- **P90:** 90% of users have a maximum completed gap of **664.6 days** or less.
+- **P95:** 95% of users have a maximum completed gap of **1,103.2 days** or less.
+- **P99:** 99% of users have a maximum completed gap of **2,120.5 days** or less, up to a global maximum of **3,507 days**.
+
+| **User-Level Maximum Inactivity Gap (`user_max`, N = 1,972 Users)** | **Maximum Inactivity Gap Across Users** |
+|---|---:|
+| Median (P50) | 60 days |
+| P75 | 242 days |
+| P90 | 664.6 days |
+| P95 | 1,103.2 days |
+| P99 | 2,120.5 days |
+| Max Completed Gap Among All Users (`global_max`) | 3,507 days |
+
+![User-Level Maximum Completed Inactivity Gaps (Days)](../assets/figures/user_max_inactivity_gaps.svg)
 
 > **Interactive Widget**: Open [`assets/interactive/inactivity_gaps_chart.html`](../assets/interactive/inactivity_gaps_chart.html) in any browser to switch interactively between the **Habitual Listening Frequency** chart and the **Long Hiatus User Incidence** bar chart.
 
