@@ -6,52 +6,64 @@
     </linearGradient>
   </defs>
   <rect width="980" height="480" rx="12" fill="#0b1528"/>
-  <text x="78" y="34" fill="#f4f4f5" font-size="18" font-weight="600">Users Experiencing Extended Inactivity Hiatuses Before Returning (2006–2017)</text>
-  <text x="78" y="55" fill="#a1a1aa" font-size="12">Percentage &amp; Count of Active Users (N = 1,972) with &gt;= 1 Completed Gap Meeting or Exceeding Candidate Thresholds (Median User Max = 60d)</text>
-  <line x1="78" y1="400.0" x2="948" y2="400.0" stroke="#1e293b" stroke-width="1" />
-  <text x="68" y="404.0" fill="#a1a1aa" font-size="12" text-anchor="end">0%</text>
-  <line x1="78" y1="321.5" x2="948" y2="321.5" stroke="#1e293b" stroke-width="1" />
-  <text x="68" y="325.5" fill="#a1a1aa" font-size="12" text-anchor="end">20%</text>
-  <line x1="78" y1="243.0" x2="948" y2="243.0" stroke="#1e293b" stroke-width="1" />
-  <text x="68" y="247.0" fill="#a1a1aa" font-size="12" text-anchor="end">40%</text>
-  <line x1="78" y1="203.8" x2="948" y2="203.8" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
-  <text x="68" y="207.8" fill="#a1a1aa" font-size="12" text-anchor="end">50%</text>
-  <line x1="78" y1="164.5" x2="948" y2="164.5" stroke="#1e293b" stroke-width="1" />
-  <text x="68" y="168.5" fill="#a1a1aa" font-size="12" text-anchor="end">60%</text>
-  <line x1="78" y1="86.0" x2="948" y2="86.0" stroke="#1e293b" stroke-width="1" />
-  <text x="68" y="90.0" fill="#a1a1aa" font-size="12" text-anchor="end">80%</text>
-  <text x="513.0" y="456" fill="#d4d4d8" font-size="13" font-weight="500" text-anchor="middle">Completed Inactivity Hiatus Threshold (inactive_days)</text>
+  <text x="76" y="34" fill="#f4f4f5" font-size="18" font-weight="600">Users Experiencing Extended Inactivity Hiatuses Before Returning (2006–2017)</text>
+  <text x="76" y="55" fill="#a1a1aa" font-size="12">Percentage &amp; Count of Active Users (N = 1,972) with &gt;= 1 Completed Gap Meeting or Exceeding Candidate Thresholds (Median User Max = 60d)</text>
+  <line x1="76" y1="400.0" x2="954" y2="400.0" stroke="#1e293b" stroke-width="1" />
+  <text x="66" y="404.0" fill="#a1a1aa" font-size="12" text-anchor="end">0%</text>
+  <line x1="76" y1="321.5" x2="954" y2="321.5" stroke="#1e293b" stroke-width="1" />
+  <text x="66" y="325.5" fill="#a1a1aa" font-size="12" text-anchor="end">20%</text>
+  <line x1="76" y1="243.0" x2="954" y2="243.0" stroke="#1e293b" stroke-width="1" />
+  <text x="66" y="247.0" fill="#a1a1aa" font-size="12" text-anchor="end">40%</text>
+  <line x1="76" y1="203.8" x2="954" y2="203.8" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="66" y="207.8" fill="#a1a1aa" font-size="12" text-anchor="end">50%</text>
+  <line x1="76" y1="164.5" x2="954" y2="164.5" stroke="#1e293b" stroke-width="1" />
+  <text x="66" y="168.5" fill="#a1a1aa" font-size="12" text-anchor="end">60%</text>
+  <line x1="76" y1="86.0" x2="954" y2="86.0" stroke="#1e293b" stroke-width="1" />
+  <text x="66" y="90.0" fill="#a1a1aa" font-size="12" text-anchor="end">80%</text>
+  <text x="515.0" y="458" fill="#d4d4d8" font-size="13" font-weight="500" text-anchor="middle">Completed Inactivity Hiatus Threshold (inactive_days)</text>
   <text x="22" y="243.0" fill="#d4d4d8" font-size="13" font-weight="500" text-anchor="middle" transform="rotate(-90, 22, 243.0)">% of Users Returning After Hiatus (N = 1,972)</text>
-  <rect x="105.4" y="144.8" width="54" height="255.2" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="132.4" y="123.8" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">65.01%</text>
-  <text x="132.4" y="138.8" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(1,282 users)</text>
-  <text x="132.4" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 30 Days</text>
-  <rect x="214.1" y="202.8" width="54" height="197.2" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="241.1" y="181.8" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">50.25%</text>
-  <text x="241.1" y="196.8" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(991 users)</text>
-  <text x="241.1" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 60 Days</text>
-  <rect x="322.9" y="230.2" width="54" height="169.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="349.9" y="209.2" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">43.26%</text>
-  <text x="349.9" y="224.2" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(853 users)</text>
-  <text x="349.9" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 90 Days</text>
-  <rect x="431.6" y="278.4" width="54" height="121.6" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="458.6" y="257.4" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">30.98%</text>
-  <text x="458.6" y="272.4" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(611 users)</text>
-  <text x="458.6" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 180 Days</text>
-  <rect x="540.4" y="288.9" width="54" height="111.1" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="567.4" y="267.9" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">28.30%</text>
-  <text x="567.4" y="282.9" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(558 users)</text>
-  <text x="567.4" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 210 Days</text>
-  <rect x="649.1" y="300.7" width="54" height="99.3" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="676.1" y="279.7" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">25.30%</text>
-  <text x="676.1" y="294.7" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(499 users)</text>
-  <text x="676.1" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 240 Days</text>
-  <rect x="757.9" y="308.2" width="54" height="91.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="784.9" y="287.2" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">23.38%</text>
-  <text x="784.9" y="302.2" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(461 users)</text>
-  <text x="784.9" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 270 Days</text>
-  <rect x="866.6" y="314.2" width="54" height="85.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
-  <text x="893.6" y="293.2" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">21.86%</text>
-  <text x="893.6" y="308.2" fill="#a1a1aa" font-size="11" font-weight="500" text-anchor="middle">(431 users)</text>
-  <text x="893.6" y="422" fill="#f4f4f5" font-size="12.5" font-weight="600" text-anchor="middle">&gt;= 300 Days</text>
+  <rect x="94.9" y="144.8" width="42" height="255.2" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="115.9" y="124.8" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">65.01%</text>
+  <text x="115.9" y="138.8" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(1,282u)</text>
+  <text x="115.9" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 30d</text>
+  <rect x="174.7" y="202.8" width="42" height="197.2" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="195.7" y="182.8" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">50.25%</text>
+  <text x="195.7" y="196.8" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(991u)</text>
+  <text x="195.7" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 60d</text>
+  <rect x="254.5" y="230.2" width="42" height="169.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="275.5" y="210.2" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">43.26%</text>
+  <text x="275.5" y="224.2" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(853u)</text>
+  <text x="275.5" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 90d</text>
+  <rect x="334.4" y="278.4" width="42" height="121.6" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="355.4" y="258.4" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">30.98%</text>
+  <text x="355.4" y="272.4" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(611u)</text>
+  <text x="355.4" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 180d</text>
+  <rect x="414.2" y="288.9" width="42" height="111.1" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="435.2" y="268.9" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">28.30%</text>
+  <text x="435.2" y="282.9" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(558u)</text>
+  <text x="435.2" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 210d</text>
+  <rect x="494.0" y="300.7" width="42" height="99.3" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="515.0" y="280.7" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">25.30%</text>
+  <text x="515.0" y="294.7" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(499u)</text>
+  <text x="515.0" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 240d</text>
+  <rect x="573.8" y="308.2" width="42" height="91.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="594.8" y="288.2" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">23.38%</text>
+  <text x="594.8" y="302.2" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(461u)</text>
+  <text x="594.8" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 270d</text>
+  <rect x="653.6" y="314.2" width="42" height="85.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="674.6" y="294.2" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">21.86%</text>
+  <text x="674.6" y="308.2" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(431u)</text>
+  <text x="674.6" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 300d</text>
+  <rect x="733.5" y="320.2" width="42" height="79.8" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="754.5" y="300.2" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">20.33%</text>
+  <text x="754.5" y="314.2" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(401u)</text>
+  <text x="754.5" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 330d</text>
+  <rect x="813.3" y="326.0" width="42" height="74.0" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="834.3" y="306.0" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">18.86%</text>
+  <text x="834.3" y="320.0" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(372u)</text>
+  <text x="834.3" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 360d</text>
+  <rect x="893.1" y="331.5" width="42" height="68.5" rx="5" fill="url(#barGrad)" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="914.1" y="311.5" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">17.44%</text>
+  <text x="914.1" y="325.5" fill="#a1a1aa" font-size="10.5" font-weight="500" text-anchor="middle">(344u)</text>
+  <text x="914.1" y="422" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle">&gt;= 390d</text>
 </svg>
