@@ -71,7 +71,7 @@ Isolating the **median across users** for each percentile cleanly captures the t
 - **90% (`P90`, `1,775` users)** resolve within **5.00 days**.
 - **99% (`P99`, `1,952` users)** resolve within **22.38 days** (~3 weeks).
 
-| Habitual Listening Frequency (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* | Cumulative User Count (`user_count`) |
+| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Cumulative User Count<br>(`user_count`) |
 | :--- | ---: | ---: |
 | **Median (`P50`)** | **1.00** day | **986** users *(50%)* |
 | **`P75`** | **3.00** days | **1,479** users *(75%)* |
@@ -88,7 +88,7 @@ While **99%** (`1,952` users) of routine breaks resolve within **22.38 days**, m
 - The **median longest completed gap (`Median of user_max`)** across all `1,972` users is **60.00 days**—meaning roughly half (**49.95%**, `985` users) experience at least one break exceeding **60 days** before returning.
 - Nearly two-thirds (**64.35%**, `1,269` users) experience at least one break exceeding **30 days** before returning.
 
-| Long Hiatus / Extended Break Metric (`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
+| Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
 | :--- | ---: |
 | **Users with `>= 1` Completed Gap `> 30` Days** | **64.35%** *(1,269 users)* |
 | **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |

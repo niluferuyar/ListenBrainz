@@ -35,7 +35,7 @@ Computing each percentile (`P50`, `P75`, `P90`, `P95`, `P99`) within each user's
 - **95% (`P95`, `1,873` users)** resolve within **8.67 days**.
 - **99% (`P99`, `1,952` users)** resolve within **22.38 days** (~3 weeks).
 
-| Habitual Listening Frequency (`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users *(Typical User)* | Cumulative User Count (`user_count`) |
+| Habitual Listening Frequency<br>(`inactive_days >= 1`, `N = 1,972` Users) | Median Across Users<br>*(Typical User)* | Cumulative User Count<br>(`user_count`) |
 | :--- | ---: | ---: |
 | **Median (`P50`)** | **1.00** day | **986** users *(50%)* |
 | **`P75`** | **3.00** days | **1,479** users *(75%)* |
@@ -50,7 +50,7 @@ Computing each percentile (`P50`, `P75`, `P90`, `P95`, `P99`) within each user's
 ### 2.2 Long Hiatus & Extended Break Incidence Across Users
 While **99%** (`1,952` users) of a typical user's gaps are **22.38 days or shorter**, a typical user's **single longest completed break (`user_max`, the 100th percentile of their personal gap distribution)** has a median of **60.00 days** across the `1,972` users. Consequently, over the 12-year observation window (`2006–2017`), a large proportion of users take at least one extended break (`> 30d`, `> 60d`, `> 90d`, or `> 180d`) and subsequently return:
 
-| Long Hiatus / Extended Break Metric (`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
+| Long Hiatus / Extended Break Metric<br>(`inactive_days >= 1`, `N = 1,972` Users) | Value Across Users |
 | :--- | ---: |
 | **Users with `>= 1` Completed Gap `> 30` Days** | **64.35%** *(1,269 users)* |
 | **Users with `>= 1` Completed Gap `> 60` Days** | **49.95%** *(985 users)* |
