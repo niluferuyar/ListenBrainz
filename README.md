@@ -137,5 +137,5 @@ Examining the distribution of each user's single longest completed inactivity ga
 
 ![User-Level Maximum Completed Inactivity Gaps (Days)](assets/figures/user_max_inactivity_gaps.svg)
 
-- Full step-by-step analysis and user-level return breakdowns: [`docs/02_inactivity_gap_analysis.md`](docs/02_inactivity_gap_analysis.md)
+- Full step-by-step analysis: [`docs/02_inactivity_gap_analysis.md`](docs/02_inactivity_gap_analysis.md)
 - Interactive chart widget: [`assets/interactive/inactivity_gaps_chart.html`](assets/interactive/inactivity_gaps_chart.html)

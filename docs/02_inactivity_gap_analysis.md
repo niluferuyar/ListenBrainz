@@ -102,26 +102,10 @@ Examining the distribution of each user's single longest completed break (`user_
 
 ![User-Level Maximum Completed Inactivity Gaps (Days)](../assets/figures/user_max_inactivity_gaps.svg)
 
-> **Interactive Widget**: Open [`assets/interactive/inactivity_gaps_chart.html`](../assets/interactive/inactivity_gaps_chart.html) in any browser to switch interactively between the **Habitual Listening Frequency** chart and the **Long Hiatus User Incidence** bar chart.
+> **Interactive Widget**: Open [`assets/interactive/inactivity_gaps_chart.html`](../assets/interactive/inactivity_gaps_chart.html) in any browser to switch interactively between the **Habitual Listening Frequency** chart and the **Extended Inactivity Gap Incidence** bar chart.
 
 ---
 
-## 3. User-Level Return Behavior Across Candidate Churn Windows
-To complement the cumulative hiatus incidence above (`>= 30` through `>= 395` days), the table below breaks down user return counts and total completed gap occurrences across specific candidate inactivity windows:
-
-| Inactivity Window (`inactive_days`) | Distinct Users Returning | % of Active User Base (N = 1,972) | Completed Gaps |
-| :--- | ---: | ---: | ---: |
-| **`30 <= inactive_days < 60`** *(returned between 30 and 59 days)* | **1,047** | **53.09%** | **3,522** |
-| **`inactive_days > 60`** *(returned after > 60 days)* | **985** | **49.95%** | **3,106** |
-| **`60 < inactive_days <= 90`** *(returned between 61 and 90 days)* | **572** | **29.01%** | **1,014** |
-| **`inactive_days >= 90`** *(returned after >= 90 days)* | **853** | **43.26%** | **2,120** |
-| **`inactive_days >= 180`** *(returned after >= 180 days)* | **611** | **30.98%** | **1,034** |
-| **`inactive_days >= 365`** *(returned after >= 1 year)* | **368** | **18.66%** | **469** |
-
-- **BigQuery Table of >= 90-Day Returning Users**: Saved as `listenbrainz1.listenbrainz.users_inactive_90plus_days` (853 rows) and exported to [`data/users_inactive_90plus_days.csv`](../data/users_inactive_90plus_days.csv).
-
----
-
-## 4. Reproducible SQL Queries
-- Per-User Median Percentiles & Long Hiatus Incidence: [`sql/02_inactivity_gap_summary_stats.sql`](../sql/02_inactivity_gap_summary_stats.sql)
+## 3. Reproducible SQL Queries
+- Per-User Median Percentiles & Extended Inactivity Gap Incidence: [`sql/02_inactivity_gap_summary_stats.sql`](../sql/02_inactivity_gap_summary_stats.sql)
 - Returning Users (>= 90 Days) Table DDL: [`sql/03_users_inactive_90plus_days.sql`](../sql/03_users_inactive_90plus_days.sql)
