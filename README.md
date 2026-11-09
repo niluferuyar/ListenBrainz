@@ -72,7 +72,7 @@ Because back-to-back active days (`inactive_days = 0`, **84.04%** of transitions
 > 4. Summarize those user-level metrics across the **1,972** eligible users. *(Out of the 2,039 scoped users, 25 were active on only a single day and 42 listened strictly on consecutive days with `inactive_days = 0`, leaving 1,972 users with at least one completed inactivity gap of 1 day or longer.)*
 
 #### 2.1 Habitual Listening Frequency — Per-User Median Percentiles (`N = 1,972` Users)
-The percentiles below describe the distribution of **user-level median inactivity gaps** across the `1,972` users (each user contributing one observation), rather than the pooled distribution of all individual inactivity gaps or the percentage of listening sessions followed by a return within a given number of days:
+The percentiles below describe the distribution of **user-level median inactivity gaps** across the `1,972` users, each user contributing one observation:
 - **P50:** 50% of users have a typical median inactivity gap of 1 day or less.
 - **P75:** 75% of users have a typical median inactivity gap of 3 days or less.
 - **P90:** 90% of users have a typical median inactivity gap of 5 days or less.
