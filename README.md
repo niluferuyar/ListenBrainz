@@ -14,31 +14,24 @@ ListenBrainz/
 ├── docs/
 │   ├── 01_data_scope_and_record_counts.md           # Step 1: Dataset scope, yearly record & user counts (2006–2017)
 │   ├── 02_inactivity_gap_analysis.md                # Step 2: Habitual listening frequency & long hiatus incidence across users
-│   └── 03_final_inactivity_and_disengagement_analysis.md # Step 3: Final incomplete inactivity & pre-disengagement behaviour
+│   └── 03_final_inactivity_and_disengagement_analysis.md # Step 3: User disengagement & final inactivity table
 ├── sql/
 │   ├── 01_yearly_record_counts.sql                  # BigQuery SQL: Yearly record & distinct user counts (2006–2017)
 │   ├── 02_inactivity_gap_summary_stats.sql          # BigQuery SQL: Per-user median percentiles & long hiatus incidence
 │   ├── 03_users_inactive_90plus_days.sql            # BigQuery SQL: DDL for users_inactive_90plus_days table
-│   └── 04_step3_final_inactivity_analysis.sql       # BigQuery SQL: Step 3 user-level & summary disengagement tables
+│   └── 04_step3_final_inactivity_analysis.sql       # BigQuery SQL: Step 3 user disengagement table (N = 2,039)
 ├── data/
 │   ├── yearly_record_counts_full_1970_2018.csv      # Full dataset yearly record & user counts (1970–2018, 18 rows)
 │   ├── yearly_record_counts_2006_2017.csv           # Scoped yearly record & distinct user counts (2006–2017, 12 rows)
 │   ├── inactivity_gap_distribution_1_to_180d.csv    # Daily user & gap counts for inactive_days 1..180
-│   ├── users_inactive_90plus_days.csv               # All 853 users who returned after >= 90 inactive days
-│   ├── step3_final_inactivity_summary_stats.csv     # Step 3 summary stats for final & previous 3 completed gaps
-│   ├── step3_frequency_comparison_by_band.csv       # Step 3 frequency & gap comparisons by final inactivity band
-│   └── step3_frequency_comparison_by_baseline_tier.csv # Step 3 frequency & final gap comparisons by baseline regularity tier
+│   └── users_inactive_90plus_days.csv               # All 853 users who returned after >= 90 inactive days
 └── assets/
     ├── figures/                                     # Crisp SVG vector charts & 300-DPI PNG exports
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
-    │   ├── habitual_listening_frequency.{svg,png}   # Step 2 Chart 1: User-Level Median Inactivity Gaps (Days) (1d–30d, 0%–100%)
-    │   ├── long_hiatus_user_incidence.{svg,png}     # Step 2 Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=395d)
-    │   ├── user_max_inactivity_gaps.{svg,png}       # Step 2 Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (1d–3,507d, 0%–100%)
-    │   ├── step3_final_inactivity_distribution.{svg,png} # Step 3 Chart 1: ECDF & band distribution of final incomplete gaps (N=2,039)
-    │   ├── step3_final_vs_previous_gaps.{svg,png}   # Step 3 Chart 2: Final incomplete gap vs. previous 3 completed gaps
-    │   ├── step3_historical_vs_recent_frequency.{svg,png} # Step 3 Chart 3: 365d baseline vs. Month −3, Month −2, Month −1 (N=1,700)
-    │   └── step3_frequency_by_inactivity_band.{svg,png} # Step 3 Chart 4: Pre-disengagement frequency by final inactivity band
+    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (1d–30d, 0%–100%)
+    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=395d)
+    │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (1d–3,507d, 0%–100%)
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
 ```
@@ -152,59 +145,22 @@ Examining the distribution of each user's single longest completed inactivity ga
 ---
 
 ### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis (`N = 2,039` Scoped Users)
-Step 2 showed that users frequently return after multi-month or multi-year breaks (`43.26%` after `>= 90` days, `18.66%` after `>= 365` days). Step 3 extends the investigation to **every user's right-censored final inactivity period** as of the **`2017-12-31`** observation cutoff (`final_inactive_days = DATE_DIFF(DATE '2017-12-31', last_active_date, DAY)`) and examines whether users' listening frequency decays during the **final 90 calendar days** (`Month −3`, `Month −2`, `Month −1`) prior to `last_active_date` relative to their non-overlapping **365-day historical baseline** (`454` to `90` days prior).
+Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` (`2,039` rows, ordered by `final_inactive_days DESC`).
 
-> **Eligible Populations & Persistent BigQuery Tables**: All `2,039` scoped users are retained in `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` (`1,972` with `>= 1` completed gap, `1,947` with `>= 2` gaps, `1,913` with `>= 3` gaps, `25` single-day users, and `42` unbroken consecutive-day users). Unobserved pre-onboarding history is strictly masked as `NULL` (never treated as zero activity), yielding `N = 1,890` users with a complete 90-day recent window (`observed_span_days >= 89`) and `N = 1,700` users with a complete non-overlapping 365-day historical baseline (`observed_span_days >= 454`).
+| Column | Type | Definition | Non-Null Users (`N`) |
+| :--- | :--- | :--- | ---: |
+| **`user_name`** | `STRING` | Unique user identifier. | **2,039** |
+| **`first_active_date`** | `DATE` | First observed UTC listening day (`DATE(listened_at)`). | **2,039** |
+| **`last_active_date`** | `DATE` | Last observed UTC listening day (`DATE(listened_at)`). | **2,039** |
+| **`total_active_days`** | `INT64` | Total distinct active UTC listening days across `2006–2017`. | **2,039** |
+| **`total_listen_events`** | `INT64` | Total listening records (`listened_at`) across `2006–2017`. | **2,039** |
+| **`final_inactive_days`** | `INT64` | Final incomplete inactivity gap in calendar days up to `2017-12-31`: `DATE_DIFF(DATE '2017-12-31', last_active_date, DAY)`. | **2,039** |
+| **`previous_gap_1`** | `INT64` | Most recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,972** |
+| **`previous_gap_2`** | `INT64` | Second-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,947** |
+| **`previous_gap_3`** | `INT64` | Third-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,913** |
+| **`active_days_month_1`** | `INT64` | Distinct active listening days in **Month −1** (`29` days before `last_active_date` through `last_active_date`). | **1,958** |
+| **`active_days_month_2`** | `INT64` | Distinct active listening days in **Month −2** (`59` to `30` days before `last_active_date`). | **1,925** |
+| **`active_days_month_3`** | `INT64` | Distinct active listening days in **Month −3** (`89` to `60` days before `last_active_date`). | **1,890** |
 
-#### 3.1 Final Incomplete Inactivity Distribution (`N = 2,039` Users)
-- **Active Near the Cutoff**: Nearly one-third of all users (**32.81%**, `669` users) listened on `2017-12-31` (`final_inactive_days = 0`), half (**50.27%**, `1,025` users) were active within `8` days (`P50 = 8 days`), and **59.83%** (`1,220` users) fall within the `0–29 days` band.
-- **Upper Tail & Q3 2017 Snapshot Cluster**: Only **7.16%** (`146` users) have a final absence of `365+` days (`P95 = 660 days`, `P99 = 2,285.5 days`, `Max = 3,657 days`). Notably, **20.70%** (`422` users) have a final gap in the `90–179 days` band (last active July–September 2017) compared with just **2.55%** (`52` users) across the entire six-month `180–364 days` band (January–June 2017).
-
-| Exploratory Final Inactivity Band (as of 31 Dec 2017) | Share of Scoped Users (%) | Number of Users (`N = 2,039`) | Median Final Gap in Band |
-| :--- | ---: | ---: | ---: |
-| **`0–29 days`** *(active in Dec 2017)* | **59.83%** | **1,220** | **0 days** |
-| **`30–89 days`** *(last active Oct–Nov 2017)* | **9.76%** | **199** | **65 days** |
-| **`90–179 days`** *(last active Jul–Sep 2017)* | **20.70%** | **422** | **141 days** |
-| **`180–364 days`** *(last active Jan–Jun 2017)* | **2.55%** | **52** | **256 days** |
-| **`365+ days`** *(last active in 2006–2016)* | **7.16%** | **146** | **929 days** |
-
-![Step 3: Distribution of Final Incomplete Inactivity Gaps](assets/figures/step3_final_inactivity_distribution.svg)
-
----
-
-#### 3.2 Final Gap vs. Last Three Completed Inactivity Gaps
-- **Upper-Tail Widening on `previous_gap_1`**: Across `previous_gap_3` (`N = 1,913`) and `previous_gap_2` (`N = 1,947`), the median completed gap is **1 day** (`P90 = 9d` and `11d`, `P95 = 26.4d` and `28.4d`). On the most recent completed gap (`previous_gap_1`, `N = 1,972`), the median nudges to **2 days**, while `P90` rises to **16 days**, `P95` nearly doubles to **53.9 days**, and the mean increases from **9.5d** to **23.5d**.
-- **72.82% of Users Have Already Returned From a Completed Break as Long as Their Final Gap**: While `final_inactive_days` exceeds `previous_gap_1` for **53.14%** (`1,048 / 1,972`) and exceeds the user's median completed gap for **58.06%** (`1,145 / 1,972`), it exceeds the user's **longest completed gap (`user_max_completed_gap`)** for only **27.18%** (`536 / 1,972`). Strictly monotonic gap widening (`previous_gap_3 < previous_gap_2 < previous_gap_1`) occurs in only **8.15%** (`156 / 1,913`) of users.
-
-| Gap Measurement | Eligible Users (`N`) | Median (`P50`) | `P75` | `P90` | `P95` | `P99` | Max | Mean (SD) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Third-Most-Recent Completed Gap (`previous_gap_3`)** | **1,913** | **1 day** | **3 days** | **9 days** | **26.4 days** | **256.7 days** | **1,534 days** | **11.9d** *(72.2d)* |
-| **Second-Most-Recent Completed Gap (`previous_gap_2`)** | **1,947** | **1 day** | **3 days** | **11 days** | **28.4 days** | **158.1 days** | **1,076 days** | **9.5d** *(50.6d)* |
-| **Most Recent Completed Gap (`previous_gap_1`)** | **1,972** | **2 days** | **4 days** | **16 days** | **53.9 days** | **463.6 days** | **3,394 days** | **23.5d** *(159.9d)* |
-| **Final Incomplete Inactivity Gap (`final_inactive_days`)** | **2,039** | **8 days** | **123 days** | **171 days** | **660 days** | **2,285.5 days** | **3,657 days** | **130.5d** *(381.8d)* |
-
-![Step 3: Final Incomplete Gap vs. Last Three Completed Inactivity Gaps](assets/figures/step3_final_vs_previous_gaps.svg)
-
----
-
-#### 3.3 Pre-Disengagement Listening Frequency & Historical Baseline Comparison (`N = 1,890` & `N = 1,700`)
-- **No Population-Wide Pre-Disengagement Tapering**: Across `N = 1,890` users with full 90-day recent history, median active days per 30-day window holds steady at **21 days** in `Month −3`, **21 days** in `Month −2`, and **21 days** in `Month −1` (means: `18.08d -> 18.23d -> 18.90d`). Only **11.85%** (`224` users) exhibit a strict monotonic decline (`Month −3 > Month −2 > Month −1`).
-- **Comparison Against 365-Day Baseline (`N = 1,700`)**: The 365-day baseline averages **17.50 active days/30d** (median **19.15d**), compared with a 3-month recent average of **18.31 active days/30d** (median **20.67d**). Only **13.65%** (`232 / 1,700`) drop by `>= 5` active days in `Month −1` below their baseline, and only **1.88%** (`32 / 1,700`) decline monotonically from baseline through all three final months.
-- **Structural Dichotomy Across Final Inactivity Bands**:
-  - **Long-Absence Users (`180–364d` and `365+d`) Were Chronically Low-Frequency, Long-Hiatus Listeners**: Rather than decaying from 20+ active days/month down to zero in their final 90 days, users in the `180–364d` (`52` users) and `365+d` (`146` users) bands had low historical baselines all along (**7.60d** and **7.67d** mean active days/30d; medians **4.03d** and **4.60d**), and **77.08%** (`180–364d`) and **73.24%** (`365+d`) had **previously completed and returned from a `>= 90` day hiatus** (**50.00%** and **34.51%** from a `>= 365` day hiatus!).
-  - **`90–179d` Users (`422` Users) Mirror Active Daily Listeners**: Users who stopped in July–September 2017 (`90–179d`) maintained **25 median active days/month** across `Month −3`, `Month −2`, and `Month −1` (baseline median **22.19d**), pointing to an abrupt Q3 2017 archive/export snapshot cutoff rather than gradual disengagement.
-
-| Final Inactivity Band | Total Users (`N`, `%`) | Median `user_max` Gap | Prior `>= 90d` Gap (%) | Prior `>= 365d` Gap (%) | Final > `user_max` (%) | Baseline per 30d (Mean / Med) | Month −3 (Mean / Med) | Month −2 (Mean / Med) | Month −1 (Mean / Med) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`0–29 days`** | **1,220** *(59.83%)* | **50 days** | **39.80%** | **16.07%** | **3.08%** | **18.68d** / 20.22d | **19.52d** / 22d | **19.67d** / 22d | **20.06d** / 22d |
-| **`30–89 days`** | **199** *(9.76%)* | **70 days** | **44.75%** | **22.65%** | **44.75%** | **15.94d** / 17.34d | **14.68d** / 15d | **15.38d** / 17d | **16.52d** / 18d |
-| **`90–179 days`** | **422** *(20.70%)* | **46 days** | **38.25%** | **15.25%** | **69.00%** | **19.24d** / 22.19d | **20.22d** / 25d | **20.15d** / 24.5d | **21.46d** / 25d |
-| **`180–364 days`** | **52** *(2.55%)* | **330.5 days** | **77.08%** | **50.00%** | **43.75%** | **7.60d** / 4.03d | **8.89d** / 4d | **7.98d** / 5d | **9.09d** / 8d |
-| **`365+ days`** | **146** *(7.16%)* | **231.5 days** | **73.24%** | **34.51%** | **85.21%** | **7.67d** / 4.60d | **6.91d** / 1d | **7.35d** / 2d | **7.98d** / 3d |
-
-![Step 3: Historical Baseline vs. Final Three Months Listening Frequency](assets/figures/step3_historical_vs_recent_frequency.svg)
-
-![Step 3: Pre-Disengagement Listening Frequency by Final Inactivity Band](assets/figures/step3_frequency_by_inactivity_band.svg)
-
-- Full Step 3 report, validation checks, spot-checks, and analytical synthesis: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
+- Step 3 table documentation: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
 - Reproducible Step 3 BigQuery SQL script: [`sql/04_step3_final_inactivity_analysis.sql`](sql/04_step3_final_inactivity_analysis.sql)
