@@ -1,0 +1,4 @@
+baseline_tier,n_users,pct_of_baseline_cohort,mean_hist_30,p50_hist_30,mean_m3,p50_m3,mean_m2,p50_m2,mean_m1,p50_m1,mean_recent_avg_30,mean_recent_vs_base_diff,p50_recent_vs_base_diff,pct_recent_below_base,mean_final_inactive_days,p50_final_inactive_days,pct_final_ge_365d
+1. Infrequent (<10 active days/30d),431,25.35,3.92,3.29,5.63,3,6.82,4,8.7,6,7.05,3.13,1.51,29.93,267.6,48,18.33
+2. Moderate (10-19.99 active days/30d),465,27.35,15.48,15.78,16.0,17,15.72,17,16.66,17,16.13,0.65,1.26,44.52,95.7,4,6.45
+3. Regular/Heavy (20-30 active days/30d),804,47.29,25.95,26.3,25.7,28,25.61,27,25.52,27,25.61,-0.33,0.08,44.78,52.0,1,1.24
