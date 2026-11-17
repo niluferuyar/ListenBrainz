@@ -3,7 +3,7 @@
 ## 1. User-Level Analytical Table (`listenbrainz1.listenbrainz.step3_user_disengagement_analysis`)
 To examine users' listening behaviour before their final observed inactivity period (`2006–2017` inclusive, cutoff `2017-12-31`), we construct the persistent BigQuery table `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` containing **one row per scoped user (`N = 2,039` users)**, ordered by `final_inactive_days DESC`.
 
-### Sample Data (`final_inactive_days` DESC, Transposed)
+### Sample Data — 10 Users with the Longest Final Inactivity Periods
 
 | **`user_name`** | `Dtach` | `kcolebro` | `marionette` | `psi29a` | `lastfmisgarbage` | `white.thief` | `achmad` | `Hezair` | `knodalyte` | `slaypnir` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
