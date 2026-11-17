@@ -178,7 +178,7 @@ Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_
 
 #### Sample Data (Top 20 Rows by `final_inactive_days DESC`)
 
-| `user_name` | `first_active_date` | `last_active_date` | `total_active_days` | `total_listen_events` | `final_inactive_days` | `previous_gap_1` | `previous_gap_2` | `previous_gap_3` | `active_days_month_1` | `active_days_month_2` | `active_days_month_3` |
+| `user_`<br>`name` | `first_active_`<br>`date` | `last_active_`<br>`date` | `total_active_`<br>`days` | `total_listen_`<br>`events` | `final_inactive_`<br>`days` | `previous_`<br>`gap_1` | `previous_`<br>`gap_2` | `previous_`<br>`gap_3` | `active_days_`<br>`month_1` | `active_days_`<br>`month_2` | `active_days_`<br>`month_3` |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `Dtach` | `2006-01-01` | `2007-12-27` | `183` | `6,370` | `3,657` | `463` | `1` | `1` | `1` | `0` | `0` |
 | `kcolebro` | `2008-02-07` | `2008-06-09` | `122` | `9,650` | `3,492` | `1` | `1` | `NULL` | `29` | `29` | `30` |
