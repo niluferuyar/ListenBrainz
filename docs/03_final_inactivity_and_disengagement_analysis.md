@@ -3,12 +3,12 @@
 ## 1. User-Level Analytical Table (`listenbrainz1.listenbrainz.step3_user_disengagement_analysis`)
 To examine users' listening behaviour before their final observed inactivity period (`2006–2017` inclusive, cutoff `2017-12-31`), we construct the persistent BigQuery table `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` containing **one row per scoped user (`N = 2,039` users)**, ordered by `final_inactive_days DESC`.
 
-### Sample Data (Top 10 Users by `final_inactive_days DESC`, Transposed)
+### Sample Data (`final_inactive_days` DESC, Transposed)
 
 | **`user_name`** | `Dtach` | `kcolebro` | `marionette` | `psi29a` | `lastfmisgarbage` | `white.thief` | `achmad` | `Hezair` | `knodalyte` | `slaypnir` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`first_active_date`** | `2006-01-01` | `2008-02-07` | `2008-02-07` | `2006-01-06` | `2008-11-06` | `2008-07-31` | `2008-02-22` | `2009-12-21` | `2010-01-12` | `2006-01-11` |
-| **`last_active_date`** | `2007-12-27` | `2008-06-09` | `2008-06-09` | `2008-06-16` | `2009-01-04` | `2009-02-04` | `2009-12-19` | `2010-02-04` | `2010-03-14` | `2010-04-03` |
+| **`first_active_date`** | `2006‑01‑01` | `2008‑02‑07` | `2008‑02‑07` | `2006‑01‑06` | `2008‑11‑06` | `2008‑07‑31` | `2008‑02‑22` | `2009‑12‑21` | `2010‑01‑12` | `2006‑01‑11` |
+| **`last_active_date`** | `2007‑12‑27` | `2008‑06‑09` | `2008‑06‑09` | `2008‑06‑16` | `2009‑01‑04` | `2009‑02‑04` | `2009‑12‑19` | `2010‑02‑04` | `2010‑03‑14` | `2010‑04‑03` |
 | **`total_active_days`** | `183` | `122` | `122` | `411` | `4` | `38` | `122` | `13` | `4` | `50` |
 | **`total_listen_events`** | `6,370` | `9,650` | `9,650` | `26,348` | `135` | `824` | `1,526` | `160` | `26` | `1,876` |
 | **`final_inactive_days`** | `3,657` | `3,492` | `3,492` | `3,485` | `3,283` | `3,252` | `2,934` | `2,887` | `2,849` | `2,829` |
