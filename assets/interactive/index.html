@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ListenBrainz (2006–2017) — Behavioral Churn & Inactivity Gap Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1528;
+    --panel: #111e36;
+    --panel-alt: #162644;
+    --border: #263859;
+    --text: #f4f4f5;
+    --muted: #94a3b8;
+    --blue: #20a4f7;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 24px;
+  }
+  .app-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .top-header {
+    background: linear-gradient(135deg, #111e36 0%, #0d182c 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(32, 164, 247, 0.14);
+    color: var(--blue);
+    border: 1px solid rgba(32, 164, 247, 0.35);
+  }
+  .badge.cyan {
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan);
+    border-color: rgba(34, 211, 238, 0.35);
+  }
+  .badge.emerald {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--emerald);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 980px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .kpi-card {
+    background: rgba(11, 21, 40, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 15px;
+  }
+  .kpi-label {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .kpi-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: var(--panel);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active {
+    background: var(--blue);
+    color: #0b1528;
+    font-weight: 700;
+  }
+  .section-panel {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+  .section-panel.active { display: block; }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: rgba(11, 21, 40, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .card h3 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .card p.sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .svg-frame {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 16px;
+  }
+  .svg-frame img, .svg-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(11, 21, 40, 0.55);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(38, 56, 89, 0.65);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: rgba(22, 38, 68, 0.85);
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.79rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: rgba(32, 164, 247, 0.07); }
+  tr.selected-row td { background: rgba(34, 211, 238, 0.15); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82em;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #e2e8f0;
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: rgba(11, 21, 40, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  select, input[type="text"], input[type="range"] {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+  .callout {
+    background: rgba(32, 164, 247, 0.09);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+  .callout.emerald {
+    background: rgba(52, 211, 153, 0.09);
+    border-left-color: var(--emerald);
+  }
+  .callout.amber {
+    background: rgba(251, 191, 36, 0.09);
+    border-left-color: var(--amber);
+  }
+  .profile-spotlight {
+    background: linear-gradient(135deg, rgba(22, 38, 68, 0.9), rgba(11, 21, 40, 0.9));
+    border: 1px solid var(--cyan);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .spotlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .mini-stat {
+    background: rgba(11, 21, 40, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .mini-stat .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+  .mini-stat .val { font-size: 1.05rem; font-weight: 700; color: var(--cyan); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="badge-row">
+      <span class="badge">ListenBrainz BigQuery Analysis</span>
+      <span class="badge cyan">Scoped Window: 2006–2017</span>
+      <span class="badge emerald">N = 2,039 Scoped Users</span>
+    </div>
+    <h1>ListenBrainz Behavioral Churn &amp; Inactivity Gap Analysis (2006–2017)</h1>
+    <p class="subtitle">
+      Interactive exploratory dashboard combining Step 1 (Dataset Scope &amp; Annual Volume), Step 2 (Completed Inactivity Gaps &amp; Extended Hiatus Incidence across N = 1,972 users), Step 3 (Final Incomplete Inactivity &amp; Pre-Disengagement Profiles across N = 2,039 users), and Study Conclusions.
+    </p>
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-label">Scoped Listening Records</div>
+        <div class="kpi-value" style="color:var(--blue)">138,695,873</div>
+        <div class="kpi-sub">94.41% of 146.91M total records</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Scoped Users (2006–2017)</div>
+        <div class="kpi-value" style="color:var(--cyan)">2,039</div>
+        <div class="kpi-sub">1,972 with &gt;= 1 completed gap</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Habitual Median Gap (P50 / P90)</div>
+        <div class="kpi-value" style="color:var(--emerald)">1 day / 5 days</div>
+        <div class="kpi-sub">P95 = 8.7d | P99 = 22.4d</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Users Returning &gt;= 365 Days</div>
+        <div class="kpi-value" style="color:var(--amber)">18.66% (368u)</div>
+        <div class="kpi-sub">&gt;= 90d: 43.26% (853 users)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">User Max Gap (P50 / Max)</div>
+        <div class="kpi-value" style="color:var(--blue)">60d / 3,507d</div>
+        <div class="kpi-sub">P90 = 664.6d | P95 = 1,103.2d</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('step1', this)">Step 1: Dataset Scope (1970–2018)</button>
+    <button class="tab-btn" onclick="switchTab('step2', this)">Step 2: Completed Inactivity Gaps (N = 1,972)</button>
+    <button class="tab-btn" onclick="switchTab('step3', this)">Step 3: Final Inactivity &amp; User Profiles (N = 2,039)</button>
+    <button class="tab-btn" onclick="switchTab('conclusion', this)">Conclusion &amp; Business Questions</button>
+  </nav>
+
+  <!-- TAB 1: STEP 1 -->
+  <section id="tab-step1" class="section-panel active">
+    <div class="section-title">Step 1: Dataset Scope &amp; Justification for the 2006–2017 Window</div>
+    <p class="section-desc">
+      Filtering <code>listenbrainz1.listenbrainz.listen_analysis</code> to <code>2006–2017 inclusive</code> excludes 1970 Unix Epoch placeholders (369,886 records), sparse pre-2005 outliers, the partial 2005 ramp-up year, and the truncated 2018 year (ending 2018-07-24), retaining <strong>138,695,873 records (94.41%)</strong> across <strong>2,039 distinct users</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Yearly Listening Volume (1970–2018)</h3>
+        <p class="sub">Annual listening records grows every year from 4.43M (2006) to 16.81M (2017)</p>
+        <div class="svg-frame">
+          <img src="../figures/yearly_record_counts.svg" alt="Yearly Listening Volume (1970-2018)">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Yearly Distinct Users (1970–2018)</h3>
+        <p class="sub">Annual active users rises steadily from 441 (2006) to 1,893 (2017)</p>
+        <div class="svg-frame">
+          <img src="../figures/yearly_distinct_users.svg" alt="Yearly Distinct Users (1970-2018)">
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="scope-filter">Filter Years:</label>
+        <select id="scope-filter" onchange="renderYearlyTable()">
+          <option value="all">All Dataset Years (1970–2018, 18 rows)</option>
+          <option value="scoped">Scoped Analysis Window Only (2006–2017, 12 rows)</option>
+          <option value="excluded">Excluded Out-of-Scope Years Only (6 rows)</option>
+        </select>
+      </div>
+      <div class="control-group" id="yearly-summary-badge"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th class="num">Listening Records</th>
+            <th class="num">Distinct Users</th>
+            <th>In Scope (2006–2017)</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="yearly-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 2: STEP 2 -->
+  <section id="tab-step2" class="section-panel">
+    <div class="section-title">Step 2: Completed Inactivity Gap Analysis (N = 1,972 Users)</div>
+    <p class="section-desc">
+      Summary statistics are first calculated per user over strictly positive completed inactivity gaps (<code>inactive_days &gt;= 1</code>) and then summarized across the <code>N = 1,972</code> eligible users so heavy daily listeners do not bias the population distribution.
+    </p>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>2.1 Habitual Listening Frequency — User-Level Median Inactivity Gaps (Days)</h3>
+      <p class="sub">P50 = 1 day | P75 = 3 days | P90 = 5 days | P95 = 8.7 days | P99 = 22.4 days</p>
+      <div class="svg-frame">
+        <img src="../figures/habitual_listening_frequency.svg" alt="User-Level Median Inactivity Gaps">
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>2.2 Extended Inactivity Gap Incidence Across Users (&gt;= 30d to &gt;= 395d)</h3>
+      <p class="sub">65.01% (1,282 users) return after &gt;= 30d, 43.26% (853 users) after &gt;= 90d, and 18.66% (368 users) after &gt;= 365d</p>
+      <div class="svg-frame">
+        <img src="../figures/long_hiatus_user_incidence.svg" alt="Extended Inactivity Gap Incidence Across Users">
+      </div>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="hiatus-slider">Interactive Threshold Inspector:</label>
+          <input type="range" id="hiatus-slider" min="0" max="12" value="11" oninput="updateHiatusInspector()">
+          <span id="hiatus-Readout" style="color:var(--cyan);font-weight:700;"></span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Minimum Completed Inactivity Gap (Days)</th>
+              <th class="num">Users Experiencing at Least One Qualifying Gap (%)</th>
+              <th class="num">Number of Users (N = 1,972)</th>
+            </tr>
+          </thead>
+          <tbody id="hiatus-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2.3 User-Level Maximum Completed Inactivity Gaps (user_max, N = 1,972 Users)</h3>
+      <p class="sub">P50 = 60 days | P75 = 242 days | P90 = 664.6 days | P95 = 1,103.2 days | P99 = 2,120.5 days | Global Max = 3,507 days</p>
+      <div class="svg-frame">
+        <img src="../figures/user_max_inactivity_gaps.svg" alt="User-Level Maximum Completed Inactivity Gaps">
+      </div>
+    </div>
+
+    <div class="callout emerald" style="margin-top:20px;">
+      <strong>Step 2 Conclusion — Basis for Further Investigation:</strong><br>
+      The exploratory analysis of completed inactivity gaps revealed that, although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. For example, <strong>18.66% of the analysed users experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity</strong>.<br><br>
+      These findings suggest that users' completed inactivity gaps alone do not provide sufficient evidence to establish a reliable behavioural churn threshold. Furthermore, the analysis considers only inactivity periods followed by an observed return, excluding users' final, incomplete inactivity periods. Therefore, in <strong>Step 3, users' final incomplete inactivity periods</strong>, measured from their last recorded listening date to the dataset's observation cutoff, will be investigated.
+    </div>
+  </section>
+
+  <!-- TAB 3: STEP 3 -->
+  <section id="tab-step3" class="section-panel">
+    <div class="section-title">Step 3: Final Inactivity &amp; Pre-Disengagement Behaviour Analysis</div>
+    <p class="section-desc">
+      This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive), alongside their three most recent completed inactivity gaps and listening frequency during their final three months (<code>active_days_per_month_1..3</code>).
+    </p>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Sample Data — 10 Users with the Longest Final Inactivity Periods (Transposed)</h3>
+      <p class="sub">Direct transpose of the top 10 rows of <code>listenbrainz1.listenbrainz.step3_user_disengagement_analysis</code> ordered by <code>final_inactive_days DESC</code></p>
+      <div class="table-wrap" id="transposed-top10-wrap"></div>
+    </div>
+
+    <div class="profile-spotlight" id="profile-spotlight">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <span class="badge cyan" id="spot-segment">top10_longest_final_inactivity</span>
+          <h3 style="display:inline-block;margin-left:8px;font-size:1.15rem;" id="spot-user">User: Dtach</h3>
+        </div>
+        <div style="font-size:0.83rem;color:var(--muted);">Click any user row in the table below to inspect their profile</div>
+      </div>
+      <div class="spotlight-grid" id="spot-grid"></div>
+    </div>
+
+    <div class="card">
+      <h3>Interactive User Profile Explorer (50 Representative Profiles from BigQuery)</h3>
+      <p class="sub">Includes the Top 10 longest final-inactivity users plus 40 stratified profiles across sporadic, intermediate, moderate, and high-frequency active users</p>
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="segment-filter">Cohort Segment:</label>
+          <select id="segment-filter" onchange="renderProfilesTable()">
+            <option value="all">All 50 Representative Profiles</option>
+            <option value="top10_longest_final_inactivity">Top 10 Longest Final Inactivity (2,829–3,657d)</option>
+            <option value="sporadic_or_extended_inactivity">Sporadic / Extended Inactivity (372–2,797d)</option>
+            <option value="intermediate_final_inactivity">Intermediate Final Inactivity (71–179d)</option>
+            <option value="recent_active_moderate_frequency">Recent-Active Moderate Frequency (2–27d)</option>
+            <option value="recent_active_high_frequency">Recent-Active High Frequency (0d — Active on 31 Dec 2017)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="user-search">Search User:</label>
+          <input type="text" id="user-search" placeholder="e.g. Dtach, CatCat..." oninput="renderProfilesTable()">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>user_name</th>
+              <th>first_active_date</th>
+              <th>last_active_date</th>
+              <th class="num">total_active_days</th>
+              <th class="num">total_listen_events</th>
+              <th class="num">final_inactive_days</th>
+              <th class="num">previous_gap_1</th>
+              <th class="num">previous_gap_2</th>
+              <th class="num">previous_gap_3</th>
+              <th class="num">active_days_per_month_1</th>
+              <th class="num">active_days_per_month_2</th>
+              <th class="num">active_days_per_month_3</th>
+            </tr>
+          </thead>
+          <tbody id="profiles-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout amber" style="margin-top:20px;">
+      <strong>Step 3 Evaluation:</strong><br>
+      The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.<br><br>
+      Since ListenBrainz is a voluntary music-tracking platform, users can either track their listening activity continuously or upload their listening history retrospectively. Consequently, prolonged gaps in recorded activity do not necessarily indicate actual inactivity or disengagement from the platform. As a result, inactivity gaps and listening frequencies cannot be reliably interpreted as definitive measures of user engagement or churn based on the available records alone.
+    </div>
+  </section>
+
+  <!-- TAB 4: CONCLUSION -->
+  <section id="tab-conclusion" class="section-panel">
+    <div class="section-title">Conclusion</div>
+    <p class="section-desc">
+      Synthesis of findings across Step 1, Step 2, and Step 3 and decision regarding churn threshold modelling.
+    </p>
+    <div class="card" style="padding:24px;">
+      <p style="margin-bottom:14px;">The initial objective of this study was to answer four key business questions:</p>
+      <ul style="margin-left:22px;margin-bottom:18px;color:#e2e8f0;">
+        <li style="margin-bottom:6px;">What was the monthly churn rate between 2006 and 2017?</li>
+        <li style="margin-bottom:6px;">Why do users take breaks from the platform, and do they eventually return?</li>
+        <li style="margin-bottom:6px;">What could be done to keep users engaged with the platform?</li>
+        <li style="margin-bottom:6px;">How could user disengagement and churn be prevented?</li>
+      </ul>
+      <p style="margin-bottom:14px;">
+        However, answering these questions requires reliable evidence of user engagement and disengagement patterns, which the available dataset cannot sufficiently provide.
+      </p>
+      <p style="margin-bottom:14px;color:var(--cyan);font-weight:600;">
+        Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
+      </p>
+      <p>
+        Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can influence the direction of an investigation and inform decisions about whether and how to proceed with further analysis.
+      </p>
+    </div>
+  </section>
+</div>
+
+<script>
+let DASHBOARD_DATA = null;
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined) return '<code>NULL</code>';
+  return '<code>' + Number(v).toLocaleString('en-US') + '</code>';
+}
+
+function renderYearlyTable() {
+  if (!DASHBOARD_DATA) return;
+  const mode = document.getElementById('scope-filter').value;
+  const rows = DASHBOARD_DATA.yearly_counts.filter(r => {
+    if (mode === 'scoped') return r.included_in_scope;
+    if (mode === 'excluded') return !r.included_in_scope;
+    return true;
+  });
+  const totalRecs = rows.reduce((acc, r) => acc + r.record_count, 0);
+  document.getElementById('yearly-summary-badge').innerHTML =
+    `Showing <strong>${rows.length}</strong> years | Total Records: <strong>${totalRecs.toLocaleString('en-US')}</strong>`;
+
+  const tbody = document.getElementById('yearly-tbody');
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><code>${r.year}</code></td>
+      <td class="num">${fmtNum(r.record_count)}</td>
+      <td class="num">${fmtNum(r.distinct_users)}</td>
+      <td>${r.included_in_scope
+        ? '<span class="badge emerald">In Scope (2006–2017)</span>'
+        : '<span class="badge" style="background:rgba(148,163,184,0.15);color:#94a3b8;border-color:#475569;">Excluded</span>'}</td>
+      <td style="color:var(--muted)">${r.notes}</td>
+    </tr>
+  `).join('');
+}
+
+function updateHiatusInspector() {
+  if (!DASHBOARD_DATA) return;
+  const idx = parseInt(document.getElementById('hiatus-slider').value, 10);
+  const item = DASHBOARD_DATA.hiatus_incidence[idx];
+  document.getElementById('hiatus-Readout').textContent =
+    `${item.label}: ${item.user_pct.toFixed(2)}% (${item.user_count.toLocaleString('en-US')} / 1,972 users)`;
+
+  const tbody = document.getElementById('hiatus-tbody');
+  tbody.innerHTML = DASHBOARD_DATA.hiatus_incidence.map((h, i) => `
+    <tr class="${i === idx ? 'selected-row' : ''}">
+      <td><strong><code>${h.label.replace('d', '')}</code></strong></td>
+      <td class="num"><strong>${h.user_pct.toFixed(2)}%</strong></td>
+      <td class="num"><strong>${h.user_count.toLocaleString('en-US')}</strong></td>
+    </tr>
+  `).join('');
+}
+
+function renderTransposedTop10() {
+  if (!DASHBOARD_DATA) return;
+  const top10 = DASHBOARD_DATA.step3_profiles.profiles.slice(0, 10);
+  const fields = [
+    'first_active_date', 'last_active_date', 'total_active_days', 'total_listen_events',
+    'final_inactive_days', 'previous_gap_1', 'previous_gap_2', 'previous_gap_3',
+    'active_days_per_month_1', 'active_days_per_month_2', 'active_days_per_month_3'
+  ];
+  let html = '<table><thead><tr><th><code>user_name</code></th>' +
+    top10.map(u => `<th class="num"><code>${u.user_name}</code></th>`).join('') +
+    '</tr></thead><tbody>';
+
+  for (const f of fields) {
+    html += `<tr><td><strong><code>${f}</code></strong></td>` +
+      top10.map(u => {
+        const v = u[f];
+        if (v === null || v === undefined) return '<td class="num"><code>NULL</code></td>';
+        if (typeof v === 'number') return `<td class="num"><code>${v.toLocaleString('en-US')}</code></td>`;
+        return `<td class="num"><code>${String(v).replace(/-/g, '\u2011')}</code></td>`;
+      }).join('') + '</tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById('transposed-top10-wrap').innerHTML = html;
+}
+
+function selectProfile(userName) {
+  if (!DASHBOARD_DATA) return;
+  const p = DASHBOARD_DATA.step3_profiles.profiles.find(x => x.user_name === userName);
+  if (!p) return;
+  document.getElementById('spot-segment').textContent = p.segment;
+  document.getElementById('spot-user').textContent = `User: ${p.user_name}`;
+  const items = [
+    ['Active Lifespan', `${p.first_active_date} \u2192 ${p.last_active_date}`],
+    ['Total Active Days', p.total_active_days.toLocaleString('en-US')],
+    ['Total Listen Events', p.total_listen_events.toLocaleString('en-US')],
+    ['Final Inactive Days', `${p.final_inactive_days.toLocaleString('en-US')} days`],
+    ['Recent Gaps (1 / 2 / 3)', `${p.previous_gap_1 ?? 'NULL'}d / ${p.previous_gap_2 ?? 'NULL'}d / ${p.previous_gap_3 ?? 'NULL'}d`],
+    ['Active Days/Mo (M1 / M2 / M3)', `${p.active_days_per_month_1 ?? 'NULL'} / ${p.active_days_per_month_2 ?? 'NULL'} / ${p.active_days_per_month_3 ?? 'NULL'}`]
+  ];
+  document.getElementById('spot-grid').innerHTML = items.map(([l, v]) => `
+    <div class="mini-stat">
+      <div class="lbl">${l}</div>
+      <div class="val">${v}</div>
+    </div>
+  `).join('');
+}
+
+function renderProfilesTable() {
+  if (!DASHBOARD_DATA) return;
+  const seg = document.getElementById('segment-filter').value;
+  const q = document.getElementById('user-search').value.trim().toLowerCase();
+  const rows = DASHBOARD_DATA.step3_profiles.profiles.filter(p => {
+    if (seg !== 'all' && p.segment !== seg) return false;
+    if (q && !p.user_name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById('profiles-tbody');
+  tbody.innerHTML = rows.map(p => `
+    <tr style="cursor:pointer;" onclick="selectProfile('${p.user_name.replace(/'/g, "\\'")}')">
+      <td><code>${p.user_name}</code></td>
+      <td><code>${p.first_active_date.replace(/-/g, '\u2011')}</code></td>
+      <td><code>${p.last_active_date.replace(/-/g, '\u2011')}</code></td>
+      <td class="num">${fmtNum(p.total_active_days)}</td>
+      <td class="num">${fmtNum(p.total_listen_events)}</td>
+      <td class="num">${fmtNum(p.final_inactive_days)}</td>
+      <td class="num">${fmtNum(p.previous_gap_1)}</td>
+      <td class="num">${fmtNum(p.previous_gap_2)}</td>
+      <td class="num">${fmtNum(p.previous_gap_3)}</td>
+      <td class="num">${fmtNum(p.active_days_per_month_1)}</td>
+      <td class="num">${fmtNum(p.active_days_per_month_2)}</td>
+      <td class="num">${fmtNum(p.active_days_per_month_3)}</td>
+    </tr>
+  `).join('');
+}
+
+async function initDashboard() {
+  const res = await fetch('./dashboard_data.json');
+  DASHBOARD_DATA = await res.json();
+  renderYearlyTable();
+  updateHiatusInspector();
+  renderTransposedTop10();
+  renderProfilesTable();
+  selectProfile('Dtach');
+}
+
+initDashboard();
+</script>
+</body>
+</html>
