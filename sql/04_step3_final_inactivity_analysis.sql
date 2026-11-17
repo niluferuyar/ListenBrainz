@@ -66,15 +66,15 @@ user_window_counts AS (
     COUNTIF(
       d.active_date BETWEEN DATE_SUB(b.last_active_date, INTERVAL 29 DAY)
                         AND b.last_active_date
-    ) AS raw_active_days_month_1,
+    ) AS raw_active_days_per_month_1,
     COUNTIF(
       d.active_date BETWEEN DATE_SUB(b.last_active_date, INTERVAL 59 DAY)
                         AND DATE_SUB(b.last_active_date, INTERVAL 30 DAY)
-    ) AS raw_active_days_month_2,
+    ) AS raw_active_days_per_month_2,
     COUNTIF(
       d.active_date BETWEEN DATE_SUB(b.last_active_date, INTERVAL 89 DAY)
                         AND DATE_SUB(b.last_active_date, INTERVAL 60 DAY)
-    ) AS raw_active_days_month_3
+    ) AS raw_active_days_per_month_3
   FROM user_bounds b
   JOIN user_daily d USING (user_name)
   GROUP BY b.user_name
@@ -89,9 +89,9 @@ SELECT
   g.previous_gap_1,
   g.previous_gap_2,
   g.previous_gap_3,
-  IF(b.observed_span_days >= 29, w.raw_active_days_month_1, NULL) AS active_days_month_1,
-  IF(b.observed_span_days >= 59, w.raw_active_days_month_2, NULL) AS active_days_month_2,
-  IF(b.observed_span_days >= 89, w.raw_active_days_month_3, NULL) AS active_days_month_3
+  IF(b.observed_span_days >= 29, w.raw_active_days_per_month_1, NULL) AS active_days_per_month_1,
+  IF(b.observed_span_days >= 59, w.raw_active_days_per_month_2, NULL) AS active_days_per_month_2,
+  IF(b.observed_span_days >= 89, w.raw_active_days_per_month_3, NULL) AS active_days_per_month_3
 FROM user_bounds b
 JOIN user_event_totals e USING (user_name)
 JOIN user_window_counts w USING (user_name)

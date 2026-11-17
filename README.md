@@ -171,9 +171,9 @@ Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_
 | **`previous_gap_1`** | `463` | `1` | `1` | `6` | `56` | `16` | `153` | `8` | `58` | `1,478` |
 | **`previous_gap_2`** | `1` | `1` | `1` | `23` | `NULL` | `77` | `85` | `1` | `NULL` | `1` |
 | **`previous_gap_3`** | `1` | `NULL` | `NULL` | `17` | `NULL` | `11` | `50` | `1` | `NULL` | `1` |
-| **`active_days_month_1`** | `1` | `29` | `29` | `5` | `1` | `2` | `1` | `10` | `2` | `3` |
-| **`active_days_month_2`** | `0` | `29` | `29` | `6` | `3` | `0` | `0` | `NULL` | `0` | `0` |
-| **`active_days_month_3`** | `0` | `30` | `30` | `15` | `NULL` | `0` | `0` | `NULL` | `NULL` | `0` |
+| **`active_days_per_month_1`** | `1` | `29` | `29` | `5` | `1` | `2` | `1` | `10` | `2` | `3` |
+| **`active_days_per_month_2`** | `0` | `29` | `29` | `6` | `3` | `0` | `0` | `NULL` | `0` | `0` |
+| **`active_days_per_month_3`** | `0` | `30` | `30` | `15` | `NULL` | `0` | `0` | `NULL` | `NULL` | `0` |
 
 - Step 3 table documentation: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
 - Reproducible Step 3 BigQuery SQL script: [`sql/04_step3_final_inactivity_analysis.sql`](sql/04_step3_final_inactivity_analysis.sql)
