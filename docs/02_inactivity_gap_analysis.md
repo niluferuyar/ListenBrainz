@@ -120,4 +120,6 @@ These findings suggest that users' completed inactivity gaps alone do not provid
 
 Therefore, in **Step 3, users' final incomplete inactivity periods**, measured from their last recorded listening date to the dataset's observation cutoff, will be investigated.
 
-By comparing these final inactivity periods with users' previous completed gaps and historical listening frequency, the next step aims to investigate whether identifiable changes in listening behaviour precede prolonged inactivity and, more importantly, whether these patterns can provide additional evidence for defining behavioural churn.
+These final inactivity periods will be compared with users' three most recent completed inactivity gaps and their listening frequencies during their three most recent active months.
+
+The aim is to investigate whether identifiable changes in listening behaviour precede prolonged inactivity and, more importantly, whether these patterns can provide additional evidence for defining a behavioural churn threshold.
