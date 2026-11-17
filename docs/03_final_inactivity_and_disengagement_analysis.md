@@ -24,6 +24,12 @@ The table below presents sample data from selected user profiles.
 | **`active_days_per_month_2`** | `0` | `29` | `29` | `6` | `3` | `0` | `0` | `NULL` | `0` | `0` |
 | **`active_days_per_month_3`** | `0` | `30` | `30` | `15` | `NULL` | `0` | `0` | `NULL` | `NULL` | `0` |
 
+The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.
+
+Since ListenBrainz is a voluntary music-tracking platform, users can either track their listening activity continuously or upload their listening history retrospectively. Consequently, prolonged gaps in recorded activity do not necessarily indicate actual inactivity or disengagement from the platform.
+
+As a result, inactivity gaps and listening frequencies cannot be reliably interpreted as definitive measures of user engagement or churn based on the available records alone.
+
 ---
 
 ## 2. Reproducible SQL Query
