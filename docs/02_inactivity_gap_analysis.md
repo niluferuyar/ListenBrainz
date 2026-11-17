@@ -109,3 +109,15 @@ Examining the distribution of each user's single longest completed break (`user_
 ## 3. Reproducible SQL Queries
 - Per-User Median Percentiles & Extended Inactivity Gap Incidence: [`sql/02_inactivity_gap_summary_stats.sql`](../sql/02_inactivity_gap_summary_stats.sql)
 - Returning Users (>= 90 Days) Table DDL: [`sql/03_users_inactive_90plus_days.sql`](../sql/03_users_inactive_90plus_days.sql)
+
+---
+
+### Step 2 Conclusion — Basis for Further Investigation
+
+The exploratory analysis of completed inactivity gaps revealed that, although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. For example, **18.66% of the analysed users experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity**.
+
+These findings suggest that users' completed inactivity gaps alone do not provide sufficient evidence to establish a reliable behavioural churn threshold. Furthermore, the analysis considers only inactivity periods followed by an observed return, excluding users' final, incomplete inactivity periods.
+
+Therefore, **Step 3 will extend the investigation to users' final incomplete inactivity periods**, measured from their last recorded listening date to the dataset's observation cutoff.
+
+By comparing these final inactivity periods with users' previous completed gaps and historical listening frequency, the next step aims to investigate whether identifiable changes in listening behaviour precede prolonged inactivity and, more importantly, whether these patterns can provide additional evidence for defining behavioural churn.

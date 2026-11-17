@@ -142,6 +142,16 @@ Examining the distribution of each user's single longest completed inactivity ga
 - Full step-by-step analysis: [`docs/02_inactivity_gap_analysis.md`](docs/02_inactivity_gap_analysis.md)
 - Interactive chart widget: [`assets/interactive/inactivity_gaps_chart.html`](assets/interactive/inactivity_gaps_chart.html)
 
+### Step 2 Conclusion — Basis for Further Investigation
+
+The exploratory analysis of completed inactivity gaps revealed that, although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. For example, **18.66% of the analysed users experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity**.
+
+These findings suggest that users' completed inactivity gaps alone do not provide sufficient evidence to establish a reliable behavioural churn threshold. Furthermore, the analysis considers only inactivity periods followed by an observed return, excluding users' final, incomplete inactivity periods.
+
+Therefore, **Step 3 will extend the investigation to users' final incomplete inactivity periods**, measured from their last recorded listening date to the dataset's observation cutoff.
+
+By comparing these final inactivity periods with users' previous completed gaps and historical listening frequency, the next step aims to investigate whether identifiable changes in listening behaviour precede prolonged inactivity and, more importantly, whether these patterns can provide additional evidence for defining behavioural churn.
+
 ---
 
 ### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis (`N = 2,039` Scoped Users)
