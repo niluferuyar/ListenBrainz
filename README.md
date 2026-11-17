@@ -156,7 +156,7 @@ The aim is to investigate whether identifiable changes in listening behaviour pr
 
 ---
 
-### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis (`N = 2,039` Scoped Users)
+### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis
 Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` (`2,039` rows, ordered by `final_inactive_days DESC`).
 
 #### Sample Data — 10 Users with the Longest Final Inactivity Periods
