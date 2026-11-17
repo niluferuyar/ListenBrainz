@@ -157,7 +157,14 @@ The aim is to investigate whether identifiable changes in listening behaviour pr
 ---
 
 ### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis
-Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` (`2,039` rows, ordered by `final_inactive_days DESC`).
+
+This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive).
+
+To better understand users' listening behaviour before their final recorded activity, the analysis also examines their three most recent completed inactivity gaps, listening frequency during the final three months (three consecutive 30-day periods), total observed activity lifespan (from first to last recorded listening date), and average listening frequency across that lifespan.
+
+By combining these metrics into individual user-level behavioural profiles, the analysis aims to identify patterns of listening activity, changes in engagement, and potential signs of disengagement. By examining these patterns across all users, the analysis aims to gather further evidence to evaluate potential behavioural churn thresholds.
+
+The table below presents sample data from selected user profiles.
 
 #### Sample Data — 10 Users with the Longest Final Inactivity Periods
 
