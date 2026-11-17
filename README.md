@@ -147,20 +147,22 @@ Examining the distribution of each user's single longest completed inactivity ga
 ### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis (`N = 2,039` Scoped Users)
 Persistent BigQuery table: `listenbrainz1.listenbrainz.step3_user_disengagement_analysis` (`2,039` rows, ordered by `final_inactive_days DESC`).
 
-| Column | Type | Definition | Non-Null Users (`N`) |
-| :--- | :--- | :--- | ---: |
-| **`user_name`** | `STRING` | Unique user identifier. | **2,039** |
-| **`first_active_date`** | `DATE` | First observed UTC listening day (`DATE(listened_at)`). | **2,039** |
-| **`last_active_date`** | `DATE` | Last observed UTC listening day (`DATE(listened_at)`). | **2,039** |
-| **`total_active_days`** | `INT64` | Total distinct active UTC listening days across `2006–2017`. | **2,039** |
-| **`total_listen_events`** | `INT64` | Total listening records (`listened_at`) across `2006–2017`. | **2,039** |
-| **`final_inactive_days`** | `INT64` | Final incomplete inactivity gap in calendar days up to `2017-12-31`: `DATE_DIFF(DATE '2017-12-31', last_active_date, DAY)`. | **2,039** |
-| **`previous_gap_1`** | `INT64` | Most recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,972** |
-| **`previous_gap_2`** | `INT64` | Second-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,947** |
-| **`previous_gap_3`** | `INT64` | Third-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. | **1,913** |
-| **`active_days_month_1`** | `INT64` | Distinct active listening days in **Month −1** (`29` days before `last_active_date` through `last_active_date`). | **1,958** |
-| **`active_days_month_2`** | `INT64` | Distinct active listening days in **Month −2** (`59` to `30` days before `last_active_date`). | **1,925** |
-| **`active_days_month_3`** | `INT64` | Distinct active listening days in **Month −3** (`89` to `60` days before `last_active_date`). | **1,890** |
+#### Data Schema
+
+| Column | Definition |
+| :--- | :--- |
+| **`user_name`** | Unique user identifier. |
+| **`first_active_date`** | First observed UTC listening day (`DATE(listened_at)`). |
+| **`last_active_date`** | Last observed UTC listening day (`DATE(listened_at)`). |
+| **`total_active_days`** | Total distinct active UTC listening days across `2006–2017`. |
+| **`total_listen_events`** | Total listening records (`listened_at`) across `2006–2017`. |
+| **`final_inactive_days`** | Final incomplete inactivity gap in calendar days up to `2017-12-31`: `DATE_DIFF(DATE '2017-12-31', last_active_date, DAY)`. |
+| **`previous_gap_1`** | Most recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. |
+| **`previous_gap_2`** | Second-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. |
+| **`previous_gap_3`** | Third-most-recent completed inactivity gap (`inactive_days >= 1`) prior to `last_active_date`. |
+| **`active_days_month_1`** | Distinct active listening days in **Month −1** (`29` days before `last_active_date` through `last_active_date`). |
+| **`active_days_month_2`** | Distinct active listening days in **Month −2** (`59` to `30` days before `last_active_date`). |
+| **`active_days_month_3`** | Distinct active listening days in **Month −3** (`89` to `60` days before `last_active_date`). |
 
 - Step 3 table documentation: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
 - Reproducible Step 3 BigQuery SQL script: [`sql/04_step3_final_inactivity_analysis.sql`](sql/04_step3_final_inactivity_analysis.sql)
