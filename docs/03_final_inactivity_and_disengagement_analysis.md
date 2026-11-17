@@ -34,3 +34,19 @@ As a result, inactivity gaps and listening frequencies cannot be reliably interp
 
 ## 2. Reproducible SQL Query
 - BigQuery DDL script: [`sql/04_step3_final_inactivity_analysis.sql`](../sql/04_step3_final_inactivity_analysis.sql)
+
+---
+
+## Conclusion
+
+The initial objective of this study was to answer four key business questions:
+- What was the monthly churn rate between 2006 and 2017?
+- Why do users take breaks from the platform, and do they eventually return?
+- What could be done to keep users engaged with the platform?
+- How could user disengagement and churn be prevented?
+
+However, answering these questions requires reliable evidence of user engagement and disengagement patterns, which the available dataset cannot sufficiently provide.
+
+Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
+
+Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can influence the direction of an investigation and inform decisions about whether and how to proceed with further analysis.
