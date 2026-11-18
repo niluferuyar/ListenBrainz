@@ -61,9 +61,9 @@ ListenBrainz/
 - **Resulting Scoped Table (`listenbrainz1.listenbrainz.listen_analysis_filtered`, `2006–2017` Inclusive)**: Filtering the raw table to `2006-01-01 <= listened_at < 2018-01-01` and materialising `listenbrainz1.listenbrainz.listen_analysis_filtered` captures **138,695,873 records (94.41% of the entire table)** and **2,039 distinct users**, with annual listening volume growing every year from **4.43M** (2006) to **16.81M** (2017) and annual active users rising from **441** (2006) to **1,893** (2017). All downstream analyses in Step 2 query `listen_analysis_filtered` directly.
 - Full details & Unix Epoch breakdown: [`docs/01_data_scope_and_record_counts.md`](docs/01_data_scope_and_record_counts.md)
 
-![ListenBrainz Yearly Listening Volume Across Full Dataset (1970–2018)](assets/figures/yearly_record_counts.svg)
+![Yearly Listening Volume (1970–2018)](assets/figures/yearly_record_counts.svg)
 
-![ListenBrainz Yearly Distinct User Count Across Full Dataset (1970–2018)](assets/figures/yearly_distinct_users.svg)
+![Annual Distinct Users (1970–2018)](assets/figures/yearly_distinct_users.svg)
 
 ---
 
@@ -127,7 +127,7 @@ Although 99% of users have a typical (median) inactivity gap of 22.4 days or les
 | **`>= 365`** | **18.66%** | **368** |
 | **`>= 395`** | **17.24%** | **340** |
 
-![Users Experiencing Extended Inactivity Hiatuses Before Returning](assets/figures/long_hiatus_user_incidence.svg)
+![Extended Inactivity Gap Incidence Across Users (2006–2017)](assets/figures/long_hiatus_user_incidence.svg)
 
 ---
 

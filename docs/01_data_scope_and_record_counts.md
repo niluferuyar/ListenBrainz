@@ -28,10 +28,10 @@ Before narrowing the analysis window, we profile the entire `listenbrainz1.liste
 The charts below show yearly listening volume (`record_count`) and active listener count (`distinct_users`) across the entire `1970–2018` dataset timeframe, highlighting the **2006–2017 scoped analysis window** against the excluded out-of-scope years (`1970`, `1991`, `2000`, `2004`, `2005`, and `2018`).
 
 ### 2.1 Yearly Listening Volume (`1970–2018`)
-![ListenBrainz Yearly Listening Volume Across Full Dataset (1970–2018)](../assets/figures/yearly_record_counts.svg)
+![Yearly Listening Volume (1970–2018)](../assets/figures/yearly_record_counts.svg)
 
-### 2.2 Yearly Distinct User Count (`1970–2018`)
-![ListenBrainz Yearly Distinct User Count Across Full Dataset (1970–2018)](../assets/figures/yearly_distinct_users.svg)
+### 2.2 Annual Distinct Users (`1970–2018`)
+![Annual Distinct Users (1970–2018)](../assets/figures/yearly_distinct_users.svg)
 
 ### 2.3 Full Dataset Yearly Breakdown Table (`1970–2018`)
 

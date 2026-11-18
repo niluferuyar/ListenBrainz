@@ -79,7 +79,7 @@ Although 99% of users have a typical (median) inactivity gap of 22.4 days or les
 | **`>= 365`** | **18.66%** | **368** |
 | **`>= 395`** | **17.24%** | **340** |
 
-![Users Experiencing Extended Inactivity Hiatuses Before Returning](../assets/figures/long_hiatus_user_incidence.svg)
+![Extended Inactivity Gap Incidence Across Users (2006–2017)](../assets/figures/long_hiatus_user_incidence.svg)
 
 ---
 
