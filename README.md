@@ -1,6 +1,17 @@
 <h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="48" align="absmiddle" />&nbsp;&nbsp;ListenBrainz | Exploring Behavioural Churn Through Listening Data</h1>
 
-Descriptive and percentile analysis of user listening activity in the ListenBrainz dataset (**2006–2017 inclusive**) to establish an evidence-based behavioral churn threshold.
+**Project Overview**
+
+This project investigates behavioural churn among ListenBrainz users through an exploratory analysis of historical listening records from 2006 to 2017. The objective is to understand users' listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
+
+**The analysis aims to address four key business questions:**
+
+What was the monthly churn rate between 2006 and 2017?
+Why do users take breaks from the platform, and do they eventually return?
+What could be done to keep users engaged with the platform?
+How could user disengagement and churn be prevented?
+
+**Initial assumption:** Recorded listening activity is treated as a proxy for user engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement.
 
 > **Dataset Background & Evolution of Audio Scrobbling**: This dataset captures digital music listening histories that mirror the macro-evolution of modern audio tracking. Aside from `1970` Unix Epoch placeholder entries (caused by missing temporal metadata) and a handful of fragmented early-2000s records, continuous data expands into a robust stream starting in **2005–2006**—the exact era when **Audioscrobbler** merged into **Last.fm** to popularise automated web-scrobbling. These legacy listening histories have since been preserved and archived on **ListenBrainz**, an open-source platform launched by the **MetaBrainz Foundation** in **2015** that natively supports the original Audioscrobbler protocol to safeguard user data ownership.
 
