@@ -63,7 +63,13 @@ ListenBrainz/
 
 ![Yearly Listening Volume (1970–2018)](assets/figures/yearly_record_counts.svg)
 
+> Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.  
+> *Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)*
+
 ![Annual Distinct Users (1970–2018)](assets/figures/yearly_distinct_users.svg)
+
+> Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.  
+> *Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users*
 
 ---
 
@@ -102,6 +108,9 @@ The percentiles below describe the distribution of **user-level median inactivit
 
 ![User-Level Median Inactivity Gaps (Days)](assets/figures/habitual_listening_frequency.svg)
 
+> Most users have short intervals between recorded listens (median 1 day; P90 5 days). However, typical cadence during active periods does not establish when a user has permanently churned.  
+> *Cohort: N = 1,972 users with >= 1 completed gap (2006–2017) | P50: 1d · P75: 3d · P90: 5d · P95: 8.7d · P99: 22.4d*
+
 ---
 
 #### 2.2 Extended Inactivity Gap Incidence Across Users
@@ -129,6 +138,9 @@ Although 99% of users have a typical (median) inactivity gap of 22.4 days or les
 
 ![Extended Inactivity Gap Incidence Across Users (2006–2017)](assets/figures/long_hiatus_user_incidence.svg)
 
+> Extended periods of recorded inactivity followed by renewed activity are common. However, historical completed gaps alone do not establish a reliable behavioural churn threshold.  
+> *Cohort: N = 1,972 eligible users | >= 30d: 65.01% (1,282) · >= 90d: 43.26% (853) · >= 365d: 18.66% (368)*
+
 ---
 
 #### 2.3 User-Level Maximum Completed Inactivity Gaps (`user_max`, `N = 1,972` Users)
@@ -149,6 +161,9 @@ Examining the distribution of each user's single longest completed inactivity ga
 | Max Completed Gap Among All Users (`global_max`) | 3,507 days |
 
 ![User-Level Maximum Completed Inactivity Gaps (Days)](assets/figures/user_max_inactivity_gaps.svg)
+
+> User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.  
+> *Cohort: N = 1,972 users | P50: 60d · P75: 242d · P90: 664.6d · P95: 1,103.2d · P99: 2,120.5d · Max: 3,507d*
 
 - Full step-by-step analysis: [`docs/02_inactivity_gap_analysis.md`](docs/02_inactivity_gap_analysis.md)
 - Interactive chart widget: [`assets/interactive/inactivity_gaps_chart.html`](assets/interactive/inactivity_gaps_chart.html)
