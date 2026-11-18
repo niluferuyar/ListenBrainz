@@ -21,16 +21,16 @@ This project investigates behavioural churn among ListenBrainz users through an 
 
 ```text
 ListenBrainz/
-├── README.md                                        # Project overview & executive summary
+├── README.md                                      
 ├── docs/
 │   ├── 01_data_scope_and_record_counts.md           # Step 1: Dataset scope, yearly record & user counts (2006–2017)
 │   ├── 02_inactivity_gap_analysis.md                # Step 2: Habitual listening frequency & long hiatus incidence across users
 │   └── 03_final_inactivity_and_disengagement_analysis.md # Step 3: User disengagement & final inactivity table
 ├── sql/
-│   ├── 01_yearly_record_counts.sql                  # BigQuery SQL: Yearly record & distinct user counts (2006–2017)
-│   ├── 02_inactivity_gap_summary_stats.sql          # BigQuery SQL: Per-user median percentiles & long hiatus incidence
-│   ├── 03_users_inactive_90plus_days.sql            # BigQuery SQL: DDL for users_inactive_90plus_days table
-│   └── 04_step3_final_inactivity_analysis.sql       # BigQuery SQL: Step 3 user disengagement table (N = 2,039)
+│   ├── 01_yearly_record_counts.sql                  
+│   ├── 02_inactivity_gap_summary_stats.sql          
+│   ├── 03_users_inactive_90plus_days.sql           
+│   └── 04_step3_final_inactivity_analysis.sql       
 ├── data/
 │   ├── yearly_record_counts_full_1970_2018.csv      # Full dataset yearly record & user counts (1970–2018, 18 rows)
 │   ├── yearly_record_counts_2006_2017.csv           # Scoped yearly record & distinct user counts (2006–2017, 12 rows)
