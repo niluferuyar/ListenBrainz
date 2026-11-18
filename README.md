@@ -6,10 +6,10 @@ This project investigates behavioural churn among ListenBrainz users through an 
 
 **The analysis aims to address four key business questions:**
 
-What was the monthly churn rate between 2006 and 2017?
-Why do users take breaks from the platform, and do they eventually return?
-What could be done to keep users engaged with the platform?
-How could user disengagement and churn be prevented?
+- What was the monthly churn rate between 2006 and 2017?
+- Why do users take breaks from the platform, and do they eventually return?
+- What could be done to keep users engaged with the platform?
+- How could user disengagement and churn be prevented?
 
 **Initial assumption:** Recorded listening activity is treated as a proxy for user engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement.
 
