@@ -61,12 +61,12 @@ ListenBrainz/
 - **Resulting Scoped Table (`listenbrainz1.listenbrainz.listen_analysis_filtered`, `2006–2017` Inclusive)**: Filtering the raw table to `2006-01-01 <= listened_at < 2018-01-01` and materialising `listenbrainz1.listenbrainz.listen_analysis_filtered` captures **138,695,873 records (94.41% of the entire table)** and **2,039 distinct users**, with annual listening volume growing every year from **4.43M** (2006) to **16.81M** (2017) and annual active users rising from **441** (2006) to **1,893** (2017). All downstream analyses in Step 2 query `listen_analysis_filtered` directly.
 - Full details & Unix Epoch breakdown: [`docs/01_data_scope_and_record_counts.md`](docs/01_data_scope_and_record_counts.md)
 
-![Yearly Listening Volume (1970–2018)](assets/figures/yearly_record_counts.svg)
+![Yearly Listening Volume (1970–2018)](assets/figures/yearly_record_counts_modal.svg)
 
 > Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.  
 > *Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)*
 
-![Annual Distinct Users (1970–2018)](assets/figures/yearly_distinct_users.svg)
+![Annual Distinct Users (1970–2018)](assets/figures/yearly_distinct_users_modal.svg)
 
 > Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.  
 > *Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users*
