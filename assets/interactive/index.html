@@ -38,6 +38,21 @@
     margin-bottom: 20px;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   }
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .brand-logo {
+    height: 78px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-bar h1 {
+    margin-bottom: 0;
+  }
   .badge-row {
     display: flex;
     flex-wrap: wrap;
@@ -66,7 +81,7 @@
     border-color: rgba(52, 211, 153, 0.35);
   }
   h1 {
-    font-size: 1.55rem;
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--text);
     margin-bottom: 6px;
@@ -299,12 +314,10 @@
 <body>
 <div class="app-shell">
   <header class="top-header">
-    <div class="badge-row">
-      <span class="badge">ListenBrainz BigQuery Analysis</span>
-      <span class="badge cyan">Scoped Window: 2006–2017</span>
-      <span class="badge emerald">N = 2,039 Scoped Users</span>
+    <div class="brand-bar">
+      <img src="listenbrainz_logo.png" alt="ListenBrainz" class="brand-logo">
+      <h1>ListenBrainz Behavioral Churn &amp; Inactivity Gap Analysis</h1>
     </div>
-    <h1>ListenBrainz Behavioral Churn &amp; Inactivity Gap Analysis (2006–2017)</h1>
     <p class="subtitle">
       Interactive exploratory dashboard combining Step 1 (Dataset Scope &amp; Annual Volume), Step 2 (Completed Inactivity Gaps &amp; Extended Hiatus Incidence across N = 1,972 users), Step 3 (Final Incomplete Inactivity &amp; Pre-Disengagement Profiles across N = 2,039 users), and Study Conclusions.
     </p>
