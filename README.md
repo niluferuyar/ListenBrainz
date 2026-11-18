@@ -21,28 +21,28 @@ This project investigates behavioural churn among ListenBrainz users through an 
 
 ```text
 ListenBrainz/
-├── README.md                                      
+├── README.md
 ├── docs/
-│   ├── 01_data_scope_and_record_counts.md           # Step 1: Dataset scope, yearly record & user counts (2006–2017)
-│   ├── 02_inactivity_gap_analysis.md                # Step 2: Habitual listening frequency & long hiatus incidence across users
-│   └── 03_final_inactivity_and_disengagement_analysis.md # Step 3: User disengagement & final inactivity table
+│   ├── 01_data_scope_and_record_counts.md
+│   ├── 02_inactivity_gap_analysis.md
+│   └── 03_final_inactivity_and_disengagement_analysis.md
 ├── sql/
-│   ├── 01_yearly_record_counts.sql                  
-│   ├── 02_inactivity_gap_summary_stats.sql          
-│   ├── 03_users_inactive_90plus_days.sql           
-│   └── 04_step3_final_inactivity_analysis.sql       
+│   ├── 01_yearly_record_counts.sql
+│   ├── 02_inactivity_gap_summary_stats.sql
+│   ├── 03_users_inactive_90plus_days.sql
+│   └── 04_step3_final_inactivity_analysis.sql
 ├── data/
-│   ├── yearly_record_counts_full_1970_2018.csv      # Full dataset yearly record & user counts (1970–2018, 18 rows)
-│   ├── yearly_record_counts_2006_2017.csv           # Scoped yearly record & distinct user counts (2006–2017, 12 rows)
-│   ├── inactivity_gap_distribution_1_to_180d.csv    # Daily user & gap counts for inactive_days 1..180
-│   └── users_inactive_90plus_days.csv               # All 853 users who returned after >= 90 inactive days
+│   ├── yearly_record_counts_full_1970_2018.csv
+│   ├── yearly_record_counts_2006_2017.csv
+│   ├── inactivity_gap_distribution_1_to_180d.csv
+│   └── users_inactive_90plus_days.csv
 └── assets/
-    ├── figures/                                     # Crisp SVG vector charts & 300-DPI PNG exports
+    ├── figures/
     │   ├── yearly_record_counts.{svg,png}
     │   ├── yearly_distinct_users.{svg,png}
-    │   ├── habitual_listening_frequency.{svg,png}   # Chart 1: User-Level Median Inactivity Gaps (Days) (1d–30d, 0%–100%)
-    │   ├── long_hiatus_user_incidence.{svg,png}     # Chart 2: Bar chart of users experiencing extended hiatuses (>=30d..>=395d)
-    │   └── user_max_inactivity_gaps.{svg,png}       # Chart 3: User-Level Maximum Completed Inactivity Gaps (Days) (1d–3,507d, 0%–100%)
+    │   ├── habitual_listening_frequency.{svg,png}
+    │   ├── long_hiatus_user_incidence.{svg,png}
+    │   └── user_max_inactivity_gaps.{svg,png}
     └── interactive/
         └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
 ```
