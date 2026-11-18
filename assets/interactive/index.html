@@ -192,30 +192,42 @@
   .nav-tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 20px;
-    background: var(--data-panel);
-    padding: 6px;
-    border-radius: 12px;
-    border: 1px solid var(--data-border);
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 0;
+    background: transparent;
+    padding: 0;
+    border: none;
   }
   .tab-btn {
-    background: transparent;
+    background: var(--panel);
     color: var(--muted);
-    border: none;
+    border: 1px solid var(--border);
     padding: 11px 14px;
-    border-radius: 8px;
-    font-size: 15px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     text-align: center;
     white-space: nowrap;
+    position: relative;
   }
-  .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .tab-btn:hover {
+    color: var(--text);
+    background: var(--panel-alt);
+  }
   .tab-btn.active {
-    background: var(--cyan);
-    color: var(--bg);
+    background: var(--data-panel);
+    color: var(--cyan);
+    border-color: var(--data-border);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding-top: 12px;
+    padding-bottom: 25px;
+    margin-bottom: -1px;
+    z-index: 2;
     font-weight: 700;
   }
   .section-panel {
@@ -226,8 +238,12 @@
     padding: 28px;
     margin-bottom: 22px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+    position: relative;
+    z-index: 1;
   }
   .section-panel.active { display: block; }
+  #tab-step1 { border-top-left-radius: 0; }
+  #tab-conclusion { border-top-right-radius: 0; }
   .stage-eyebrow {
     font-size: 13px;
     font-weight: 600;
@@ -236,7 +252,7 @@
     margin-bottom: 6px;
   }
   .section-title {
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 700;
     margin-bottom: 10px;
     color: var(--text);
@@ -322,10 +338,10 @@
     background: var(--data-card);
     border: 1px solid var(--data-border);
     border-radius: 14px;
-    width: min(1060px, 95vw);
+    width: min(1020px, 94vw);
     max-height: 92vh;
     overflow-y: auto;
-    padding: 12px 24px 20px;
+    padding: 14px 22px 18px;
     position: relative;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     transform: scale(0.97);
@@ -337,16 +353,16 @@
   .chart-modal-header {
     display: flex;
     justify-content: flex-end;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .chart-modal-close {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     background: var(--panel);
     border: 1.5px solid var(--cyan);
     color: var(--text);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
@@ -686,7 +702,7 @@
 
   <!-- TAB 1: STEP 1 -->
   <section id="tab-step1" class="section-panel active" role="tabpanel">
-    <div class="stage-eyebrow">Step 1 · Data Overview &amp; Scope</div>
+    <div class="stage-eyebrow">STEP 01 / 03</div>
     <h2 class="section-title">Dataset Coverage &amp; Justification for the 2006–2017 Window</h2>
     <p class="section-desc" style="margin-bottom:12px;">
       The <strong>full unfiltered dataset (1970–2018)</strong> contains <strong>146,914,257 listening records</strong> across <strong>2,684 distinct users</strong>, spanning from <code>1970-01-01 00:00:00 UTC</code> to <code>2018-07-24 16:57:19 UTC</code>.
@@ -698,7 +714,7 @@
     <div class="grid-2">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Yearly Listening Volume chart" onclick="openChartModal('volume')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('volume');}">
         <div class="svg-frame">
-          <img src="../figures/yearly_record_counts.svg?v=16" alt="Yearly Listening Volume (1970-2018)">
+          <img src="../figures/yearly_record_counts.svg?v=22" alt="Yearly Listening Volume (1970-2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -715,7 +731,7 @@
 
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Annual Distinct Users (1970–2018) chart" onclick="openChartModal('users')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('users');}">
         <div class="svg-frame">
-          <img src="../figures/yearly_distinct_users.svg?v=16" alt="Annual Distinct Users (1970–2018)">
+          <img src="../figures/yearly_distinct_users.svg?v=22" alt="Annual Distinct Users (1970–2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -764,7 +780,7 @@
 
   <!-- TAB 2: STEP 2 -->
   <section id="tab-step2" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">Step 2 · Completed Inactivity Gap Analysis</div>
+    <div class="stage-eyebrow">STEP 02 / 03</div>
     <h2 class="section-title">Completed Inactivity Gap Analysis (N = 1,972 Users)</h2>
     <p class="section-desc">
       Summary statistics are first calculated per user over strictly positive completed inactivity gaps (<code>inactive_days &gt;= 1</code>) and then summarized across the <code>N = 1,972</code> eligible users so heavy daily listeners do not bias the population distribution.
@@ -873,7 +889,7 @@
 
   <!-- TAB 3: STEP 3 -->
   <section id="tab-step3" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">Step 3 · Final Inactivity &amp; Data Suitability Evaluation</div>
+    <div class="stage-eyebrow">STEP 03 / 03</div>
     <h2 class="section-title">Final Inactivity &amp; Pre-Disengagement Behaviour Analysis</h2>
     <p class="section-desc">
       This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive), alongside their three most recent completed inactivity gaps and listening frequency during their final three months (<code>active_days_per_month_1..3</code>).
@@ -951,7 +967,7 @@
 
   <!-- TAB 4: CONCLUSION -->
   <section id="tab-conclusion" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">Conclusion · Synthesis &amp; Decision</div>
+    <div class="stage-eyebrow">CONCLUSION</div>
     <h2 class="section-title">Conclusion</h2>
     <p class="section-desc">
       Synthesis of findings across Step 1, Step 2, and Step 3 and decision regarding churn threshold modelling.
@@ -996,13 +1012,13 @@ let lastFocusedElement = null;
 
 const ENLARGEABLE_CHARTS = {
   volume: {
-    src: '../figures/yearly_record_counts_modal.svg',
+    src: '../figures/yearly_record_counts_modal.svg?v=3',
     alt: 'Yearly Listening Volume (1970–2018)',
     caption: 'Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.',
     stats: 'Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)'
   },
   users: {
-    src: '../figures/yearly_distinct_users_modal.svg',
+    src: '../figures/yearly_distinct_users_modal.svg?v=3',
     alt: 'Annual Distinct Users (1970–2018)',
     caption: 'Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.',
     stats: 'Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users'

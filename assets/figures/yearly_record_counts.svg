@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 992 486" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-  <rect x="0" y="8" width="992" height="486" rx="0" fill="#0b1528"/>
-  <text x="76" y="52" fill="#f4f6f9" font-size="28" font-weight="650">Yearly Listening Volume (1970–2018)</text>
-  <rect x="76" y="68" width="12" height="12" rx="3" fill="#20a4f7"/>
-  <text x="94" y="78" fill="#e2e9f3" font-size="21" font-weight="500">Included (2006–2017)</text>
-  <rect x="316" y="68" width="12" height="12" rx="3" fill="#52525b"/>
-  <text x="334" y="78" fill="#c8d6e8" font-size="21" font-weight="500">Excluded</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 992 530" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect x="0" y="-32" width="992" height="530" rx="0" fill="#0b1528"/>
+  <text x="76" y="14" fill="#f4f6f9" font-size="28" font-weight="650">Yearly Listening Volume (1970–2018)</text>
+  <rect x="76" y="44" width="12" height="12" rx="3" fill="#20a4f7"/>
+  <text x="94" y="54" fill="#e2e9f3" font-size="21" font-weight="500">Included (2006–2017)</text>
+  <rect x="316" y="44" width="12" height="12" rx="3" fill="#52525b"/>
+  <text x="334" y="54" fill="#c8d6e8" font-size="21" font-weight="500">Excluded</text>
 
   <line x1="76.0" y1="420.0" x2="954.0" y2="420.0" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="424.0" fill="#c8d6e8" font-size="19" text-anchor="end">0</text>
@@ -18,58 +18,58 @@
   <text x="68.0" y="148.4" fill="#c8d6e8" font-size="19" text-anchor="end">16M</text>
   <line x1="76.0" y1="110.0" x2="954.0" y2="110.0" stroke="#1e293b" stroke-width="1"/>
   <text x="68.0" y="114.0" fill="#c8d6e8" font-size="19" text-anchor="end">18M</text>
-  <rect x="84.4" y="413.6" width="32.0" height="6.4" rx="4" fill="#52525b"/>
-  <text x="100.4" y="407.6" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">370K</text>
+  <rect x="87.4" y="413.6" width="26.0" height="6.4" rx="4" fill="#52525b"/>
+  <text x="100.4" y="407.6" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">370K</text>
   <text x="100.4" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 100.4 428)">1970</text>
-  <rect x="133.2" y="417.5" width="32.0" height="2.5" rx="4" fill="#52525b"/>
-  <text x="149.2" y="411.5" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">8</text>
+  <rect x="136.2" y="417.5" width="26.0" height="2.5" rx="4" fill="#52525b"/>
+  <text x="149.2" y="411.5" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">8</text>
   <text x="149.2" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 149.2 428)">1991</text>
-  <rect x="181.9" y="417.5" width="32.0" height="2.5" rx="4" fill="#52525b"/>
-  <text x="197.9" y="411.5" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">2</text>
+  <rect x="184.9" y="417.5" width="26.0" height="2.5" rx="4" fill="#52525b"/>
+  <text x="197.9" y="411.5" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">2</text>
   <text x="197.9" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 197.9 428)">2000</text>
-  <rect x="230.7" y="417.5" width="32.0" height="2.5" rx="4" fill="#52525b"/>
-  <text x="246.7" y="411.5" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">1</text>
+  <rect x="233.7" y="417.5" width="26.0" height="2.5" rx="4" fill="#52525b"/>
+  <text x="246.7" y="411.5" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">1</text>
   <text x="246.7" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 246.7 428)">2004</text>
-  <rect x="279.5" y="377.3" width="32.0" height="42.7" rx="4" fill="#52525b"/>
-  <text x="295.5" y="371.3" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">2.48M</text>
+  <rect x="282.5" y="377.3" width="26.0" height="42.7" rx="4" fill="#52525b"/>
+  <text x="295.5" y="371.3" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">2.48M</text>
   <text x="295.5" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 295.5 428)">2005</text>
-  <rect x="328.3" y="343.8" width="32.0" height="76.2" rx="4" fill="#20a4f7"/>
-  <text x="344.3" y="337.8" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">4.43M</text>
+  <rect x="331.3" y="343.8" width="26.0" height="76.2" rx="4" fill="#20a4f7"/>
+  <text x="344.3" y="337.8" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">4.43M</text>
   <text x="344.3" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 344.3 428)">2006</text>
-  <rect x="377.1" y="306.8" width="32.0" height="113.2" rx="4" fill="#20a4f7"/>
-  <text x="393.1" y="300.8" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">6.57M</text>
+  <rect x="380.1" y="306.8" width="26.0" height="113.2" rx="4" fill="#20a4f7"/>
+  <text x="393.1" y="300.8" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">6.57M</text>
   <text x="393.1" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 393.1 428)">2007</text>
-  <rect x="425.8" y="278.1" width="32.0" height="141.9" rx="4" fill="#20a4f7"/>
-  <text x="441.8" y="272.1" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">8.24M</text>
+  <rect x="428.8" y="278.1" width="26.0" height="141.9" rx="4" fill="#20a4f7"/>
+  <text x="441.8" y="272.1" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">8.24M</text>
   <text x="441.8" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 441.8 428)">2008</text>
-  <rect x="474.6" y="242.1" width="32.0" height="177.9" rx="4" fill="#20a4f7"/>
-  <text x="490.6" y="236.1" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">10.33M</text>
+  <rect x="477.6" y="242.1" width="26.0" height="177.9" rx="4" fill="#20a4f7"/>
+  <text x="490.6" y="236.1" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">10.33M</text>
   <text x="490.6" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 490.6 428)">2009</text>
-  <rect x="523.4" y="232.0" width="32.0" height="188.0" rx="4" fill="#20a4f7"/>
-  <text x="539.4" y="226.0" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">10.92M</text>
+  <rect x="526.4" y="232.0" width="26.0" height="188.0" rx="4" fill="#20a4f7"/>
+  <text x="539.4" y="226.0" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">10.92M</text>
   <text x="539.4" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 539.4 428)">2010</text>
-  <rect x="572.2" y="218.0" width="32.0" height="202.0" rx="4" fill="#20a4f7"/>
-  <text x="588.2" y="212.0" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">11.73M</text>
+  <rect x="575.2" y="218.0" width="26.0" height="202.0" rx="4" fill="#20a4f7"/>
+  <text x="588.2" y="212.0" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">11.73M</text>
   <text x="588.2" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 588.2 428)">2011</text>
-  <rect x="620.9" y="203.3" width="32.0" height="216.7" rx="4" fill="#20a4f7"/>
-  <text x="636.9" y="197.3" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">12.58M</text>
+  <rect x="623.9" y="203.3" width="26.0" height="216.7" rx="4" fill="#20a4f7"/>
+  <text x="636.9" y="197.3" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">12.58M</text>
   <text x="636.9" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 636.9 428)">2012</text>
-  <rect x="669.7" y="192.8" width="32.0" height="227.2" rx="4" fill="#20a4f7"/>
-  <text x="685.7" y="186.8" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">13.19M</text>
+  <rect x="672.7" y="192.8" width="26.0" height="227.2" rx="4" fill="#20a4f7"/>
+  <text x="685.7" y="186.8" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">13.19M</text>
   <text x="685.7" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 685.7 428)">2013</text>
-  <rect x="718.5" y="179.3" width="32.0" height="240.7" rx="4" fill="#20a4f7"/>
-  <text x="734.5" y="173.3" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">13.98M</text>
+  <rect x="721.5" y="179.3" width="26.0" height="240.7" rx="4" fill="#20a4f7"/>
+  <text x="734.5" y="173.3" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">13.98M</text>
   <text x="734.5" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 734.5 428)">2014</text>
-  <rect x="767.3" y="173.3" width="32.0" height="246.7" rx="4" fill="#20a4f7"/>
-  <text x="783.3" y="167.3" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">14.32M</text>
+  <rect x="770.3" y="173.3" width="26.0" height="246.7" rx="4" fill="#20a4f7"/>
+  <text x="783.3" y="167.3" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">14.32M</text>
   <text x="783.3" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 783.3 428)">2015</text>
-  <rect x="816.1" y="151.3" width="32.0" height="268.7" rx="4" fill="#20a4f7"/>
-  <text x="832.1" y="145.3" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">15.60M</text>
+  <rect x="819.1" y="151.3" width="26.0" height="268.7" rx="4" fill="#20a4f7"/>
+  <text x="832.1" y="145.3" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">15.60M</text>
   <text x="832.1" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 832.1 428)">2016</text>
-  <rect x="864.8" y="130.6" width="32.0" height="289.4" rx="4" fill="#20a4f7"/>
-  <text x="880.8" y="124.6" fill="#f4f6f9" font-size="14" font-weight="600" text-anchor="middle">16.81M</text>
+  <rect x="867.8" y="130.6" width="26.0" height="289.4" rx="4" fill="#20a4f7"/>
+  <text x="880.8" y="124.6" fill="#f4f6f9" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">16.81M</text>
   <text x="880.8" y="428" fill="#e2e9f3" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 880.8 428)">2017</text>
-  <rect x="913.6" y="327.5" width="32.0" height="92.5" rx="4" fill="#52525b"/>
-  <text x="929.6" y="321.5" fill="#cbd5e1" font-size="14" font-weight="600" text-anchor="middle">5.37M</text>
+  <rect x="916.6" y="327.5" width="26.0" height="92.5" rx="4" fill="#52525b"/>
+  <text x="929.6" y="321.5" fill="#cbd5e1" font-size="13.5" font-weight="400" letter-spacing="-0.4" text-anchor="middle">5.37M</text>
   <text x="929.6" y="428" fill="#94a3b8" font-size="18" font-weight="500" text-anchor="end" dominant-baseline="central" transform="rotate(-90 929.6 428)">2018</text>
 </svg>
