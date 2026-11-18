@@ -44,7 +44,7 @@ ListenBrainz/
     │   ├── long_hiatus_user_incidence.{svg,png}
     │   └── user_max_inactivity_gaps.{svg,png}
     └── interactive/
-        └── inactivity_gaps_chart.html               # Interactive HTML chart (Habitual Listening Frequency + Long Hiatus views)
+        └── inactivity_gaps_chart.html               
 ```
 
 ---
