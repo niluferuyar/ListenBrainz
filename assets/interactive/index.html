@@ -91,6 +91,22 @@
     color: var(--muted);
     max-width: 980px;
   }
+  .intro-questions {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    max-width: 980px;
+  }
+  .intro-questions p {
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .intro-questions ul {
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 4px 24px;
+  }
   .kpi-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -321,6 +337,15 @@
     <p class="subtitle">
       This project investigates whether historical listening records from 2006 to 2017 can be used to analyse behavioural churn among ListenBrainz users. The objective is to understand users' recorded listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
     </p>
+    <div class="intro-questions">
+      <p>The analysis aims to address four key business questions:</p>
+      <ul>
+        <li>What was the monthly churn rate between 2006 and 2017?</li>
+        <li>Why do users take breaks from the platform, and do they eventually return?</li>
+        <li>What could be done to keep users engaged with the platform?</li>
+        <li>How could user disengagement and churn be prevented?</li>
+      </ul>
+    </div>
     <div class="kpi-strip">
       <div class="kpi-card">
         <div class="kpi-label">Scoped Listening Records</div>
