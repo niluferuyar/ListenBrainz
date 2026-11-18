@@ -1,4 +1,4 @@
-<h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="52" align="absmiddle" />&nbsp;&nbsp;ListenBrainz Behavioral Churn &amp; Inactivity Gap Analysis</h1>
+<h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="50" align="absmiddle" />&nbsp;&nbsp;ListenBrainz Behavioral Churn &amp; Inactivity Gap Analysis</h1>
 
 Descriptive and percentile analysis of user listening activity in the ListenBrainz dataset (**2006–2017 inclusive**) to establish an evidence-based behavioral churn threshold.
 
