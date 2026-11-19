@@ -999,7 +999,7 @@
     <div class="grid-2">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Median Inactivity Gaps chart" onclick="openChartModal('habitual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('habitual');}">
         <div class="svg-frame">
-          <img src="../figures/habitual_listening_frequency.svg?v=29" alt="Distribution of User-Level Median Inactivity Gaps">
+          <img src="../figures/habitual_listening_frequency.svg?v=31" alt="Distribution of User-Level Median Inactivity Gaps">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -1213,13 +1213,13 @@ const ENLARGEABLE_CHARTS = {
     stats: 'Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users'
   },
   habitual: {
-    src: '../figures/habitual_listening_frequency_modal.svg?v=8',
+    src: '../figures/habitual_listening_frequency_modal.svg?v=9',
     alt: 'Distribution of User-Level Median Inactivity Gaps',
     caption: 'Most users have short intervals between recorded listens<br>(<strong>median</strong> 1 day; <strong>P90</strong> 5 days).',
     stats: ''
   },
   usermax: {
-    src: '../figures/user_max_inactivity_gaps_modal.svg?v=5',
+    src: '../figures/user_max_inactivity_gaps_modal.svg?v=6',
     alt: 'Distribution of User-Level Maximum Inactivity Gaps',
     caption: 'User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.',
     stats: 'Distribution of Longest Completed Break per User Across N = 1,972 Users (2006–2017) | P50 = 60d, P75 = 242d, P90 = 664.6d, P95 = 1,103.2d, P99 = 2,120.5d, Max = 3,507d'

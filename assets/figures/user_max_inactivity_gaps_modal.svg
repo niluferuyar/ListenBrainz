@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -36 980 510" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -47 984 520" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
 <defs>
   <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#20a4f7" stop-opacity="0.38"/>
     <stop offset="100%" stop-color="#20a4f7" stop-opacity="0.04"/>
   </linearGradient>
 </defs>
-<rect x="-12" y="-36" width="980" height="510" rx="12" fill="#0b1528"/>
-<text x="16" y="24" fill="#f4f6f9" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="650">Distribution of User-Level Maximum Inactivity Gaps</text>
+<rect x="-15" y="-47" width="984" height="520" rx="12" fill="#0b1528"/>
+<text x="16" y="14" fill="#f4f6f9" font-size="22" font-weight="650">Distribution of User-Level Maximum Inactivity Gaps</text>
 <line x1="88" y1="422.0" x2="938" y2="422.0" stroke="#334155" stroke-width="1" />
-<text x="78" y="426.0" text-anchor="end" fill="#c8d6e8" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="400">0%</text>
+<text x="78" y="426.0" text-anchor="end" fill="#c8d6e8" font-size="14" font-weight="400">0%</text>
 <line x1="88" y1="338.0" x2="938" y2="338.0" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
-<text x="78" y="342.0" text-anchor="end" fill="#c8d6e8" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="400">25%</text>
+<text x="78" y="342.0" text-anchor="end" fill="#c8d6e8" font-size="14" font-weight="400">25%</text>
 <line x1="88" y1="254.0" x2="938" y2="254.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
-<text x="78" y="258.0" text-anchor="end" fill="#34d399" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="700">50%</text>
+<text x="78" y="258.0" text-anchor="end" fill="#34d399" font-size="14" font-weight="700">50%</text>
 <line x1="88" y1="170.0" x2="938" y2="170.0" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
-<text x="78" y="174.0" text-anchor="end" fill="#34d399" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="700">75%</text>
+<text x="78" y="174.0" text-anchor="end" fill="#34d399" font-size="14" font-weight="700">75%</text>
 <line x1="88" y1="119.6" x2="938" y2="119.6" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
 <text x="78" y="123.6" text-anchor="end" fill="#34d399" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="700">90%</text>
 <line x1="88" y1="102.8" x2="938" y2="102.8" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
@@ -63,5 +63,5 @@
 <text x="588.6" y="79.4" text-anchor="middle" fill="#34d399" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700">P99: 2,120.5 days</text>
 <circle cx="916.0" cy="86.0" r="5.5" fill="#10b981" stroke="#0b1528" stroke-width="2"/>
 <text x="906.0" y="76.0" text-anchor="end" fill="#34d399" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="700">Max: 3,507 days</text>
-<text x="22" y="254.0" text-anchor="middle" fill="#d4d4d8" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="13" font-weight="600" transform="rotate(-90, 22, 254.0)">Cumulative Percentage of Users (%)</text>
+<text x="22" y="254.0" text-anchor="middle" fill="#d4d4d8" font-size="14" font-weight="500" transform="rotate(-90, 22, 254.0)">Cumulative Percentage of Users (%)</text>
 </svg>
