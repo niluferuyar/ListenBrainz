@@ -108,8 +108,8 @@ The percentiles below describe the distribution of **user-level median inactivit
 
 ![User-Level Median Inactivity Gaps (Days)](assets/figures/habitual_listening_frequency.svg)
 
-> Most users have short intervals between recorded listens (median 1 day; P90 5 days). However, typical cadence during active periods does not establish when a user has permanently churned.  
-> *Cohort: N = 1,972 users with >= 1 completed gap (2006–2017) | P50: 1d · P75: 3d · P90: 5d · P95: 8.7d · P99: 22.4d*
+> Most users have short intervals between recorded listens  
+> (**median** 1 day; **P90** 5 days).
 
 ---
 
@@ -192,21 +192,23 @@ By combining these metrics into individual user-level behavioural profiles, the 
 
 The table below presents sample data from selected user profiles.
 
-#### Sample Data — 10 Users with the Longest Final Inactivity Periods
+#### Sample Data — 10 Longest Final Inactivity Periods
 
-| **`user_name`** | `Dtach` | `kcolebro` | `marionette` | `psi29a` | `lastfmisgarbage` | `white.thief` | `achmad` | `Hezair` | `knodalyte` | `slaypnir` |
+*Top 10 users ranked by final inactivity duration (descending).*
+
+| User | Dtach | kcolebro | marionette | psi29a | lastfmisgarbage | white.thief | achmad | Hezair | knodalyte | slaypnir |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`first_active_date`** | `2006‑01‑01` | `2008‑02‑07` | `2008‑02‑07` | `2006‑01‑06` | `2008‑11‑06` | `2008‑07‑31` | `2008‑02‑22` | `2009‑12‑21` | `2010‑01‑12` | `2006‑01‑11` |
-| **`last_active_date`** | `2007‑12‑27` | `2008‑06‑09` | `2008‑06‑09` | `2008‑06‑16` | `2009‑01‑04` | `2009‑02‑04` | `2009‑12‑19` | `2010‑02‑04` | `2010‑03‑14` | `2010‑04‑03` |
-| **`total_active_days`** | `183` | `122` | `122` | `411` | `4` | `38` | `122` | `13` | `4` | `50` |
-| **`total_listen_events`** | `6,370` | `9,650` | `9,650` | `26,348` | `135` | `824` | `1,526` | `160` | `26` | `1,876` |
-| **`final_inactive_days`** | `3,657` | `3,492` | `3,492` | `3,485` | `3,283` | `3,252` | `2,934` | `2,887` | `2,849` | `2,829` |
-| **`previous_gap_1`** | `463` | `1` | `1` | `6` | `56` | `16` | `153` | `8` | `58` | `1,478` |
-| **`previous_gap_2`** | `1` | `1` | `1` | `23` | `NULL` | `77` | `85` | `1` | `NULL` | `1` |
-| **`previous_gap_3`** | `1` | `NULL` | `NULL` | `17` | `NULL` | `11` | `50` | `1` | `NULL` | `1` |
-| **`active_days_per_month_1`** | `1` | `29` | `29` | `5` | `1` | `2` | `1` | `10` | `2` | `3` |
-| **`active_days_per_month_2`** | `0` | `29` | `29` | `6` | `3` | `0` | `0` | `NULL` | `0` | `0` |
-| **`active_days_per_month_3`** | `0` | `30` | `30` | `15` | `NULL` | `0` | `0` | `NULL` | `NULL` | `0` |
+| First Active Date | 2006‑01‑01 | 2008‑02‑07 | 2008‑02‑07 | 2006‑01‑06 | 2008‑11‑06 | 2008‑07‑31 | 2008‑02‑22 | 2009‑12‑21 | 2010‑01‑12 | 2006‑01‑11 |
+| Last Active Date | 2007‑12‑27 | 2008‑06‑09 | 2008‑06‑09 | 2008‑06‑16 | 2009‑01‑04 | 2009‑02‑04 | 2009‑12‑19 | 2010‑02‑04 | 2010‑03‑14 | 2010‑04‑03 |
+| Total Active Days | 183 | 122 | 122 | 411 | 4 | 38 | 122 | 13 | 4 | 50 |
+| Total Listening Events | 6,370 | 9,650 | 9,650 | 26,348 | 135 | 824 | 1,526 | 160 | 26 | 1,876 |
+| **Final Inactivity (days)** | **3,657** | **3,492** | **3,492** | **3,485** | **3,283** | **3,252** | **2,934** | **2,887** | **2,849** | **2,829** |
+| Previous Gap 1 (days) | 463 | 1 | 1 | 6 | 56 | 16 | 153 | 8 | 58 | 1,478 |
+| Previous Gap 2 (days) | 1 | 1 | 1 | 23 | NULL | 77 | 85 | 1 | NULL | 1 |
+| Previous Gap 3 (days) | 1 | NULL | NULL | 17 | NULL | 11 | 50 | 1 | NULL | 1 |
+| Active Days — Month 1 | 1 | 29 | 29 | 5 | 1 | 2 | 1 | 10 | 2 | 3 |
+| Active Days — Month 2 | 0 | 29 | 29 | 6 | 3 | 0 | 0 | NULL | 0 | 0 |
+| Active Days — Month 3 | 0 | 30 | 30 | 15 | NULL | 0 | 0 | NULL | NULL | 0 |
 
 The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.
 

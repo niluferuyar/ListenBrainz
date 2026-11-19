@@ -214,9 +214,11 @@
     white-space: nowrap;
     position: relative;
   }
-  .tab-btn:hover {
+  .tab-btn:not(.active):hover {
     color: var(--text);
     background: var(--panel-alt);
+    border-color: rgba(41, 182, 246, 0.32);
+    box-shadow: 0 0 22px rgba(41, 182, 246, 0.18), 0 8px 20px rgba(0, 0, 0, 0.28);
   }
   .tab-btn.active {
     background: var(--data-panel);
@@ -282,10 +284,13 @@
     position: relative;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  .chart-card-clickable:hover,
+  .chart-card-clickable:hover {
+    border-color: rgba(41, 182, 246, 0.32);
+    box-shadow: 0 0 24px rgba(41, 182, 246, 0.2), 0 10px 26px rgba(0, 0, 0, 0.36);
+  }
   .chart-card-clickable:focus-visible {
-    border-color: var(--cyan);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    border-color: rgba(41, 182, 246, 0.45);
+    box-shadow: 0 0 24px rgba(41, 182, 246, 0.24), 0 10px 26px rgba(0, 0, 0, 0.36);
   }
   .svg-frame {
     position: relative;
@@ -294,9 +299,9 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
     background: rgba(20, 36, 60, 0.85);
     border: 1px solid var(--border);
     color: var(--muted);
@@ -423,19 +428,167 @@
     margin-bottom: 14px;
     position: relative;
   }
-  .card.chart-card-clickable {
+  .card.chart-card-clickable,
+  .card.fullwidth-chart-card {
     padding: 0;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
-  .card.chart-card-clickable .svg-frame {
+  .card.chart-card-clickable .svg-frame,
+  .card.fullwidth-chart-card .svg-frame {
     border-radius: 0;
     margin-bottom: 0;
   }
-  .card.chart-card-clickable .svg-frame img {
+  .card.chart-card-clickable .svg-frame img,
+  .card.fullwidth-chart-card .svg-frame img {
     border-radius: 0;
   }
-  .card.chart-card-clickable .chart-takeaway {
+  .card.chart-card-clickable .chart-takeaway,
+  .card.fullwidth-chart-card .chart-takeaway {
     padding: 14px 18px 18px;
+    margin-top: 0;
+    flex: 1;
+  }
+  .interactive-chart-card {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .interactive-chart-surface {
+    background: var(--bg);
+    padding: 24px 20px 20px;
+    position: relative;
+  }
+  .interactive-chart-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .interactive-chart-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 0;
+  }
+  .info-tip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .info-tip-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(200, 214, 232, 0.14);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: help;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .info-tip-btn:hover,
+  .info-tip-btn:focus-visible {
+    color: var(--cyan);
+    border-color: var(--cyan);
+  }
+  .info-tip-popup {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 8px);
+    transform: translateX(-50%);
+    width: 300px;
+    max-width: 80vw;
+    background: var(--panel);
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--text-soft);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+    z-index: 20;
+  }
+  .info-tip-wrap:hover .info-tip-popup,
+  .info-tip-btn:focus-visible + .info-tip-popup {
+    opacity: 1;
+    visibility: visible;
+  }
+  .interactive-chart-card .expand-icon-btn {
+    position: static;
+    flex-shrink: 0;
+    opacity: 0.78;
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .interactive-chart-card:hover .expand-icon-btn,
+  .interactive-chart-card .expand-icon-btn:hover,
+  .interactive-chart-card .expand-icon-btn:focus-visible {
+    opacity: 1;
+    color: var(--cyan);
+    border-color: rgba(41, 182, 246, 0.55);
+  }
+  .threshold-inspector-bar {
+    margin-bottom: 4px;
+  }
+  .threshold-slider-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .threshold-slider-label {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .threshold-compact-result {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .threshold-range {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    accent-color: var(--cyan);
+    margin-bottom: 4px;
+  }
+  .interactive-svg-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .interactive-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .hiatus-bar-group {
+    cursor: pointer;
+    outline: none;
+  }
+  .hiatus-bar-group:focus-visible rect {
+    stroke: #F4F6F9;
+    stroke-width: 2.5;
+  }
+
+  .interactive-chart-card .chart-takeaway {
+    padding: 14px 24px 18px;
     margin-top: 0;
   }
   .svg-frame img, .svg-frame svg {
@@ -458,30 +611,84 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface-inset);
+    scrollbar-width: thin;
+    scrollbar-color: #4b5e7a transparent;
+  }
+  .table-wrap::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .table-wrap::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .table-wrap::-webkit-scrollbar-thumb {
+    background: #4b5e7a;
+    border-radius: 999px;
+  }
+  .table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
   }
   .table-wrap.collapsed-scroll {
     max-height: 295px;
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #4b5e7a transparent;
-  }
-  .table-wrap.collapsed-scroll::-webkit-scrollbar {
-    width: 8px;
-  }
-  .table-wrap.collapsed-scroll::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .table-wrap.collapsed-scroll::-webkit-scrollbar-thumb {
-    background: #4b5e7a;
-    border-radius: 999px;
-  }
-  .table-wrap.collapsed-scroll::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
   }
   .table-wrap.collapsed-scroll thead th {
     position: sticky;
     top: 0;
     z-index: 2;
+  }
+  #transposed-top10-wrap th {
+    background: var(--surface-inset);
+  }
+  #transposed-top10-wrap th:first-child,
+  #transposed-top10-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface-inset);
+    box-shadow: inset -1px 0 0 var(--border);
+  }
+  #transposed-top10-wrap th:first-child {
+    z-index: 3;
+  }
+  #sample-data-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  #sample-data-card .sub {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  #transposed-top10-wrap table {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  #transposed-top10-wrap th {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  #transposed-top10-wrap td {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-soft);
+  }
+  #transposed-top10-wrap td:first-child {
+    font-weight: 500;
+    color: var(--text);
+  }
+  #transposed-top10-wrap tr.row-highlight td {
+    background: rgba(41, 182, 246, 0.08);
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  #transposed-top10-wrap tr.row-highlight td:first-child {
+    background: #0f243d;
+    color: var(--text);
+    font-weight: 600;
+  }
+  #transposed-top10-wrap .null-val {
+    color: var(--muted);
   }
   table {
     width: 100%;
@@ -598,10 +805,10 @@
     border-left-color: var(--amber);
   }
   .profile-spotlight {
-    background: var(--data-card);
-    border: 1px solid rgba(41, 182, 246, 0.45);
-    border-radius: 12px;
-    padding: 20px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 4px 0;
     margin-bottom: 20px;
   }
   .spotlight-grid {
@@ -611,10 +818,10 @@
     margin-top: 14px;
   }
   .mini-stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 6px 0;
   }
   .mini-stat .lbl { font-size: 13px; color: var(--muted); }
   .mini-stat .val { font-size: 17px; font-weight: 700; color: var(--cyan); margin-top: 4px; font-variant-numeric: tabular-nums; }
@@ -695,7 +902,7 @@
 
   <nav class="nav-tabs" role="tablist" aria-label="Analysis Stages">
     <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-step1" onclick="switchTab('step1', this)">Data Overview</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-step2" onclick="switchTab('step2', this)">Completed Gaps</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-step2" onclick="switchTab('step2', this)">Inactivity &amp; Returns</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-step3" onclick="switchTab('step3', this)">Final Inactivity</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
   </nav>
@@ -714,7 +921,7 @@
     <div class="grid-2">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Yearly Listening Volume chart" onclick="openChartModal('volume')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('volume');}">
         <div class="svg-frame">
-          <img src="../figures/yearly_record_counts.svg?v=22" alt="Yearly Listening Volume (1970-2018)">
+          <img src="../figures/yearly_record_counts.svg?v=26" alt="Yearly Listening Volume (1970-2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -731,7 +938,7 @@
 
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Annual Distinct Users (1970–2018) chart" onclick="openChartModal('users')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('users');}">
         <div class="svg-frame">
-          <img src="../figures/yearly_distinct_users.svg?v=22" alt="Annual Distinct Users (1970–2018)">
+          <img src="../figures/yearly_distinct_users.svg?v=26" alt="Annual Distinct Users (1970–2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -781,73 +988,20 @@
   <!-- TAB 2: STEP 2 -->
   <section id="tab-step2" class="section-panel" role="tabpanel">
     <div class="stage-eyebrow">STEP 02 / 03</div>
-    <h2 class="section-title">Completed Inactivity Gap Analysis (N = 1,972 Users)</h2>
+    <h2 class="section-title">Inactivity &amp; Return Patterns</h2>
+    <p class="section-desc" style="margin-bottom:12px;">
+      This analysis examines periods of inactivity followed by a return to listening, referred to as completed inactivity gaps.
+    </p>
     <p class="section-desc">
-      Summary statistics are first calculated per user over strictly positive completed inactivity gaps (<code>inactive_days &gt;= 1</code>) and then summarized across the <code>N = 1,972</code> eligible users so heavy daily listeners do not bias the population distribution.
+      Summary statistics are calculated per user for gaps of at least one day, then aggregated across <strong>1,972 eligible users</strong>.
     </p>
 
-    <div class="grid-2" style="align-items:start;">
-      <div style="display:flex;flex-direction:column;gap:18px;">
-        <div class="card">
-          <h3>2.1 Habitual Listening Frequency — User-Level Median Inactivity Gaps (Days)</h3>
-          <p class="sub">P50 = 1 day | P75 = 3 days | P90 = 5 days | P95 = 8.7 days | P99 = 22.4 days</p>
-          <div class="svg-frame chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Habitual Listening Frequency chart" onclick="openChartModal('habitual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('habitual');}">
-            <img src="../figures/habitual_listening_frequency.svg?v=2" alt="User-Level Median Inactivity Gaps">
-            <span class="expand-icon-btn" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="10 2 14 2 14 6"></polyline>
-                <polyline points="6 14 2 14 2 10"></polyline>
-                <line x1="14" y1="2" x2="9.5" y2="6.5"></line>
-                <line x1="2" y1="14" x2="6.5" y2="9.5"></line>
-              </svg>
-            </span>
-          </div>
-          <p class="chart-takeaway">
-            Most users have short intervals between recorded listens (median 1 day; P90 5 days). However, typical cadence during active periods does not establish when a user has permanently churned.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>2.3 User-Level Maximum Completed Inactivity Gaps (user_max, N = 1,972 Users)</h3>
-          <p class="sub">P50 = 60 days | P75 = 242 days | P90 = 664.6 days | P95 = 1,103.2 days | P99 = 2,120.5 days | Global Max = 3,507 days</p>
-          <div class="spotlight-grid" style="margin-top:0;margin-bottom:16px;">
-            <div class="mini-stat">
-              <div class="lbl">User-Level Maximum Gap (Median)</div>
-              <div class="val">60 days</div>
-            </div>
-            <div class="mini-stat">
-              <div class="lbl">90th / 95th Percentile</div>
-              <div class="val">664.6d / 1,103.2d</div>
-            </div>
-            <div class="mini-stat">
-              <div class="lbl">Global Maximum Gap</div>
-              <div class="val">3,507 days</div>
-            </div>
-          </div>
-          <div class="svg-frame chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge User-Level Maximum Completed Inactivity Gaps chart" onclick="openChartModal('usermax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('usermax');}">
-            <img src="../figures/user_max_inactivity_gaps.svg?v=2" alt="User-Level Maximum Completed Inactivity Gaps">
-            <span class="expand-icon-btn" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="10 2 14 2 14 6"></polyline>
-                <polyline points="6 14 2 14 2 10"></polyline>
-                <line x1="14" y1="2" x2="9.5" y2="6.5"></line>
-                <line x1="2" y1="14" x2="6.5" y2="9.5"></line>
-              </svg>
-            </span>
-          </div>
-          <p class="chart-takeaway">
-            User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.
-          </p>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>2.2 Extended Inactivity Gap Incidence Across Users (&ge;30d to &ge;395d)</h3>
-        <p class="sub">65.01% (1,282 users) had a gap &ge;30d, 43.26% (853 users) &ge;90d, and 18.66% (368 users) &ge;365d before returning</p>
-        <div class="svg-frame chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Extended Inactivity Gap Incidence chart" onclick="openChartModal('hiatus')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('hiatus');}">
-          <img src="../figures/long_hiatus_user_incidence.svg?v=2" alt="Extended Inactivity Gap Incidence Across Users">
+    <div class="grid-2">
+      <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Median Inactivity Gaps chart" onclick="openChartModal('habitual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('habitual');}">
+        <div class="svg-frame">
+          <img src="../figures/habitual_listening_frequency.svg?v=29" alt="Distribution of User-Level Median Inactivity Gaps">
           <span class="expand-icon-btn" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
               <polyline points="6 14 2 14 2 10"></polyline>
               <line x1="14" y1="2" x2="9.5" y2="6.5"></line>
@@ -855,35 +1009,70 @@
             </svg>
           </span>
         </div>
-        <p class="chart-takeaway" style="margin-bottom:14px;">
-          Extended periods of recorded inactivity followed by renewed activity are common. However, historical completed gaps alone do not establish a reliable behavioural churn threshold.
+        <p class="chart-takeaway">
+          Most users have short intervals between recorded listens<br>
+          (<strong>median</strong> 1 day; <strong>P90</strong> 5 days).
         </p>
-        <div class="controls-bar">
-          <div class="control-group">
-            <label for="hiatus-slider">Interactive Threshold Inspector:</label>
-            <input type="range" id="hiatus-slider" min="0" max="12" value="11" oninput="updateHiatusInspector()">
-            <span id="hiatus-Readout" style="color:var(--cyan);font-weight:700;"></span>
-          </div>
+      </div>
+
+      <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Maximum Inactivity Gaps chart" onclick="openChartModal('usermax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('usermax');}">
+        <div class="svg-frame">
+          <img src="../figures/user_max_inactivity_gaps.svg?v=23" alt="Distribution of User-Level Maximum Inactivity Gaps">
+          <span class="expand-icon-btn" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="10 2 14 2 14 6"></polyline>
+              <polyline points="6 14 2 14 2 10"></polyline>
+              <line x1="14" y1="2" x2="9.5" y2="6.5"></line>
+              <line x1="2" y1="14" x2="6.5" y2="9.5"></line>
+            </svg>
+          </span>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Minimum Completed Inactivity Gap (Days)</th>
-                <th class="num">Users Experiencing at Least One Qualifying Gap (%)</th>
-                <th class="num">Number of Users (N = 1,972)</th>
-              </tr>
-            </thead>
-            <tbody id="hiatus-tbody"></tbody>
-          </table>
-        </div>
+        <p class="chart-takeaway">
+          User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.
+        </p>
       </div>
     </div>
 
-    <div class="callout teal" style="margin-top:20px;">
-      <strong>Step 2 Conclusion — Basis for Further Investigation:</strong><br>
-      The exploratory analysis of completed inactivity gaps revealed that, although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. For example, <strong>18.66% of the analysed users experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity</strong>.<br><br>
-      These findings suggest that users' completed inactivity gaps alone do not provide sufficient evidence to establish a reliable behavioural churn threshold. Furthermore, the analysis considers only inactivity periods followed by an observed return, excluding users' final, incomplete inactivity periods. Therefore, in <strong>Step 3, users' final incomplete inactivity periods</strong>, measured from their last recorded listening date to the dataset's observation cutoff, will be investigated.
+    <div class="card interactive-chart-card">
+      <div class="interactive-chart-surface">
+        <div class="interactive-chart-header">
+          <h3 class="interactive-chart-title">Extended Inactivity &amp; Return Patterns</h3>
+          <span class="info-tip-wrap">
+            <button type="button" class="info-tip-btn" aria-label="Chart metric definition" aria-describedby="hiatus-info-tip">i</button>
+            <span id="hiatus-info-tip" class="info-tip-popup" role="tooltip">
+              Percentage of users who experienced at least one completed inactivity gap meeting or exceeding the selected threshold.
+            </span>
+          </span>
+        </div>
+
+        <div class="threshold-inspector-bar">
+          <div class="threshold-slider-head">
+            <label for="hiatus-slider" class="threshold-slider-label">Minimum Inactivity Gap</label>
+            <span id="hiatus-compact-readout" class="threshold-compact-result">&ge; 365 days &middot; <span style="color:var(--cyan);font-weight:700;">18.66%</span> <span style="color:var(--muted);font-weight:400;">(<strong style="color:var(--teal);">368</strong> of 1,972 users)</span></span>
+          </div>
+          <input type="range" id="hiatus-slider" class="threshold-range" min="0" max="12" step="1" value="11" oninput="setHiatusIndex(this.value)">
+        </div>
+
+        <div class="interactive-svg-wrap" id="hiatus-svg-wrap">
+          <svg id="hiatus-interactive-svg" viewBox="0 0 980 184" role="img" aria-label="Interactive bar chart of extended inactivity gap incidence across users"></svg>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        Extended periods of recorded inactivity followed by renewed activity are common. However, historical completed gaps alone do not establish a reliable behavioural churn threshold.
+      </p>
+    </div>
+
+    <div style="margin-top:24px;font-size:16px;line-height:1.65;color:var(--text-soft);">
+      <h3 class="section-title" style="margin-bottom:12px;">Conclusion: Basis for Further Investigation</h3>
+      <p style="margin-bottom:12px;">
+        The exploratory analysis revealed that although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. Notably, <strong style="color:var(--text);">18.66% of the analysed users experienced at least one inactivity gap of 365 days or longer before resuming listening activity</strong>.
+      </p>
+      <p style="margin-bottom:12px;">
+        These findings suggest that completed inactivity gaps alone are insufficient to establish a reliable behavioural churn threshold. Moreover, this analysis considers only inactivity periods followed by an observed return, excluding users' final, ongoing inactivity periods.
+      </p>
+      <p>
+        Therefore, <strong style="color:var(--text);">Step 3 will investigate users' final inactivity periods</strong>, measured from their last recorded listening activity to the dataset's observation cutoff.
+      </p>
     </div>
   </section>
 
@@ -895,9 +1084,9 @@
       This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive), alongside their three most recent completed inactivity gaps and listening frequency during their final three months (<code>active_days_per_month_1..3</code>).
     </p>
 
-    <div class="card" style="margin-bottom:20px;">
-      <h3>Sample Data — 10 Users with the Longest Final Inactivity Periods (Transposed)</h3>
-      <p class="sub">Direct transpose of the top 10 rows of <code>listenbrainz1.listenbrainz.step3_user_disengagement_analysis</code> ordered by <code>final_inactive_days DESC</code></p>
+    <div class="card" id="sample-data-card" style="margin-bottom:20px;">
+      <h3>Sample Data — 10 Longest Final Inactivity Periods</h3>
+      <p class="sub">Top 10 users ranked by final inactivity duration (descending).</p>
       <div class="table-wrap" id="transposed-top10-wrap"></div>
     </div>
 
@@ -1012,34 +1201,28 @@ let lastFocusedElement = null;
 
 const ENLARGEABLE_CHARTS = {
   volume: {
-    src: '../figures/yearly_record_counts_modal.svg?v=3',
+    src: '../figures/yearly_record_counts_modal.svg?v=5',
     alt: 'Yearly Listening Volume (1970–2018)',
     caption: 'Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.',
     stats: 'Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)'
   },
   users: {
-    src: '../figures/yearly_distinct_users_modal.svg?v=3',
+    src: '../figures/yearly_distinct_users_modal.svg?v=5',
     alt: 'Annual Distinct Users (1970–2018)',
     caption: 'Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.',
     stats: 'Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users'
   },
   habitual: {
-    src: '../figures/habitual_listening_frequency.svg?v=2',
-    alt: 'User-Level Median Inactivity Gaps (Days)',
-    caption: 'Most users have short intervals between recorded listens (median 1 day; P90 5 days). However, typical cadence during active periods does not establish when a user has permanently churned.',
-    stats: 'Cohort: N = 1,972 users with ≥1 completed gap (2006–2017) | P50: 1d · P75: 3d · P90: 5d · P95: 8.7d · P99: 22.4d'
-  },
-  hiatus: {
-    src: '../figures/long_hiatus_user_incidence.svg?v=2',
-    alt: 'Extended Inactivity Gap Incidence Across Users (2006–2017)',
-    caption: 'Extended periods of recorded inactivity followed by renewed activity are common. However, historical completed gaps alone do not establish a reliable behavioural churn threshold.',
-    stats: 'Cohort: N = 1,972 eligible users | ≥30d: 65.01% (1,282) · ≥90d: 43.26% (853) · ≥365d: 18.66% (368)'
+    src: '../figures/habitual_listening_frequency_modal.svg?v=8',
+    alt: 'Distribution of User-Level Median Inactivity Gaps',
+    caption: 'Most users have short intervals between recorded listens<br>(<strong>median</strong> 1 day; <strong>P90</strong> 5 days).',
+    stats: ''
   },
   usermax: {
-    src: '../figures/user_max_inactivity_gaps.svg?v=2',
-    alt: 'User-Level Maximum Completed Inactivity Gaps (Days)',
+    src: '../figures/user_max_inactivity_gaps_modal.svg?v=5',
+    alt: 'Distribution of User-Level Maximum Inactivity Gaps',
     caption: 'User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.',
-    stats: 'Cohort: N = 1,972 users | P50: 60d · P75: 242d · P90: 664.6d · P95: 1,103.2d · P99: 2,120.5d · Max: 3,507d'
+    stats: 'Distribution of Longest Completed Break per User Across N = 1,972 Users (2006–2017) | P50 = 60d, P75 = 242d, P90 = 664.6d, P95 = 1,103.2d, P99 = 2,120.5d, Max = 3,507d'
   }
 };
 
@@ -1051,8 +1234,10 @@ function openChartModal(key) {
   const img = document.getElementById('chart-modal-img');
   img.src = cfg.src;
   img.alt = cfg.alt;
-  document.getElementById('chart-modal-caption').textContent = cfg.caption;
-  document.getElementById('chart-modal-stats').textContent = cfg.stats;
+  document.getElementById('chart-modal-caption').innerHTML = cfg.caption;
+  const statsEl = document.getElementById('chart-modal-stats');
+  statsEl.textContent = cfg.stats || '';
+  statsEl.style.display = cfg.stats ? '' : 'none';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   modal.querySelector('.chart-modal-close').focus();
@@ -1137,42 +1322,99 @@ function renderYearlyTable() {
   `).join('');
 }
 
+let selectedHiatusIndex = 11;
+
+function setHiatusIndex(idx) {
+  selectedHiatusIndex = parseInt(idx, 10);
+  const slider = document.getElementById('hiatus-slider');
+  if (slider) slider.value = selectedHiatusIndex;
+  updateHiatusInspector();
+}
+
 function updateHiatusInspector() {
   if (!DASHBOARD_DATA) return;
-  const idx = parseInt(document.getElementById('hiatus-slider').value, 10);
-  const item = DASHBOARD_DATA.hiatus_incidence[idx];
-  document.getElementById('hiatus-Readout').textContent =
-    `${item.label}: ${item.user_pct.toFixed(2)}% (${item.user_count.toLocaleString('en-US')} / 1,972 users)`;
+  const data = DASHBOARD_DATA.hiatus_incidence;
+  const idx = selectedHiatusIndex;
+  const item = data[idx];
+  const days = item.label.replace('>= ', '').replace('d', '');
 
-  const tbody = document.getElementById('hiatus-tbody');
-  tbody.innerHTML = DASHBOARD_DATA.hiatus_incidence.map((h, i) => `
-    <tr class="${i === idx ? 'selected-row' : ''}">
-      <td><strong><code>${h.label.replace('d', '')}</code></strong></td>
-      <td class="num"><strong>${h.user_pct.toFixed(2)}%</strong></td>
-      <td class="num"><strong>${h.user_count.toLocaleString('en-US')}</strong></td>
-    </tr>
-  `).join('');
+  document.getElementById('hiatus-compact-readout').innerHTML =
+    `\u2265 ${days} days &middot; <span style="color:var(--cyan);font-weight:700;">${item.user_pct.toFixed(2)}%</span> <span style="color:var(--muted);font-weight:400;">(<strong style="color:var(--teal);">${item.user_count.toLocaleString('en-US')}</strong> of 1,972 users)</span>`;
+
+  const svg = document.getElementById('hiatus-interactive-svg');
+  const padL = 36;
+  const padR = 10;
+  const padT = 26;
+  const padB = 26;
+  const plotW = 980 - padL - padR;
+  const plotH = 184 - padT - padB;
+  const maxPct = 80;
+
+  let out = '';
+  [0, 20, 40, 50, 60, 80].forEach(pct => {
+    const y = padT + plotH * (1 - pct / maxPct);
+    const dash = pct === 50 ? ' stroke-dasharray="4,4"' : '';
+    const stroke = pct === 50 ? '#334155' : '#1E293B';
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${980 - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"${dash}/>`;
+    out += `<text x="${padL - 10}" y="${(y + 3).toFixed(1)}" fill="#C8D6E8" font-size="9" text-anchor="end">${pct}%</text>`;
+  });
+
+  const step = plotW / data.length;
+  const barW = Math.min(32, step * 0.44);
+
+  data.forEach((h, i) => {
+    const isSel = i === idx;
+    const cx = padL + step * (i + 0.5);
+    const bx = cx - barW / 2;
+    const bh = Math.max(4, plotH * (h.user_pct / maxPct));
+    const by = padT + plotH - bh;
+    const fill = isSel ? '#29B6F6' : 'rgba(41, 182, 246, 0.22)';
+    const stroke = isSel ? '#E0F2FE' : 'rgba(41, 182, 246, 0.55)';
+    const sw = isSel ? '2' : '1.2';
+    const xLblColor = isSel ? '#F4F6F9' : '#C8D6E8';
+    const xLblWeight = isSel ? '700' : '500';
+    const dShort = h.label.replace('>= ', '\u2265 ');
+
+    out += `<g class="hiatus-bar-group" tabindex="0" role="button" aria-label="Threshold ${h.label}: ${h.user_pct.toFixed(2)} percent, ${h.user_count} users" onclick="setHiatusIndex(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setHiatusIndex(${i});}">`;
+    out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    if (isSel) {
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="#29B6F6" font-size="10" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
+    }
+    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 18).toFixed(1)}" fill="${xLblColor}" font-size="9" font-weight="${xLblWeight}" text-anchor="middle">${dShort}</text>`;
+    out += `</g>`;
+  });
+
+  svg.innerHTML = out;
 }
 
 function renderTransposedTop10() {
   if (!DASHBOARD_DATA) return;
   const top10 = DASHBOARD_DATA.step3_profiles.profiles.slice(0, 10);
   const fields = [
-    'first_active_date', 'last_active_date', 'total_active_days', 'total_listen_events',
-    'final_inactive_days', 'previous_gap_1', 'previous_gap_2', 'previous_gap_3',
-    'active_days_per_month_1', 'active_days_per_month_2', 'active_days_per_month_3'
+    { key: 'first_active_date', label: 'First Active Date' },
+    { key: 'last_active_date', label: 'Last Active Date' },
+    { key: 'total_active_days', label: 'Total Active Days' },
+    { key: 'total_listen_events', label: 'Total Listening Events' },
+    { key: 'final_inactive_days', label: 'Final Inactivity (days)', highlight: true },
+    { key: 'previous_gap_1', label: 'Previous Gap 1 (days)' },
+    { key: 'previous_gap_2', label: 'Previous Gap 2 (days)' },
+    { key: 'previous_gap_3', label: 'Previous Gap 3 (days)' },
+    { key: 'active_days_per_month_1', label: 'Active Days — Month 1' },
+    { key: 'active_days_per_month_2', label: 'Active Days — Month 2' },
+    { key: 'active_days_per_month_3', label: 'Active Days — Month 3' }
   ];
-  let html = '<table><thead><tr><th><code>user_name</code></th>' +
-    top10.map(u => `<th class="num"><code>${u.user_name}</code></th>`).join('') +
+  let html = '<table><thead><tr><th>User</th>' +
+    top10.map(u => `<th class="num">${u.user_name}</th>`).join('') +
     '</tr></thead><tbody>';
 
   for (const f of fields) {
-    html += `<tr><td><strong><code>${f}</code></strong></td>` +
+    const rowCls = f.highlight ? ' class="row-highlight"' : '';
+    html += `<tr${rowCls}><td>${f.label}</td>` +
       top10.map(u => {
-        const v = u[f];
-        if (v === null || v === undefined) return '<td class="num"><code>NULL</code></td>';
-        if (typeof v === 'number') return `<td class="num"><code>${v.toLocaleString('en-US')}</code></td>`;
-        return `<td class="num"><code>${String(v).replace(/-/g, '\u2011')}</code></td>`;
+        const v = u[f.key];
+        if (v === null || v === undefined) return '<td class="num"><span class="null-val">NULL</span></td>';
+        if (typeof v === 'number') return `<td class="num">${v.toLocaleString('en-US')}</td>`;
+        return `<td class="num">${String(v).replace(/-/g, '\u2011')}</td>`;
       }).join('') + '</tr>';
   }
   html += '</tbody></table>';
