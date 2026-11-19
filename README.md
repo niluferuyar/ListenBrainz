@@ -198,17 +198,17 @@ The table below presents sample data from selected user profiles.
 
 | User | Dtach | kcolebro | marionette | psi29a | lastfmisgarbage | white.thief | achmad | Hezair | knodalyte | slaypnir |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| First Active Date | 2006‑01‑01 | 2008‑02‑07 | 2008‑02‑07 | 2006‑01‑06 | 2008‑11‑06 | 2008‑07‑31 | 2008‑02‑22 | 2009‑12‑21 | 2010‑01‑12 | 2006‑01‑11 |
-| Last Active Date | 2007‑12‑27 | 2008‑06‑09 | 2008‑06‑09 | 2008‑06‑16 | 2009‑01‑04 | 2009‑02‑04 | 2009‑12‑19 | 2010‑02‑04 | 2010‑03‑14 | 2010‑04‑03 |
-| Total Active Days | 183 | 122 | 122 | 411 | 4 | 38 | 122 | 13 | 4 | 50 |
-| Total Listening Events | 6,370 | 9,650 | 9,650 | 26,348 | 135 | 824 | 1,526 | 160 | 26 | 1,876 |
-| **Final Inactivity (days)** | **3,657** | **3,492** | **3,492** | **3,485** | **3,283** | **3,252** | **2,934** | **2,887** | **2,849** | **2,829** |
-| Previous Gap 1 (days) | 463 | 1 | 1 | 6 | 56 | 16 | 153 | 8 | 58 | 1,478 |
-| Previous Gap 2 (days) | 1 | 1 | 1 | 23 | NULL | 77 | 85 | 1 | NULL | 1 |
-| Previous Gap 3 (days) | 1 | NULL | NULL | 17 | NULL | 11 | 50 | 1 | NULL | 1 |
-| Active Days — Month 1 | 1 | 29 | 29 | 5 | 1 | 2 | 1 | 10 | 2 | 3 |
-| Active Days — Month 2 | 0 | 29 | 29 | 6 | 3 | 0 | 0 | NULL | 0 | 0 |
-| Active Days — Month 3 | 0 | 30 | 30 | 15 | NULL | 0 | 0 | NULL | NULL | 0 |
+| First&nbsp;Active&nbsp;Date | 2006‑01‑01 | 2008‑02‑07 | 2008‑02‑07 | 2006‑01‑06 | 2008‑11‑06 | 2008‑07‑31 | 2008‑02‑22 | 2009‑12‑21 | 2010‑01‑12 | 2006‑01‑11 |
+| Last&nbsp;Active&nbsp;Date | 2007‑12‑27 | 2008‑06‑09 | 2008‑06‑09 | 2008‑06‑16 | 2009‑01‑04 | 2009‑02‑04 | 2009‑12‑19 | 2010‑02‑04 | 2010‑03‑14 | 2010‑04‑03 |
+| Total&nbsp;Active&nbsp;Days | 183 | 122 | 122 | 411 | 4 | 38 | 122 | 13 | 4 | 50 |
+| Total&nbsp;Listening&nbsp;Events | 6,370 | 9,650 | 9,650 | 26,348 | 135 | 824 | 1,526 | 160 | 26 | 1,876 |
+| **Final&nbsp;Inactivity&nbsp;(days)** | **3,657** | **3,492** | **3,492** | **3,485** | **3,283** | **3,252** | **2,934** | **2,887** | **2,849** | **2,829** |
+| Previous&nbsp;Gap&nbsp;1&nbsp;(days) | 463 | 1 | 1 | 6 | 56 | 16 | 153 | 8 | 58 | 1,478 |
+| Previous&nbsp;Gap&nbsp;2&nbsp;(days) | 1 | 1 | 1 | 23 | NULL | 77 | 85 | 1 | NULL | 1 |
+| Previous&nbsp;Gap&nbsp;3&nbsp;(days) | 1 | NULL | NULL | 17 | NULL | 11 | 50 | 1 | NULL | 1 |
+| Active&nbsp;Days&nbsp;—&nbsp;Month&nbsp;1 | 1 | 29 | 29 | 5 | 1 | 2 | 1 | 10 | 2 | 3 |
+| Active&nbsp;Days&nbsp;—&nbsp;Month&nbsp;2 | 0 | 29 | 29 | 6 | 3 | 0 | 0 | NULL | 0 | 0 |
+| Active&nbsp;Days&nbsp;—&nbsp;Month&nbsp;3 | 0 | 30 | 30 | 15 | NULL | 0 | 0 | NULL | NULL | 0 |
 
 The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.
 
