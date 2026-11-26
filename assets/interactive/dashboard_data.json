@@ -1444,86 +1444,115 @@
           "cumulative_pct": 100.0
         }
       ]
-    }
+    },
+    "eligible_user_count": 1972,
+    "eligible_record_count": 138035235,
+    "eligible_record_pct": 99.52
   },
   "hiatus_incidence": [
     {
       "threshold_days": 30,
       "label": ">= 30d",
       "user_count": 1282,
-      "user_pct": 65.01
+      "user_pct": 65.01,
+      "record_count": 84359440,
+      "record_pct": 60.82
     },
     {
       "threshold_days": 60,
       "label": ">= 60d",
       "user_count": 991,
-      "user_pct": 50.25
+      "user_pct": 50.25,
+      "record_count": 57996510,
+      "record_pct": 41.82
     },
     {
       "threshold_days": 90,
       "label": ">= 90d",
       "user_count": 853,
-      "user_pct": 43.26
+      "user_pct": 43.26,
+      "record_count": 47096188,
+      "record_pct": 33.96
     },
     {
       "threshold_days": 120,
       "label": ">= 120d",
       "user_count": 751,
-      "user_pct": 38.08
+      "user_pct": 38.08,
+      "record_count": 40544324,
+      "record_pct": 29.23
     },
     {
       "threshold_days": 150,
       "label": ">= 150d",
       "user_count": 671,
-      "user_pct": 34.03
+      "user_pct": 34.03,
+      "record_count": 34451715,
+      "record_pct": 24.84
     },
     {
       "threshold_days": 180,
       "label": ">= 180d",
       "user_count": 611,
-      "user_pct": 30.98
+      "user_pct": 30.98,
+      "record_count": 30266969,
+      "record_pct": 21.82
     },
     {
       "threshold_days": 210,
       "label": ">= 210d",
       "user_count": 558,
-      "user_pct": 28.3
+      "user_pct": 28.3,
+      "record_count": 26745111,
+      "record_pct": 19.28
     },
     {
       "threshold_days": 240,
       "label": ">= 240d",
       "user_count": 499,
-      "user_pct": 25.3
+      "user_pct": 25.3,
+      "record_count": 22873192,
+      "record_pct": 16.49
     },
     {
       "threshold_days": 270,
       "label": ">= 270d",
       "user_count": 461,
-      "user_pct": 23.38
+      "user_pct": 23.38,
+      "record_count": 20676105,
+      "record_pct": 14.91
     },
     {
       "threshold_days": 300,
       "label": ">= 300d",
       "user_count": 431,
-      "user_pct": 21.86
+      "user_pct": 21.86,
+      "record_count": 19163413,
+      "record_pct": 13.82
     },
     {
       "threshold_days": 330,
       "label": ">= 330d",
       "user_count": 401,
-      "user_pct": 20.33
+      "user_pct": 20.33,
+      "record_count": 17846544,
+      "record_pct": 12.87
     },
     {
       "threshold_days": 365,
       "label": ">= 365d",
       "user_count": 368,
-      "user_pct": 18.66
+      "user_pct": 18.66,
+      "record_count": 15690428,
+      "record_pct": 11.31
     },
     {
       "threshold_days": 395,
       "label": ">= 395d",
       "user_count": 340,
-      "user_pct": 17.24
+      "user_pct": 17.24,
+      "record_count": 13847977,
+      "record_pct": 9.98
     }
   ],
   "step3_profiles": {

@@ -1,432 +1,648 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ListenBrainz | Exploring Behavioural Churn Through Listening Data</title>
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qt = params.get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("lb_theme"); } catch (_) {}
+      var pref = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      var theme = (qt === "light" || qt === "dark") ? qt : ((saved === "light" || saved === "dark") ? saved : pref);
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0B1528;
-    --panel: #14243C;
-    --panel-alt: #192D4A;
-    --surface-inset: #0E1B30;
-    --data-panel: #182B47;
-    --data-card: #1E3455;
-    --data-border: #2D4870;
-    --border: #253B5E;
-    --text: #F4F6F9;
-    --text-soft: #E2E9F3;
-    --muted: #C8D6E8;
-    --cyan: #29B6F6;
-    --teal: #2DD4BF;
-    --amber: #F5B942;
+  :root,
+  [data-theme="dark"] {
+    /* V2-derived Dark Theme Tokens */
+    --bg-canvas: #050814;
+    --bg-surface: #090e1a;
+    --bg-elevated: #0d1526;
+    --bg-inset: #060912;
+    --bg-hover: rgba(148, 163, 184, 0.08);
+    --bg-glass: rgba(5, 8, 20, 0.88);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    /* Unified Project & UI Accents (from V2) */
+    --accent-primary: #ff6b35;
+    --accent-primary-soft: rgba(255, 107, 53, 0.16);
+    --accent-ui: #a5b4fc;
+    --accent-ui-on: #0b1020;
+    --accent-blue: #38bdf8;
+    --accent-blue-soft: rgba(56, 189, 248, 0.14);
+    --accent-emerald: #10b981;
+    --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+    --accent-amber: #f59e0b;
+    --accent-amber-soft: rgba(245, 158, 11, 0.14);
+
+    /* Chart & SVG Semantic Tokens */
+    --svg-bg: #090e1a;
+    --svg-grid: rgba(148, 163, 184, 0.14);
+    --svg-axis: #334155;
+    --svg-series-blue: #38bdf8;
+    --svg-series-emerald: #10b981;
+    --svg-series-emerald-bright: #34d399;
+    --svg-series-amber: #f59e0b;
+    --svg-series-excluded: #475569;
+    --hiatus-bar-fill: rgba(56, 189, 248, 0.22);
+    --hiatus-bar-stroke: rgba(56, 189, 248, 0.55);
+    --hiatus-bar-sel-fill: #ff6b35;
+    --hiatus-bar-sel-stroke: #ffedd5;
+    --hiatus-bar-sel-text: #ff6b35;
+
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --modal-backdrop: rgba(5, 8, 20, 0.84);
+    --code-bg: rgba(148, 163, 184, 0.12);
+    --scroll-thumb: #334155;
+    --scroll-thumb-hover: #475569;
+    --row-highlight-bg: rgba(255, 107, 53, 0.11);
+    --col-highlight-bg: rgba(165, 180, 252, 0.10);
+    --col-highlight-border: rgba(165, 180, 252, 0.55);
+
+    /* Typography & Geometry */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  [data-theme="light"] {
+    /* V2-derived Light Theme Tokens */
+    --bg-canvas: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-inset: #f1f5f9;
+    --bg-hover: rgba(15, 23, 42, 0.05);
+    --bg-glass: rgba(255, 255, 255, 0.92);
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+
+    --accent-primary: #ea580c;
+    --accent-primary-soft: rgba(234, 88, 12, 0.12);
+    --accent-ui: #4f46e5;
+    --accent-ui-on: #ffffff;
+    --accent-blue: #0284c7;
+    --accent-blue-soft: rgba(2, 132, 199, 0.11);
+    --accent-emerald: #047857;
+    --accent-emerald-soft: rgba(4, 120, 87, 0.11);
+    --accent-amber: #b45309;
+    --accent-amber-soft: rgba(180, 83, 9, 0.11);
+
+    /* Chart & SVG Semantic Tokens (Light Mode) */
+    --svg-bg: #ffffff;
+    --svg-grid: #e2e8f0;
+    --svg-axis: #94a3b8;
+    --svg-series-blue: #0284c7;
+    --svg-series-emerald: #047857;
+    --svg-series-emerald-bright: #059669;
+    --svg-series-amber: #b45309;
+    --svg-series-excluded: #94a3b8;
+    --hiatus-bar-fill: rgba(2, 132, 199, 0.22);
+    --hiatus-bar-stroke: rgba(2, 132, 199, 0.55);
+    --hiatus-bar-sel-fill: #ea580c;
+    --hiatus-bar-sel-stroke: #9a3412;
+    --hiatus-bar-sel-text: #c2410c;
+
+    --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --modal-backdrop: rgba(15, 23, 42, 0.56);
+    --code-bg: rgba(15, 23, 42, 0.06);
+    --scroll-thumb: #cbd5e1;
+    --scroll-thumb-hover: #94a3b8;
+    --row-highlight-bg: rgba(234, 88, 12, 0.09);
+    --col-highlight-bg: rgba(79, 70, 229, 0.07);
+    --col-highlight-border: rgba(79, 70, 229, 0.55);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: var(--font-sans);
     font-size: 16px;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
     line-height: 1.65;
-    padding: 24px;
     -webkit-font-smoothing: antialiased;
   }
+
+  body {
+    padding: 0 0 48px;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--accent-ui);
     outline-offset: 2px;
   }
-  .app-shell {
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 200;
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    background: var(--accent-ui);
+    color: var(--accent-ui-on);
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* V2-adapted Sticky Topbar */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .top-header-inner {
     max-width: 1280px;
     margin: 0 auto;
-  }
-  .top-header {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 28px;
-    margin-bottom: 18px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  }
-  .intro-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px 28px;
-    margin-bottom: 18px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
   .brand-bar {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 0;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 320px;
   }
   .brand-logo {
-    height: 72px;
+    height: 50px;
     width: auto;
     display: block;
     flex-shrink: 0;
+    border-radius: var(--radius-sm);
   }
   .brand-bar h1 {
-    margin-bottom: 0;
-  }
-  .badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .badge {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(41, 182, 246, 0.14);
-    color: var(--cyan);
-    border: 1px solid rgba(41, 182, 246, 0.35);
-  }
-  .badge.cyan {
-    background: rgba(41, 182, 246, 0.14);
-    color: var(--cyan);
-    border-color: rgba(41, 182, 246, 0.35);
-  }
-  .badge.teal {
-    background: rgba(45, 212, 191, 0.14);
-    color: var(--teal);
-    border-color: rgba(45, 212, 191, 0.35);
-  }
-  h1 {
-    font-size: 28px;
+    font-size: 20px;
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-primary);
     line-height: 1.25;
     letter-spacing: -0.01em;
-    margin-bottom: 6px;
+    margin: 0;
+  }
+  .header-utils {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .icon-btn:disabled {
+    opacity: 0.42;
+    cursor: default;
+    pointer-events: none;
+  }
+  .icon-btn[aria-pressed="true"] {
+    border-color: var(--accent-ui);
+    color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 12%, transparent);
+  }
+  .icon-btn.accent-brief {
+    color: var(--accent-primary);
+    border-color: color-mix(in srgb, var(--accent-primary) 42%, transparent);
+    font-weight: 600;
+  }
+  .icon-btn.accent-brief:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+  }
+  @keyframes briefBtnPulse {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-primary) 65%, transparent);
+    }
+    30% {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent-primary) 0%, transparent);
+    }
+  }
+  .icon-btn.accent-brief.brief-btn-pulse {
+    animation: briefBtnPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .app-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Intro & Surface Cards */
+  .intro-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 18px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+    border: 1px solid color-mix(in srgb, var(--accent-blue) 35%, transparent);
+  }
+  .badge.cyan {
+    background: color-mix(in srgb, var(--accent-ui) 12%, transparent);
+    color: var(--accent-ui);
+    border-color: color-mix(in srgb, var(--accent-ui) 35%, transparent);
+  }
+  .badge.teal {
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+    border-color: color-mix(in srgb, var(--accent-emerald) 35%, transparent);
+  }
+  .badge.neutral {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    border-color: var(--border-subtle);
   }
   .subtitle {
     font-size: 16px;
-    color: var(--text-soft);
+    color: var(--text-secondary);
     line-height: 1.65;
-    max-width: 980px;
+    max-width: 960px;
   }
   .intro-questions {
-    margin-top: 16px;
-    padding: 15px 18px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--text);
-    max-width: 980px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    max-width: 100%;
   }
   .intro-questions p {
-    color: var(--text);
+    color: var(--text-primary);
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .intro-questions ul {
-    padding-left: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    color: var(--text-soft);
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 24px;
+    color: var(--text-secondary);
   }
   .intro-assumption {
-    margin-top: 14px;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--muted);
-    max-width: 980px;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 100%;
   }
   .intro-assumption strong {
-    color: var(--text-soft);
+    color: var(--text-primary);
     font-weight: 600;
   }
+
+  /* 4-column KPI Strip (V1 structure + V2 cards) */
   .kpi-panel {
-    background: var(--data-panel);
-    border: 1px solid var(--data-border);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    margin-bottom: 20px;
   }
   .kpi-strip {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
-    margin-top: 0;
   }
   .kpi-card {
-    background: var(--data-card);
-    border: 1px solid var(--data-border);
-    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
     padding: 18px 20px;
+    box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .kpi-label {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
-    color: var(--muted);
+    color: var(--text-muted);
     margin-bottom: 8px;
     line-height: 1.35;
   }
   .kpi-value {
-    font-size: 25px;
+    font-family: var(--font-mono);
+    font-size: 26px;
     font-weight: 700;
-    color: var(--text);
+    color: var(--text-primary);
     font-variant-numeric: tabular-nums;
-    line-height: 1.25;
+    line-height: 1.2;
   }
+  .kpi-value.accent-primary { color: var(--accent-primary); }
+  .kpi-value-suffix {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .kpi-value.accent-blue { color: var(--accent-blue); }
+  .kpi-value.accent-emerald { color: var(--accent-emerald); }
+  .kpi-value.accent-amber { color: var(--accent-amber); }
   .kpi-sub {
     font-size: 13px;
-    color: var(--muted);
+    color: var(--text-muted);
     margin-top: 8px;
     line-height: 1.45;
   }
+
+  /* V2-adapted Full-Width Tab Bar (no layout shift across tabs) */
+  .tab-bar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 22px;
+  }
   .nav-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    align-items: stretch;
-    margin-bottom: 0;
-    background: transparent;
-    padding: 0;
-    border: none;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
   .tab-btn {
-    background: var(--panel);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 11px 14px;
-    margin-bottom: 14px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 600;
+    appearance: none;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     text-align: center;
     white-space: nowrap;
-    position: relative;
   }
-  .tab-btn:not(.active):hover {
-    color: var(--text);
-    background: var(--panel-alt);
-    border-color: rgba(41, 182, 246, 0.32);
-    box-shadow: 0 0 22px rgba(41, 182, 246, 0.18), 0 8px 20px rgba(0, 0, 0, 0.28);
+  .tab-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
   }
   .tab-btn.active {
-    background: var(--data-panel);
-    color: var(--cyan);
-    border-color: var(--data-border);
-    border-bottom: none;
-    border-radius: 12px 12px 0 0;
-    padding-top: 12px;
-    padding-bottom: 25px;
-    margin-bottom: -1px;
-    z-index: 2;
-    font-weight: 700;
+    color: var(--text-primary);
+    font-weight: 600;
+    border-bottom-color: var(--accent-ui);
   }
+
+  /* Section Panel */
   .section-panel {
     display: none;
-    background: var(--data-panel);
-    border: 1px solid var(--data-border);
-    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
     padding: 28px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
-    position: relative;
-    z-index: 1;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
   }
   .section-panel.active { display: block; }
-  #tab-step1 { border-top-left-radius: 0; }
-  #tab-conclusion { border-top-right-radius: 0; }
+
   .stage-eyebrow {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
     margin-bottom: 6px;
   }
   .section-title {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     margin-bottom: 10px;
-    color: var(--text);
+    color: var(--text-primary);
     line-height: 1.3;
+    letter-spacing: -0.01em;
   }
   .section-desc {
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 400;
-    color: var(--text-soft);
-    line-height: 1.6;
-    margin-bottom: 24px;
-    max-width: 980px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    max-width: 960px;
   }
   .section-desc strong {
-    font-size: 15px;
     font-weight: 600;
-    color: var(--text);
+    color: var(--text-primary);
   }
+
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 22px;
   }
-  .chart-card-clickable {
-    cursor: pointer;
-    position: relative;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  .step2-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 20px;
   }
-  .chart-card-clickable:hover {
-    border-color: rgba(41, 182, 246, 0.32);
-    box-shadow: 0 0 24px rgba(41, 182, 246, 0.2), 0 10px 26px rgba(0, 0, 0, 0.36);
+  .step2-split.reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   }
-  .chart-card-clickable:focus-visible {
-    border-color: rgba(41, 182, 246, 0.45);
-    box-shadow: 0 0 24px rgba(41, 182, 246, 0.24), 0 10px 26px rgba(0, 0, 0, 0.36);
+  .step2-split:last-child {
+    margin-bottom: 0;
   }
-  .svg-frame {
-    position: relative;
-  }
-  .expand-icon-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 25px;
-    height: 25px;
-    border-radius: 6px;
-    background: rgba(20, 36, 60, 0.85);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    pointer-events: none;
-  }
-  .chart-card-clickable:hover .expand-icon-btn,
-  .chart-card-clickable:focus-visible .expand-icon-btn {
-    opacity: 1;
-    color: var(--cyan);
-    border-color: rgba(41, 182, 246, 0.55);
-  }
-  @media (hover: none) {
-    .expand-icon-btn { opacity: 0.85; }
-  }
-  .chart-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(7, 13, 25, 0.84);
-    backdrop-filter: blur(4px);
+  .narrative-side-card {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
   }
-  .chart-modal-backdrop.open {
-    opacity: 1;
-    visibility: visible;
+  .narrative-side-card .side-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
   }
-  .chart-modal-dialog {
-    background: var(--data-card);
-    border: 1px solid var(--data-border);
-    border-radius: 14px;
-    width: min(1020px, 94vw);
-    max-height: 92vh;
-    overflow-y: auto;
-    padding: 14px 22px 18px;
-    position: relative;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-    transform: scale(0.97);
-    transition: transform 0.2s ease;
+  .narrative-side-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-primary);
+    line-height: 1.3;
   }
-  .chart-modal-backdrop.open .chart-modal-dialog {
-    transform: scale(1);
+  .narrative-side-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--text-secondary);
   }
-  .chart-modal-header {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 8px;
-  }
-  .chart-modal-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--panel);
-    border: 1.5px solid var(--cyan);
-    color: var(--text);
-    font-size: 20px;
+  .narrative-side-card p strong {
+    color: var(--text-primary);
     font-weight: 600;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    transition: background-color 0.15s ease, color 0.15s ease;
   }
-  .chart-modal-close:hover {
-    background: var(--cyan);
-    color: var(--bg);
+  .narrative-side-card .side-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    justify-content: flex-start;
   }
-  .chart-modal-dialog .svg-frame {
-    margin-bottom: 12px;
-    padding: 0;
-    border-radius: 10px;
+  .local-cohort-strip {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
-  .chart-modal-caption {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--text-soft);
-    line-height: 1.5;
-    margin-bottom: 6px;
+  .local-cohort-stat {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
   }
-  .chart-modal-stats {
-    font-size: 12.5px;
-    font-weight: 400;
-    color: #9CA3AF;
-    line-height: 1.5;
+  .local-cohort-stat .lbl {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .local-cohort-stat .val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .local-cohort-stat .val.accent-primary {
+    color: var(--accent-primary);
+  }
+  .local-cohort-stat .sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
   }
   .card {
-    background: var(--data-card);
-    border: 1px solid var(--data-border);
-    border-radius: 12px;
-    padding: 22px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
   }
   .card h3 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
-    color: var(--text);
+    color: var(--text-primary);
     margin-bottom: 6px;
     line-height: 1.35;
   }
   .card p.sub {
-    font-size: 14px;
-    color: var(--muted);
+    font-size: 13.5px;
+    color: var(--text-muted);
     margin-bottom: 14px;
     line-height: 1.55;
   }
+
+  .chart-card-clickable {
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .chart-card-clickable:hover,
+  .chart-card-clickable:focus-visible {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
   .svg-frame {
     width: 100%;
     overflow: hidden;
-    background: transparent;
-    border: none;
-    border-radius: 10px;
-    padding: 0;
-    margin-bottom: 14px;
+    background: var(--svg-bg);
+    border-bottom: 1px solid var(--border-subtle);
     position: relative;
+  }
+  .svg-frame img,
+  .svg-frame svg {
+    width: 100%;
+    height: auto;
+    display: block;
   }
   .card.chart-card-clickable,
   .card.fullwidth-chart-card {
@@ -435,43 +651,153 @@
     display: flex;
     flex-direction: column;
   }
-  .card.chart-card-clickable .svg-frame,
-  .card.fullwidth-chart-card .svg-frame {
-    border-radius: 0;
-    margin-bottom: 0;
-  }
-  .card.chart-card-clickable .svg-frame img,
-  .card.fullwidth-chart-card .svg-frame img {
-    border-radius: 0;
-  }
   .card.chart-card-clickable .chart-takeaway,
   .card.fullwidth-chart-card .chart-takeaway {
-    padding: 14px 18px 18px;
+    padding: 14px 18px 16px;
     margin-top: 0;
     flex: 1;
   }
+
+  .expand-icon-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 21px;
+    height: 21px;
+    border-radius: 5px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    pointer-events: none;
+  }
+  .expand-icon-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+  .chart-card-clickable:hover .expand-icon-btn,
+  .chart-card-clickable:focus-visible .expand-icon-btn {
+    opacity: 0.85;
+    color: var(--accent-ui);
+    border-color: var(--accent-ui);
+  }
+  @media (hover: none) {
+    .expand-icon-btn { opacity: 0.85; }
+  }
+
+  /* Chart Modal */
+  .chart-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+  }
+  .chart-modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .chart-modal-dialog {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    width: min(1020px, 94vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 16px 22px 20px;
+    position: relative;
+    box-shadow: var(--shadow-card);
+    transform: scale(0.98);
+    transition: transform 0.18s ease;
+  }
+  .chart-modal-backdrop.open .chart-modal-dialog {
+    transform: scale(1);
+  }
+  .chart-modal-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  .chart-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chart-modal-close:hover {
+    background: var(--accent-ui);
+    border-color: var(--accent-ui);
+    color: var(--accent-ui-on);
+  }
+  .chart-modal-dialog .svg-frame {
+    margin-bottom: 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .chart-modal-caption {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .chart-modal-stats {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Interactive Hiatus Chart Card */
   .interactive-chart-card {
     padding: 0;
     overflow: hidden;
     position: relative;
   }
   .interactive-chart-surface {
-    background: var(--bg);
-    padding: 24px 20px 20px;
+    background: var(--svg-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 20px 22px 18px;
     position: relative;
   }
   .interactive-chart-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .interactive-chart-title-group {
+    display: flex;
+    align-items: center;
     gap: 8px;
-    margin-bottom: 10px;
   }
   .interactive-chart-title {
-    font-size: 16.5px;
-    font-weight: 700;
-    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
     line-height: 1.3;
-    margin-bottom: 0;
+    margin: 0;
   }
   .info-tip-wrap {
     position: relative;
@@ -479,12 +805,13 @@
     align-items: center;
   }
   .info-tip-btn {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(200, 214, 232, 0.14);
-    border: 1px solid var(--border);
-    color: var(--muted);
+    width: 19px;
+    height: 19px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-family: Georgia, serif;
     font-size: 11px;
     font-weight: 700;
     line-height: 1;
@@ -496,8 +823,8 @@
   }
   .info-tip-btn:hover,
   .info-tip-btn:focus-visible {
-    color: var(--cyan);
-    border-color: var(--cyan);
+    color: var(--accent-ui);
+    border-color: var(--accent-ui);
   }
   .info-tip-popup {
     position: absolute;
@@ -506,15 +833,14 @@
     transform: translateX(-50%);
     width: 300px;
     max-width: 80vw;
-    background: var(--panel);
-    border: 1px solid var(--cyan);
-    border-radius: 8px;
-    padding: 9px 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
     font-size: 12.5px;
-    font-weight: 400;
     line-height: 1.45;
-    color: var(--text-soft);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-card);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -526,22 +852,8 @@
     opacity: 1;
     visibility: visible;
   }
-  .interactive-chart-card .expand-icon-btn {
-    position: static;
-    flex-shrink: 0;
-    opacity: 0.78;
-    pointer-events: auto;
-    cursor: pointer;
-  }
-  .interactive-chart-card:hover .expand-icon-btn,
-  .interactive-chart-card .expand-icon-btn:hover,
-  .interactive-chart-card .expand-icon-btn:focus-visible {
-    opacity: 1;
-    color: var(--cyan);
-    border-color: rgba(41, 182, 246, 0.55);
-  }
   .threshold-inspector-bar {
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
   .threshold-slider-head {
     display: flex;
@@ -550,24 +862,33 @@
     align-items: baseline;
     gap: 8px 16px;
     margin-bottom: 6px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .threshold-slider-label {
-    color: var(--muted);
+    color: var(--text-muted);
     font-weight: 500;
   }
   .threshold-compact-result {
-    color: var(--text);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
     font-weight: 600;
-    font-size: 12px;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
   .threshold-range {
     width: 100%;
     height: 8px;
     cursor: pointer;
-    accent-color: var(--cyan);
-    margin-bottom: 4px;
+    accent-color: var(--accent-primary);
+    margin-bottom: 2px;
+  }
+  .threshold-range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
   }
   .interactive-svg-wrap {
     position: relative;
@@ -583,53 +904,100 @@
     outline: none;
   }
   .hiatus-bar-group:focus-visible rect {
-    stroke: #F4F6F9;
+    stroke: var(--accent-ui);
     stroke-width: 2.5;
   }
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 5px 9px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-card);
+    display: none;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .chart-tooltip.visible { display: block; }
 
   .interactive-chart-card .chart-takeaway {
-    padding: 14px 24px 18px;
+    padding: 14px 22px 18px;
     margin-top: 0;
-  }
-  .svg-frame img, .svg-frame svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 6px;
   }
   .chart-takeaway {
     font-size: 14px;
-    font-weight: 400;
-    color: var(--muted);
-    line-height: 1.5;
-    padding: 4px 2px 0;
-    margin-top: 2px;
+    color: var(--text-muted);
+    line-height: 1.55;
   }
+  .chart-takeaway strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .card-footer-stack {
+    padding: 12px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .card.chart-card-clickable .card-footer-stack .chart-takeaway,
+  .card-footer-stack .chart-takeaway {
+    padding: 0;
+    margin: 0;
+    flex: 0;
+  }
+  .stat-chips {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .stat-chip.amber {
+    color: var(--svg-series-amber);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--svg-series-amber) 45%, transparent);
+  }
+  .stat-chip.emerald {
+    color: var(--svg-series-emerald-bright);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--svg-series-emerald-bright) 42%, transparent);
+  }
+
+  /* Tables (V2 visual treatment + V1 structure) */
   .table-wrap {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
     scrollbar-width: thin;
-    scrollbar-color: #4b5e7a transparent;
+    scrollbar-color: var(--scroll-thumb) transparent;
   }
-  .table-wrap::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-  .table-wrap::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .table-wrap::-webkit-scrollbar-thumb {
-    background: #4b5e7a;
-    border-radius: 999px;
-  }
-  .table-wrap::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
-  }
+  .table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+  .table-wrap::-webkit-scrollbar-track { background: transparent; }
+  .table-wrap::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  .table-wrap::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
   .table-wrap.collapsed-scroll {
-    max-height: 295px;
+    max-height: 310px;
     overflow-y: auto;
   }
   .table-wrap.collapsed-scroll thead th {
@@ -637,119 +1005,167 @@
     top: 0;
     z-index: 2;
   }
-  #transposed-top10-wrap th {
-    background: var(--surface-inset);
+
+  #transposed-top10-wrap {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
   }
-  #transposed-top10-wrap th:first-child,
-  #transposed-top10-wrap td:first-child {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--surface-inset);
-    box-shadow: inset -1px 0 0 var(--border);
+  .sample-fixed-col {
+    flex: 0 0 auto;
+    border-right: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
   }
-  #transposed-top10-wrap th:first-child {
-    z-index: 3;
+  .sample-scroll-cols {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
   }
-  #sample-data-card h3 {
-    font-size: 18px;
-    font-weight: 600;
-  }
-  #sample-data-card .sub {
-    font-size: 13.5px;
-    color: var(--muted);
-  }
+  .sample-scroll-cols::-webkit-scrollbar { height: 8px; }
+  .sample-scroll-cols::-webkit-scrollbar-track { background: transparent; }
+  .sample-scroll-cols::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  .sample-scroll-cols::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
   #transposed-top10-wrap table {
-    font-family: inherit;
     font-variant-numeric: tabular-nums;
   }
   #transposed-top10-wrap th {
+    background: var(--bg-elevated);
     font-size: 13px;
     font-weight: 600;
-    color: var(--text);
+    color: var(--text-primary);
   }
   #transposed-top10-wrap td {
     font-size: 13px;
-    font-weight: 400;
-    color: var(--text-soft);
+    color: var(--text-secondary);
   }
-  #transposed-top10-wrap td:first-child {
+  .sample-fixed-col td {
     font-weight: 500;
-    color: var(--text);
+    color: var(--text-primary);
   }
   #transposed-top10-wrap tr.row-highlight td {
-    background: rgba(41, 182, 246, 0.08);
-    color: var(--cyan);
+    background: var(--row-highlight-bg);
+    color: var(--accent-primary);
     font-weight: 600;
   }
-  #transposed-top10-wrap tr.row-highlight td:first-child {
-    background: #0f243d;
-    color: var(--text);
+  .sample-fixed-col tr.row-highlight th,
+  .sample-fixed-col tr.row-highlight td {
+    background: var(--row-highlight-bg);
+    color: var(--text-primary);
     font-weight: 600;
   }
-  #transposed-top10-wrap .null-val {
-    color: var(--muted);
+  .null-val {
+    color: var(--text-muted);
   }
+  .sample-scroll-cols th.col-highlight,
+  .sample-scroll-cols td.col-highlight {
+    background: var(--col-highlight-bg);
+    box-shadow: inset 1.5px 0 0 var(--col-highlight-border), inset -1.5px 0 0 var(--col-highlight-border);
+  }
+  .sample-scroll-cols thead th.col-highlight {
+    color: var(--accent-ui);
+    box-shadow: inset 1.5px 1.5px 0 var(--col-highlight-border), inset -1.5px 0 0 var(--col-highlight-border);
+  }
+  .sample-scroll-cols tbody tr.row-highlight td.col-highlight {
+    background: var(--row-highlight-bg);
+  }
+  .sample-scroll-cols tbody tr:last-child td.col-highlight {
+    box-shadow: inset 1.5px -1.5px 0 var(--col-highlight-border), inset -1.5px 0 0 var(--col-highlight-border);
+  }
+
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
-    font-weight: 400;
     font-variant-numeric: tabular-nums;
   }
   th, td {
-    padding: 7px 12px;
-    border-bottom: 1px solid rgba(37, 59, 94, 0.7);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-subtle);
     text-align: left;
     white-space: nowrap;
   }
   th {
-    background: var(--panel-alt);
-    color: var(--text-soft);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
     font-weight: 600;
-    font-size: 13px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border-strong);
   }
-  table .badge {
-    padding: 2px 9px;
-    font-size: 12px;
-    font-weight: 500;
+  td { color: var(--text-secondary); }
+  td.user-cell { color: var(--text-primary); font-weight: 600; }
+  th.num, td.num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
   th.notes-col, td.notes-col {
     width: 280px;
     max-width: 280px;
     white-space: normal;
   }
+  tbody tr:hover td { background: var(--bg-hover); }
+  tbody tr.selected-row td { background: color-mix(in srgb, var(--accent-ui) 11%, transparent); }
+  tbody tr[tabindex="0"]:focus-visible {
+    outline: 2px solid var(--accent-ui);
+    outline-offset: -2px;
+  }
+
+  #tab-step1 svg [data-chart-year] {
+    transition: opacity 0.2s ease, fill 0.2s ease;
+  }
+  #tab-step1 svg.has-year-highlight [data-chart-year] {
+    opacity: 0.25;
+  }
+  #tab-step1 svg.has-year-highlight [data-chart-year].is-highlighted {
+    opacity: 1;
+  }
+  #tab-step1 svg.has-year-highlight text.yearly-val.is-highlighted,
+  #tab-step1 svg.has-year-highlight text.yearly-lbl.is-highlighted {
+    font-weight: 700;
+  }
+
   .table-expand-row {
     display: flex;
     justify-content: center;
     margin-top: 12px;
   }
+  .table-footnote {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
   .btn-secondary {
-    background: var(--surface-inset);
-    color: var(--cyan);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 13.5px;
-    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 7px 14px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   }
   .btn-secondary:hover {
-    border-color: var(--cyan);
-    background: var(--panel-alt);
+    border-color: var(--border-strong);
+    background: var(--bg-hover);
+    color: var(--text-primary);
   }
-  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr:hover td { background: rgba(41, 182, 246, 0.07); }
-  tr.selected-row td { background: rgba(41, 182, 246, 0.16); }
+
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.88em;
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--code-bg);
     padding: 2px 6px;
     border-radius: 4px;
-    color: var(--text-soft);
+    color: var(--text-primary);
   }
+
+  /* Controls */
   .controls-bar {
     display: flex;
     flex-wrap: wrap;
@@ -757,10 +1173,10 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 14px;
-    padding: 13px 16px;
-    background: var(--surface-inset);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    padding: 12px 16px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
   }
   .control-group {
     display: flex;
@@ -768,48 +1184,46 @@
     align-items: center;
     gap: 10px;
     font-size: 13px;
-    color: var(--muted);
+    color: var(--text-muted);
   }
-  select, input[type="text"], input[type="range"] {
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 11px;
+  .control-group strong { color: var(--text-primary); }
+  select, input[type="text"], input[type="search"], input[type="range"] {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-family: var(--font-sans);
     font-size: 13px;
     max-width: 100%;
   }
   input[type="range"] {
-    accent-color: var(--cyan);
+    accent-color: var(--accent-primary);
     padding: 0;
   }
+
+  /* Callouts & Spotlight */
   .callout {
-    background: var(--surface-inset);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--cyan);
-    border-radius: 8px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-ui);
+    border-radius: var(--radius-md);
     padding: 18px 20px;
     margin: 20px 0 0;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.65;
-    color: var(--text-soft);
+    color: var(--text-secondary);
   }
-  .callout strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-  .callout.teal {
-    border-left-color: var(--teal);
-  }
-  .callout.amber {
-    border-left-color: var(--amber);
-  }
+  .callout strong { color: var(--text-primary); font-weight: 600; }
+  .callout.teal { border-left-color: var(--accent-ui); }
+  .callout.amber { border-left-color: var(--accent-ui); }
+
   .profile-spotlight {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 4px 0;
-    margin-bottom: 20px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 18px;
   }
   .spotlight-grid {
     display: grid;
@@ -818,94 +1232,433 @@
     margin-top: 14px;
   }
   .mini-stat {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+  }
+  .mini-stat .lbl { font-size: 12px; color: var(--text-muted); }
+  .mini-stat .val {
+    font-family: var(--font-mono);
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step2-conclusion {
+    margin-top: 24px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 960px;
+  }
+  .step2-conclusion strong { color: var(--text-primary); }
+
+  .conclusion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .conclusion-card {
+    padding: 22px 24px;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .conclusion-card .side-eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+  .conclusion-card h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .conclusion-card ul {
+    margin-left: 20px;
+    line-height: 1.65;
+  }
+  .conclusion-card li { margin-bottom: 6px; }
+  .conclusion-decision {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+  .future-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  .future-item {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: var(--text-secondary);
+  }
+  .future-item strong {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .page-footer {
+    max-width: 1280px;
+    margin: 8px auto 0;
+    padding: 16px 24px 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .page-footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .page-footer a:hover {
+    color: var(--accent-ui);
+    text-decoration: underline;
+  }
+  a.icon-btn {
+    text-decoration: none;
+  }
+
+  .brief-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .stage-next-row {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .btn-primary-subtle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary-subtle:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  /* Hexagonal Project Brief Front Window */
+  .brief-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
     background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 6px 0;
+    backdrop-filter: blur(0px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      background-color 0.42s ease,
+      backdrop-filter 0.42s ease,
+      visibility 0s linear 0.56s;
   }
-  .mini-stat .lbl { font-size: 13px; color: var(--muted); }
-  .mini-stat .val { font-size: 17px; font-weight: 700; color: var(--cyan); margin-top: 4px; font-variant-numeric: tabular-nums; }
-  @media (max-width: 860px) {
-    .grid-2 { grid-template-columns: 1fr; }
+  .brief-modal-backdrop.open {
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(5px);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      background-color 0.36s ease,
+      backdrop-filter 0.36s ease,
+      visibility 0s linear 0s;
   }
+  .hex-frame-shadow {
+    --hex-tx: 0px;
+    --hex-ty: 0px;
+    position: relative;
+    height: min(950px, 94vh);
+    aspect-ratio: 0.8660254 / 1;
+    max-width: 94vw;
+    filter: drop-shadow(0 28px 58px rgba(15, 23, 42, 0.38));
+    transform: translate(var(--hex-tx), var(--hex-ty)) scale(0.05);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition:
+      transform 0.54s cubic-bezier(0.32, 0, 0.15, 1),
+      opacity 0.16s ease 0.38s;
+  }
+  .brief-modal-backdrop.open .hex-frame-shadow {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 1;
+    transition:
+      transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.14s ease 0s;
+  }
+  .hex-frame-shadow.no-anim {
+    transition: none !important;
+  }
+  .hex-window-outer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .hex-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hex-window-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    padding: 62px 64px 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+  .hex-window-apex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .hex-window-apex img {
+    height: 64px;
+    width: auto;
+    display: block;
+  }
+  .hex-window-apex .stage-eyebrow {
+    font-size: 16.5px;
+    letter-spacing: 0.08em;
+  }
+  .hex-window-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .hex-window-close {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .hex-window-close:hover {
+    background: var(--accent-ui);
+    border-color: var(--accent-ui);
+    color: var(--accent-ui-on);
+  }
+  .hex-window-inner .section-title {
+    font-size: 20.5px;
+    line-height: 1.3;
+    text-wrap: balance;
+    margin-bottom: 0;
+  }
+  .hex-window-inner .subtitle {
+    font-size: 15px;
+    line-height: 1.58;
+  }
+  .hex-window-inner .intro-questions {
+    margin-top: 12px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    line-height: 1.52;
+  }
+  .hex-window-inner .intro-questions ul {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .hex-window-inner .callout {
+    margin: 12px 22px 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.52;
+  }
+  .hex-window-inner .brief-actions {
+    margin-top: 20px;
+  }
+
   @media (max-width: 960px) {
-    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step2-split,
+    .step2-split.reverse { grid-template-columns: 1fr; }
   }
+  @media (max-width: 860px) {
+    .grid-2,
+    .conclusion-grid,
+    .future-list { grid-template-columns: 1fr; }
+  }
+  @media (max-height: 820px) and (min-width: 769px) {
+    .hex-window-inner {
+      padding: 46px 52px 62px;
+    }
+    .hex-window-apex {
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .hex-window-apex img {
+      height: 48px;
+    }
+    .hex-window-apex .stage-eyebrow {
+      font-size: 14px;
+    }
+    .hex-window-inner .section-title {
+      font-size: 17.5px;
+    }
+    .hex-window-inner .subtitle {
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+    .hex-window-inner .intro-questions {
+      margin-top: 8px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      line-height: 1.44;
+    }
+    .hex-window-inner .callout {
+      margin: 8px 26px 0;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      line-height: 1.44;
+    }
+    .hex-window-inner .brief-actions {
+      margin-top: 12px;
+    }
+  }
+
   @media (max-width: 768px) {
-    body { padding: 14px; }
-    .top-header, .intro-card, .section-panel { padding: 20px; }
-    .kpi-panel { padding: 16px; }
-    .nav-tabs { grid-template-columns: repeat(2, 1fr); }
-    .brand-logo { height: 54px; }
-    h1 { font-size: 24px; }
+    .top-header-inner, .nav-tabs, .app-shell { padding-left: 14px; padding-right: 14px; }
+    .intro-card, .section-panel { padding: 18px; }
+    .intro-questions ul { grid-template-columns: 1fr; }
+    .brand-bar h1 { font-size: 17px; }
+    .brand-logo { height: 40px; }
+    .icon-btn-label { display: none; }
+    .hex-frame-shadow {
+      height: auto;
+      aspect-ratio: auto;
+      width: min(680px, 94vw);
+    }
+    .hex-bg-svg {
+      display: none;
+    }
+    .hex-window-outer,
+    .hex-window-inner {
+      border-radius: var(--radius-lg);
+      height: auto;
+    }
+    .hex-window-outer {
+      background: linear-gradient(90deg, rgba(79, 70, 229, 0.52) 0%, rgba(234, 88, 12, 0.62) 100%);
+      padding: 1.5px;
+    }
+    .hex-window-inner {
+      background: var(--bg-surface);
+      padding: 20px;
+      max-height: 86vh;
+      overflow-y: auto;
+      justify-content: flex-start;
+    }
+    .hex-window-inner .callout {
+      margin: 10px 0 0;
+    }
   }
   @media (max-width: 480px) {
     .kpi-strip { grid-template-columns: 1fr; }
   }
-  @media (max-width: 440px) {
-    .nav-tabs { grid-template-columns: 1fr; }
-    .brand-bar { flex-direction: column; align-items: flex-start; }
-  }
 </style>
 </head>
 <body>
-<div class="app-shell">
-  <header class="top-header">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="top-header">
+  <div class="top-header-inner">
     <div class="brand-bar">
       <img src="listenbrainz_logo.png" alt="ListenBrainz" class="brand-logo">
       <h1>ListenBrainz | Exploring Behavioural Churn Through Listening Data</h1>
     </div>
-  </header>
-
-  <section class="intro-card" aria-label="Project Introduction">
-    <p class="subtitle">
-      This project investigates whether historical listening records from 2006 to 2017 can be used to analyse behavioural churn among ListenBrainz users. The objective is to understand users' recorded listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
-    </p>
-    <div class="intro-questions">
-      <p>The analysis aims to address four key business questions:</p>
-      <ul>
-        <li>What was the monthly churn rate between 2006 and 2017?</li>
-        <li>Why do users take breaks from the platform, and do they eventually return?</li>
-        <li>What could be done to keep users engaged with the platform?</li>
-        <li>How could user disengagement and churn be prevented?</li>
-      </ul>
+    <div class="header-utils">
+      <button type="button" class="icon-btn accent-brief" id="btn-open-brief" aria-label="Open Project Brief" onclick="openBriefModal()">
+        <span aria-hidden="true">&#x2B21;</span>
+        <span class="icon-btn-label">Project Brief</span>
+      </button>
+      <a class="icon-btn" href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <span class="icon-btn-label">GitHub</span>
+      </a>
+      <button type="button" class="icon-btn" id="btn-theme-toggle" aria-pressed="false" aria-label="Switch to light theme">
+        <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span id="theme-toggle-label" class="icon-btn-label">Light theme</span>
+      </button>
     </div>
-    <p class="intro-assumption">
-      <strong>Initial assumption:</strong> Recorded listening activity is treated as a proxy for user engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement.
-    </p>
-  </section>
+  </div>
+</header>
 
-  <section class="kpi-panel" aria-label="Key Metrics Summary">
-    <div class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-label">Scoped Records</div>
-        <div class="kpi-value" style="color:var(--cyan)">138,695,873</div>
-        <div class="kpi-sub">94.41% of 146.91M total (2006–2017)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Scoped Users</div>
-        <div class="kpi-value" style="color:var(--cyan)">2,039</div>
-        <div class="kpi-sub">1,972 with &ge;1 completed gap</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Habitual Inactivity Gap</div>
-        <div class="kpi-value" style="color:var(--teal)">1 day</div>
-        <div class="kpi-sub">Median &middot; P90: 5 days</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Users with a completed gap &ge;365 days</div>
-        <div class="kpi-value" style="color:var(--amber)">18.66%</div>
-        <div class="kpi-sub">368 of 1,972 eligible users</div>
-      </div>
-    </div>
-  </section>
-
+<div class="tab-bar">
   <nav class="nav-tabs" role="tablist" aria-label="Analysis Stages">
-    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-step1" onclick="switchTab('step1', this)">Data Overview</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-step2" onclick="switchTab('step2', this)">Inactivity &amp; Returns</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-step3" onclick="switchTab('step3', this)">Final Inactivity</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
+    <button type="button" class="tab-btn active" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-step1" data-tab="step1" onclick="switchTab('step1', this)">Data Overview</button>
+    <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step2" data-tab="step2" onclick="switchTab('step2', this)">Inactivity &amp; Returns</button>
+    <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step3" data-tab="step3" onclick="switchTab('step3', this)">Final Inactivity</button>
+    <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-conclusion" data-tab="conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
   </nav>
+</div>
+
+<main id="main-content" class="app-shell">
+  <section id="kpi-panel" class="kpi-panel" aria-label="Stage Key Metrics Summary">
+    <div class="kpi-strip" id="kpi-strip"></div>
+  </section>
 
   <!-- TAB 1: STEP 1 -->
   <section id="tab-step1" class="section-panel active" role="tabpanel">
@@ -920,7 +1673,7 @@
 
     <div class="grid-2">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Yearly Listening Volume chart" onclick="openChartModal('volume')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('volume');}">
-        <div class="svg-frame">
+        <div class="svg-frame" data-themed-svg="../figures/yearly_record_counts.svg?v=26" data-svg-alt="Yearly Listening Volume (1970-2018)">
           <img src="../figures/yearly_record_counts.svg?v=26" alt="Yearly Listening Volume (1970-2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -937,7 +1690,7 @@
       </div>
 
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Annual Distinct Users (1970–2018) chart" onclick="openChartModal('users')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('users');}">
-        <div class="svg-frame">
+        <div class="svg-frame" data-themed-svg="../figures/yearly_distinct_users.svg?v=26" data-svg-alt="Annual Distinct Users (1970–2018)">
           <img src="../figures/yearly_distinct_users.svg?v=26" alt="Annual Distinct Users (1970–2018)">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -962,6 +1715,7 @@
           <option value="scoped">Scoped Analysis Window Only (2006–2017, 12 rows)</option>
           <option value="excluded">Excluded Out-of-Scope Years Only (6 rows)</option>
         </select>
+        <button type="button" class="icon-btn" id="btn-reset-year" onclick="resetOverviewFilter()" disabled>Reset</button>
       </div>
       <div class="control-group" id="yearly-summary-badge"></div>
     </div>
@@ -983,6 +1737,11 @@
     <div class="table-expand-row" id="yearly-expand-wrap" style="display:none;">
       <button type="button" class="btn-secondary" id="yearly-toggle-btn" onclick="toggleYearlyTable()"></button>
     </div>
+    <div class="stage-next-row">
+      <button type="button" class="btn-primary-subtle" onclick="switchTab('step2', document.querySelector('.tab-btn[data-tab=&quot;step2&quot;]'), true); window.scrollTo({ top: 0, behavior: 'smooth' });">
+        Continue to Inactivity &amp; Returns <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
   </section>
 
   <!-- TAB 2: STEP 2 -->
@@ -996,9 +1755,10 @@
       Summary statistics are calculated per user for gaps of at least one day, then aggregated across <strong>1,972 eligible users</strong>.
     </p>
 
-    <div class="grid-2">
+    <!-- ROW 1: 1. MEDIAN INACTIVITY GAPS + SIDE SUMMARY -->
+    <div class="step2-split">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Median Inactivity Gaps chart" onclick="openChartModal('habitual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('habitual');}">
-        <div class="svg-frame">
+        <div class="svg-frame" data-themed-svg="../figures/habitual_listening_frequency.svg?v=31" data-svg-alt="Distribution of User-Level Median Inactivity Gaps">
           <img src="../figures/habitual_listening_frequency.svg?v=31" alt="Distribution of User-Level Median Inactivity Gaps">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -1009,14 +1769,93 @@
             </svg>
           </span>
         </div>
-        <p class="chart-takeaway">
-          Most users have short intervals between recorded listens<br>
-          (<strong>median</strong> 1 day; <strong>P90</strong> 5 days).
-        </p>
       </div>
 
+      <aside class="narrative-side-card" aria-label="Habitual listening frequency summary">
+        <div class="side-eyebrow">01 &middot; HABITUAL GAPS</div>
+        <h3>Most users listen at short intervals</h3>
+        <p>
+          Most users have short intervals between recorded listens. Across the <strong>1,972 eligible users</strong>, the typical user's median completed gap is just <strong>1 day</strong>, and 90% of users have a median gap of <strong>5 days</strong> or fewer.
+        </p>
+        <p>
+          This frequent-listening baseline raises the key question explored below: how often do these same listeners take extended breaks and later return?
+        </p>
+        <div class="stat-chips" aria-label="User-level median inactivity gap percentiles">
+          <span class="stat-chip amber">P50: 1 day</span>
+          <span class="stat-chip emerald">P75: 3 days</span>
+          <span class="stat-chip amber">P90: 5 days</span>
+          <span class="stat-chip emerald">P95: 8.7 days</span>
+          <span class="stat-chip emerald">P99: 22.4 days</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ROW 2: 2. KEY TAKEAWAY LEFT · EXTENDED INACTIVITY CHART RIGHT -->
+    <div class="step2-split reverse">
+      <aside class="narrative-side-card" aria-label="Extended inactivity and return patterns summary">
+        <div class="side-eyebrow">02 &middot; EXTENDED BREAKS &amp; RETURNS</div>
+        <h3>Extended breaks followed by returns are common</h3>
+        <p>
+          Although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. Notably, <strong>18.66% of the analysed users (368 of 1,972) experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity</strong>.
+        </p>
+        <p>
+          Across shorter thresholds, <strong>65.01%</strong> took a completed break of at least 30 days and <strong>43.26%</strong> took at least 90 days. Historical completed gaps alone therefore do not establish a reliable behavioural churn threshold.
+        </p>
+        <div class="local-cohort-strip" id="hiatus-local-stats" aria-live="polite">
+          <div class="local-cohort-stat">
+            <div class="lbl" id="local-users-label">Users (&ge;365d cohort)</div>
+            <div class="val accent-primary" id="local-users-value">368</div>
+            <div class="sub" id="local-users-sub">18.66% of 1,972 eligible</div>
+          </div>
+          <div class="local-cohort-stat">
+            <div class="lbl" id="local-records-label">Records (&ge;365d cohort)</div>
+            <div class="val" id="local-records-value">15,690,428</div>
+            <div class="sub" id="local-records-sub">11.31% of 138.70M scoped</div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="card interactive-chart-card">
+        <div class="interactive-chart-surface" style="border-bottom:none;height:100%;display:flex;flex-direction:column;">
+          <div class="interactive-chart-header">
+            <div class="interactive-chart-title-group">
+              <h3 class="interactive-chart-title">Extended Inactivity &amp; Return Patterns</h3>
+              <span class="info-tip-wrap">
+                <button type="button" class="info-tip-btn" aria-label="Chart metric definition" aria-describedby="hiatus-info-tip">i</button>
+                <span id="hiatus-info-tip" class="info-tip-popup" role="tooltip">
+                  Percentage of 1,972 eligible users who experienced at least one completed inactivity gap meeting or exceeding the selected threshold.
+                </span>
+              </span>
+            </div>
+            <button type="button" class="icon-btn" id="btn-reset-hiatus" aria-pressed="false" onclick="resetHiatusToAllEligible()">
+              Reset to all eligible (1,972)
+            </button>
+          </div>
+
+          <div class="threshold-inspector-bar">
+            <div class="threshold-slider-head">
+              <label for="hiatus-slider" class="threshold-slider-label">Minimum Inactivity Gap</label>
+              <span id="hiatus-compact-readout" class="threshold-compact-result">&ge; 365 days &middot; <span style="color:var(--accent-primary);font-weight:700;">18.66%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong style="color:var(--accent-emerald);">368</strong> of 1,972 users)</span></span>
+            </div>
+            <input type="range" id="hiatus-slider" class="threshold-range" min="-1" max="12" step="1" value="11" aria-label="Minimum inactivity gap threshold" oninput="setHiatusIndex(this.value)">
+            <div class="threshold-range-ticks" aria-hidden="true">
+              <span>&ge; 1d (all eligible)</span>
+              <span>&ge; 395d</span>
+            </div>
+          </div>
+
+          <div class="interactive-svg-wrap" id="hiatus-svg-wrap" style="margin-top:auto;">
+            <svg id="hiatus-interactive-svg" viewBox="0 0 680 230" role="img" aria-label="Interactive bar chart of extended inactivity gap incidence across users"></svg>
+            <div id="hiatus-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: 3. MAXIMUM INACTIVITY GAPS CHART LEFT · KEY TAKEAWAY & CONCLUSION RIGHT -->
+    <div class="step2-split">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Maximum Inactivity Gaps chart" onclick="openChartModal('usermax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('usermax');}">
-        <div class="svg-frame">
+        <div class="svg-frame" data-themed-svg="../figures/user_max_inactivity_gaps.svg?v=23" data-svg-alt="Distribution of User-Level Maximum Inactivity Gaps" style="border-bottom:none;">
           <img src="../figures/user_max_inactivity_gaps.svg?v=23" alt="Distribution of User-Level Maximum Inactivity Gaps">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -1027,52 +1866,31 @@
             </svg>
           </span>
         </div>
-        <p class="chart-takeaway">
-          User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.
+      </div>
+
+      <aside class="narrative-side-card" aria-label="Maximum gaps and basis for Step 3">
+        <div class="side-eyebrow">03 &middot; MAXIMUM GAPS &amp; BASIS FOR STEP 3</div>
+        <h3>Longest completed breaks span years</h3>
+        <p>
+          Each eligible user's longest completed break varies widely, from a few days to nearly a decade — with a median maximum gap of <strong>60 days</strong>, a 90th percentile of <strong>664.6 days</strong>, and a global maximum of <strong>3,507 days</strong>.
         </p>
-      </div>
+        <p>
+          Because completed inactivity gaps capture only breaks followed by an observed return, they exclude users' final, ongoing inactivity periods. Therefore, <strong>Step 3 investigates users' final inactivity periods</strong> through the 31 December 2017 observation cutoff.
+        </p>
+        <div class="stat-chips" aria-label="User-level maximum inactivity gap percentiles">
+          <span class="stat-chip amber">P50: 60 days</span>
+          <span class="stat-chip emerald">P75: 242 days</span>
+          <span class="stat-chip amber">P90: 664.6 days</span>
+          <span class="stat-chip emerald">P95: 1,103.2 days</span>
+          <span class="stat-chip emerald">P99: 2,120.5 days</span>
+          <span class="stat-chip emerald">Max: 3,507 days</span>
+        </div>
+      </aside>
     </div>
-
-    <div class="card interactive-chart-card">
-      <div class="interactive-chart-surface">
-        <div class="interactive-chart-header">
-          <h3 class="interactive-chart-title">Extended Inactivity &amp; Return Patterns</h3>
-          <span class="info-tip-wrap">
-            <button type="button" class="info-tip-btn" aria-label="Chart metric definition" aria-describedby="hiatus-info-tip">i</button>
-            <span id="hiatus-info-tip" class="info-tip-popup" role="tooltip">
-              Percentage of users who experienced at least one completed inactivity gap meeting or exceeding the selected threshold.
-            </span>
-          </span>
-        </div>
-
-        <div class="threshold-inspector-bar">
-          <div class="threshold-slider-head">
-            <label for="hiatus-slider" class="threshold-slider-label">Minimum Inactivity Gap</label>
-            <span id="hiatus-compact-readout" class="threshold-compact-result">&ge; 365 days &middot; <span style="color:var(--cyan);font-weight:700;">18.66%</span> <span style="color:var(--muted);font-weight:400;">(<strong style="color:var(--teal);">368</strong> of 1,972 users)</span></span>
-          </div>
-          <input type="range" id="hiatus-slider" class="threshold-range" min="0" max="12" step="1" value="11" oninput="setHiatusIndex(this.value)">
-        </div>
-
-        <div class="interactive-svg-wrap" id="hiatus-svg-wrap">
-          <svg id="hiatus-interactive-svg" viewBox="0 0 980 184" role="img" aria-label="Interactive bar chart of extended inactivity gap incidence across users"></svg>
-        </div>
-      </div>
-      <p class="chart-takeaway">
-        Extended periods of recorded inactivity followed by renewed activity are common. However, historical completed gaps alone do not establish a reliable behavioural churn threshold.
-      </p>
-    </div>
-
-    <div style="margin-top:24px;font-size:16px;line-height:1.65;color:var(--text-soft);">
-      <h3 class="section-title" style="margin-bottom:12px;">Conclusion: Basis for Further Investigation</h3>
-      <p style="margin-bottom:12px;">
-        The exploratory analysis revealed that although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. Notably, <strong style="color:var(--text);">18.66% of the analysed users experienced at least one inactivity gap of 365 days or longer before resuming listening activity</strong>.
-      </p>
-      <p style="margin-bottom:12px;">
-        These findings suggest that completed inactivity gaps alone are insufficient to establish a reliable behavioural churn threshold. Moreover, this analysis considers only inactivity periods followed by an observed return, excluding users' final, ongoing inactivity periods.
-      </p>
-      <p>
-        Therefore, <strong style="color:var(--text);">Step 3 will investigate users' final inactivity periods</strong>, measured from their last recorded listening activity to the dataset's observation cutoff.
-      </p>
+    <div class="stage-next-row">
+      <button type="button" class="btn-primary-subtle" onclick="switchTab('step3', document.querySelector('.tab-btn[data-tab=&quot;step3&quot;]'), true); window.scrollTo({ top: 0, behavior: 'smooth' });">
+        Continue to Final Inactivity <span aria-hidden="true">&rarr;</span>
+      </button>
     </div>
   </section>
 
@@ -1094,16 +1912,16 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
           <span class="badge cyan" id="spot-segment">top10_longest_final_inactivity</span>
-          <h3 style="display:inline-block;margin-left:8px;font-size:18px;font-weight:600;" id="spot-user">User: Dtach</h3>
+          <h3 style="display:inline-block;margin-left:8px;font-size:17px;font-weight:600;color:var(--text-primary);" id="spot-user">User: Dtach</h3>
         </div>
-        <div style="font-size:13.5px;color:var(--muted);">Click any user row in the table below to inspect their profile</div>
+        <div style="font-size:13px;color:var(--text-muted);">Select any user row in the table below to inspect their profile</div>
       </div>
       <div class="spotlight-grid" id="spot-grid"></div>
     </div>
 
     <div class="card">
       <h3>Interactive User Profile Explorer (50 Representative Profiles from BigQuery)</h3>
-      <p class="sub">Includes the Top 10 longest final-inactivity users plus 40 stratified profiles across sporadic, intermediate, moderate, and high-frequency active users</p>
+      <p class="sub">Includes the Top 10 longest final-inactivity users plus 40 stratified profiles across sporadic, intermediate, moderate, and high-frequency active users (50 selected examples; not all 2,039 scoped users).</p>
       <div class="controls-bar">
         <div class="control-group">
           <label for="segment-filter">Cohort Segment:</label>
@@ -1118,25 +1936,26 @@
         </div>
         <div class="control-group">
           <label for="user-search">Search User:</label>
-          <input type="text" id="user-search" placeholder="e.g. Dtach, CatCat..." oninput="renderProfilesTable()">
+          <input type="search" id="user-search" placeholder="Filter sample..." oninput="renderProfilesTable()">
+          <span class="badge neutral" id="profiles-count-badge">50 of 50 sample shown</span>
         </div>
       </div>
       <div class="table-wrap collapsed-scroll" id="profiles-table-wrap">
         <table>
           <thead>
             <tr>
-              <th>user_name</th>
-              <th>first_active_date</th>
-              <th>last_active_date</th>
-              <th class="num">total_active_days</th>
-              <th class="num">total_listen_events</th>
-              <th class="num">final_inactive_days</th>
-              <th class="num">previous_gap_1</th>
-              <th class="num">previous_gap_2</th>
-              <th class="num">previous_gap_3</th>
-              <th class="num">active_days_per_month_1</th>
-              <th class="num">active_days_per_month_2</th>
-              <th class="num">active_days_per_month_3</th>
+              <th>User</th>
+              <th>First Active Date</th>
+              <th>Last Active Date</th>
+              <th class="num">Total Active Days</th>
+              <th class="num">Total Listening Events</th>
+              <th class="num">Final Inactivity (days)</th>
+              <th class="num">Previous Gap 1 (days)</th>
+              <th class="num">Previous Gap 2 (days)</th>
+              <th class="num">Previous Gap 3 (days)</th>
+              <th class="num">Active Days — Window 1</th>
+              <th class="num">Active Days — Window 2</th>
+              <th class="num">Active Days — Window 3</th>
             </tr>
           </thead>
           <tbody id="profiles-tbody"></tbody>
@@ -1145,6 +1964,7 @@
       <div class="table-expand-row" id="profiles-expand-wrap" style="display:none;">
         <button type="button" class="btn-secondary" id="profiles-toggle-btn" onclick="toggleProfilesTable()"></button>
       </div>
+      <p class="table-footnote">Window 1 is the 30 days ending on each user's last recorded active date (L&minus;29 to L); Windows 2 and 3 precede it (L&minus;59 to L&minus;30 and L&minus;89 to L&minus;60). Em dash (&mdash;) indicates unavailable history, distinct from 0.</p>
     </div>
 
     <div class="callout amber" style="margin-top:20px;">
@@ -1152,34 +1972,124 @@
       The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.<br><br>
       Since ListenBrainz is a voluntary music-tracking platform, users can either track their listening activity continuously or upload their listening history retrospectively. Consequently, prolonged gaps in recorded activity do not necessarily indicate actual inactivity or disengagement from the platform. As a result, inactivity gaps and listening frequencies cannot be reliably interpreted as definitive measures of user engagement or churn based on the available records alone.
     </div>
+    <div class="stage-next-row">
+      <button type="button" class="btn-primary-subtle" onclick="switchTab('conclusion', document.querySelector('.tab-btn[data-tab=&quot;conclusion&quot;]'), true); window.scrollTo({ top: 0, behavior: 'smooth' });">
+        Continue to Conclusion <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
   </section>
 
   <!-- TAB 4: CONCLUSION -->
   <section id="tab-conclusion" class="section-panel" role="tabpanel">
     <div class="stage-eyebrow">CONCLUSION</div>
-    <h2 class="section-title">Conclusion</h2>
+    <h2 class="section-title">Conclusion &amp; Analytical Decision</h2>
     <p class="section-desc">
-      Synthesis of findings across Step 1, Step 2, and Step 3 and decision regarding churn threshold modelling.
+      Synthesis of findings across Step 1, Step 2, and Step 3 and the decision to discontinue churn threshold modelling.
     </p>
-    <div class="card" style="padding:24px;font-size:16px;font-weight:400;line-height:1.65;">
-      <p style="margin-bottom:14px;color:var(--text-soft);">The initial objective of this study was to answer four key business questions:</p>
-      <ul style="margin-left:22px;margin-bottom:18px;color:var(--text-soft);line-height:1.7;">
-        <li style="margin-bottom:6px;">What was the monthly churn rate between 2006 and 2017?</li>
-        <li style="margin-bottom:6px;">Why do users take breaks from the platform, and do they eventually return?</li>
-        <li style="margin-bottom:6px;">What could be done to keep users engaged with the platform?</li>
-        <li style="margin-bottom:6px;">How could user disengagement and churn be prevented?</li>
+    <div class="conclusion-grid">
+      <div class="card conclusion-card">
+        <div class="side-eyebrow">ORIGINAL RESEARCH QUESTIONS</div>
+        <h3>Why the four business questions remain unanswered</h3>
+        <p>The initial objective of this study was to answer four key business questions:</p>
+        <ul>
+          <li>What was the monthly churn rate between 2006 and 2017?</li>
+          <li>Why do users take breaks from the platform, and do they eventually return?</li>
+          <li>What could be done to keep users engaged with the platform?</li>
+          <li>How could user disengagement and churn be prevented?</li>
+        </ul>
+        <p>
+          Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records alone cannot establish.
+        </p>
+      </div>
+
+      <div class="card conclusion-card">
+        <div class="side-eyebrow">ANALYTICAL DECISION</div>
+        <h3>Discontinue unsupported churn modelling</h3>
+        <div class="callout" style="margin:0;">
+          <p class="conclusion-decision">
+            Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
+          </p>
+        </div>
+        <p>
+          Historical listening records describe activity and completed return patterns well, but voluntary scrobbling and retrospective uploads mean recorded inactivity gaps do not reliably identify disengagement.
+        </p>
+        <p>
+          Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can guide the direction of an investigation and inform when to stop rather than force an unsupported metric.
+        </p>
+      </div>
+    </div>
+
+    <div class="card conclusion-card">
+      <div class="side-eyebrow">PROPOSED FUTURE EVIDENCE</div>
+      <h3>What a future churn investigation would require</h3>
+      <p>The following are proposed data requirements for a separate future study (not present in this archive):</p>
+      <ul class="future-list">
+        <li class="future-item">
+          <strong>Direct platform activity signals</strong>
+          Session logins, page views, or playback telemetry rather than voluntary scrobble history alone.
+        </li>
+        <li class="future-item">
+          <strong>Submission-time provenance</strong>
+          Metadata separating live listening tracking from bulk or retrospective history uploads.
+        </li>
+        <li class="future-item">
+          <strong>Prospective cohort design</strong>
+          Defined sign-up cohorts and observation windows capable of measuring at-risk retention directly.
+        </li>
       </ul>
-      <p style="margin-bottom:14px;color:var(--text-soft);">
-        However, answering these questions requires reliable evidence of user engagement and disengagement patterns, which the available dataset cannot sufficiently provide.
-      </p>
-      <p style="margin-bottom:14px;color:var(--amber);font-weight:600;">
-        Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
-      </p>
-      <p style="color:var(--text-soft);">
-        Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can influence the direction of an investigation and inform decisions about whether and how to proceed with further analysis.
-      </p>
     </div>
   </section>
+</main>
+
+<footer class="page-footer">
+  <span>Source: ListenBrainz public listening archive (1970–2018)</span>
+  <span>Scoped window: 2006–2017 &middot; Cutoff: 31 Dec 2017 &middot; <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></span>
+</footer>
+
+<div id="brief-modal" class="brief-modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" onclick="if(event.target===this) closeBriefModal()">
+  <div class="hex-frame-shadow">
+    <div class="hex-window-outer">
+      <svg class="hex-bg-svg" viewBox="0 0 866 1000" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hexBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#ea580c" stop-opacity="0.68"/>
+          </linearGradient>
+        </defs>
+        <path d="M 424 9 Q 433 4 442 9 L 853 247 Q 862 252 862 262 L 862 738 Q 862 748 853 753 L 442 991 Q 433 996 424 991 L 13 753 Q 4 748 4 738 L 4 262 Q 4 252 13 247 Z" fill="var(--bg-surface)" stroke="url(#hexBorderGrad)" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div class="hex-window-inner">
+        <div class="hex-window-apex">
+          <img src="listenbrainz_logo.png" alt="" aria-hidden="true">
+          <span class="stage-eyebrow" style="margin:0;">PROJECT BRIEF</span>
+        </div>
+        <div class="hex-window-title-row">
+          <h2 id="brief-modal-title" class="section-title">Investigating Behavioural Churn Through Listening Data</h2>
+          <button type="button" class="hex-window-close" aria-label="Close Project Brief" onclick="closeBriefModal()">&times;</button>
+        </div>
+        <p class="subtitle">
+          This project investigates whether historical listening records from 2006 to 2017 can be used to analyse behavioural churn among ListenBrainz users. The objective is to understand users' recorded listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
+        </p>
+        <div class="intro-questions">
+          <p>The analysis aims to address four key business questions:</p>
+          <ul>
+            <li>What was the monthly churn rate between 2006 and 2017?</li>
+            <li>Why do users take breaks from the platform, and do they eventually return?</li>
+            <li>What could be done to keep users engaged with the platform?</li>
+            <li>How could user disengagement and churn be prevented?</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <strong>Initial assumption:</strong> Recorded listening activity is treated as a proxy for user engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement.
+        </div>
+        <div class="brief-actions">
+          <button type="button" class="btn-primary-subtle" id="btn-enter-dashboard" onclick="closeBriefModal()">
+            Explore the Analysis <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="chart-modal" class="chart-modal-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged chart view" onclick="if(event.target===this) closeChartModal()">
@@ -1187,10 +2097,11 @@
     <div class="chart-modal-header">
       <button type="button" class="chart-modal-close" aria-label="Close enlarged chart" onclick="closeChartModal()">&times;</button>
     </div>
-    <div class="svg-frame">
+    <div class="svg-frame" id="chart-modal-svg-host">
       <img id="chart-modal-img" src="" alt="">
     </div>
     <p id="chart-modal-caption" class="chart-modal-caption"></p>
+    <div id="chart-modal-chips" class="stat-chips" hidden></div>
     <p id="chart-modal-stats" class="chart-modal-stats"></p>
   </div>
 </div>
@@ -1198,7 +2109,227 @@
 <script>
 let DASHBOARD_DATA = null;
 let lastFocusedElement = null;
+let selectedProfileUser = 'Dtach';
+let activeModalKey = null;
+let activeTabId = 'step1';
+const svgCache = new Map();
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+/* =========================================================
+   THEME MANAGEMENT (DARK / LIGHT, PERSISTED)
+   ========================================================= */
+function getTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function syncThemeToggleUi(theme) {
+  const btn = document.getElementById('btn-theme-toggle');
+  const icon = document.getElementById('theme-toggle-icon');
+  const label = document.getElementById('theme-toggle-label');
+  const targetIsLight = theme === 'dark';
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(theme === 'light'));
+    btn.setAttribute('aria-label', targetIsLight ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  if (icon) icon.textContent = targetIsLight ? '☀' : '☾';
+  if (label) label.textContent = targetIsLight ? 'Light theme' : 'Dark theme';
+}
+
+function setTheme(theme, persist = true) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  if (persist) {
+    try { localStorage.setItem('lb_theme', next); } catch (_) {}
+  }
+  syncThemeToggleUi(next);
+  if (DASHBOARD_DATA) {
+    updateHiatusInspector();
+  }
+}
+
+function initThemeToggle() {
+  syncThemeToggleUi(getTheme());
+  const btn = document.getElementById('btn-theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+}
+
+/* =========================================================
+   THEMED INLINE SVG LOADER (PRESERVES GITHUB SVG FILES)
+   ========================================================= */
+const SVG_COLOR_MAP = {
+  '#0b1528': 'var(--svg-bg)',
+  '#1e293b': 'var(--svg-grid)',
+  '#334155': 'var(--svg-axis)',
+  '#f4f6f9': 'var(--text-primary)',
+  '#e2e9f3': 'var(--text-secondary)',
+  '#cbd5e1': 'var(--text-secondary)',
+  '#d4d4d8': 'var(--text-secondary)',
+  '#c8d6e8': 'var(--text-muted)',
+  '#94a3b8': 'var(--text-muted)',
+  '#20a4f7': 'var(--svg-series-blue)',
+  '#10b981': 'var(--svg-series-emerald)',
+  '#34d399': 'var(--svg-series-emerald-bright)',
+  '#f5b942': 'var(--svg-series-amber)',
+  '#52525b': 'var(--svg-series-excluded)'
+};
+
+function expandEcdfVerticalRatio(svgEl, scale = 1.18, trimBottom = 18) {
+  const vbAttr = svgEl.getAttribute('viewBox');
+  if (!vbAttr) return;
+  const vb = vbAttr.trim().split(/\s+/).map(Number);
+  if (vb.length !== 4 || vb.some(Number.isNaN)) return;
+
+  const yTop = 86;
+  const yBot = 422;
+  const delta = (yBot - yTop) * (scale - 1);
+  const netH = delta - trimBottom;
+  const mapY = (y) => {
+    if (y >= yBot + 5) return y + delta;
+    if (y >= yTop) return yTop + (y - yTop) * scale;
+    return y;
+  };
+
+  svgEl.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${(vb[3] + netH).toFixed(1)}`);
+
+  const bgRect = svgEl.querySelector('rect[width="1013"], rect[width="984"]');
+  if (bgRect) {
+    const h = parseFloat(bgRect.getAttribute('height'));
+    if (!Number.isNaN(h)) bgRect.setAttribute('height', (h + netH).toFixed(1));
+  }
+
+  svgEl.querySelectorAll('line').forEach((el) => {
+    ['y1', 'y2'].forEach((attr) => {
+      const v = parseFloat(el.getAttribute(attr));
+      if (!Number.isNaN(v)) el.setAttribute(attr, mapY(v).toFixed(1));
+    });
+  });
+
+  svgEl.querySelectorAll('circle').forEach((el) => {
+    const cy = parseFloat(el.getAttribute('cy'));
+    if (!Number.isNaN(cy)) el.setAttribute('cy', mapY(cy).toFixed(1));
+  });
+
+  svgEl.querySelectorAll('polygon, polyline').forEach((el) => {
+    const pts = el.getAttribute('points');
+    if (!pts) return;
+    const mapped = pts.trim().split(/\s+/).map((pair) => {
+      const [xs, ys] = pair.split(',');
+      const y = parseFloat(ys);
+      return Number.isNaN(y) ? pair : `${xs},${mapY(y).toFixed(1)}`;
+    }).join(' ');
+    el.setAttribute('points', mapped);
+  });
+
+  svgEl.querySelectorAll('text').forEach((el) => {
+    const y = parseFloat(el.getAttribute('y'));
+    if (Number.isNaN(y)) return;
+    const newY = mapY(y);
+    el.setAttribute('y', newY.toFixed(1));
+    const tr = el.getAttribute('transform');
+    if (tr && tr.includes('rotate(-90')) {
+      const x = parseFloat(el.getAttribute('x') || '22');
+      el.setAttribute('transform', `rotate(-90, ${x}, ${newY.toFixed(1)})`);
+    }
+  });
+}
+
+function themeSvgMarkup(rawSvg, altText, expandEcdf = false) {
+  let themed = rawSvg.replace(/#[0-9a-fA-F]{6}\b/g, (hex) => {
+    const key = hex.toLowerCase();
+    return SVG_COLOR_MAP[key] || hex;
+  });
+  const doc = new DOMParser().parseFromString(themed, 'image/svg+xml');
+  const svgEl = doc.querySelector('svg');
+  if (!svgEl) return null;
+  if (expandEcdf) {
+    expandEcdfVerticalRatio(svgEl, 1.18, 18);
+  }
+  svgEl.querySelectorAll('text').forEach((t) => {
+    const txt = (t.textContent || '').trim();
+    if (/^(P50|P90):/.test(txt)) {
+      t.setAttribute('fill', 'var(--svg-series-amber)');
+      const curSize = parseFloat(t.getAttribute('font-size') || '14');
+      t.setAttribute('font-size', String(curSize + 1));
+    }
+  });
+  svgEl.setAttribute('role', 'img');
+  if (altText) svgEl.setAttribute('aria-label', altText);
+  svgEl.removeAttribute('width');
+  svgEl.removeAttribute('height');
+  svgEl.style.width = '100%';
+  svgEl.style.height = 'auto';
+  svgEl.style.display = 'block';
+  return svgEl;
+}
+
+async function fetchSvgText(url) {
+  if (svgCache.has(url)) return svgCache.get(url);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text();
+  svgCache.set(url, text);
+  return text;
+}
+
+function tagYearlyChartSvg(svgEl) {
+  svgEl.querySelectorAll('text[transform*="rotate(-90"]').forEach((lbl) => {
+    const yr = (lbl.textContent || '').trim();
+    if (!/^\d{4}$/.test(yr)) return;
+    lbl.setAttribute('data-chart-year', yr);
+    lbl.classList.add('yearly-lbl');
+    const val = lbl.previousElementSibling;
+    if (val && val.tagName.toLowerCase() === 'text') {
+      val.setAttribute('data-chart-year', yr);
+      val.classList.add('yearly-val');
+      const bar = val.previousElementSibling;
+      if (bar && bar.tagName.toLowerCase() === 'rect') {
+        bar.setAttribute('data-chart-year', yr);
+        bar.classList.add('yearly-bar');
+      }
+    }
+  });
+}
+
+async function hydrateThemedSvgs() {
+  const frames = document.querySelectorAll('.svg-frame[data-themed-svg]');
+  await Promise.all(Array.from(frames).map(async (frame) => {
+    const url = frame.getAttribute('data-themed-svg');
+    const alt = frame.getAttribute('data-svg-alt') || '';
+    try {
+      const raw = await fetchSvgText(url);
+      const isEcdf = url.includes('habitual_listening_frequency') || url.includes('user_max_inactivity_gaps');
+      const isYearly = url.includes('yearly_record_counts') || url.includes('yearly_distinct_users');
+      const svgEl = themeSvgMarkup(raw, alt, isEcdf);
+      if (!svgEl) return;
+      if (isYearly) tagYearlyChartSvg(svgEl);
+      const existingImg = frame.querySelector('img');
+      if (existingImg) existingImg.replaceWith(svgEl);
+    } catch (_) {
+      /* Fallback to existing <img> if fetch fails */
+    }
+  }));
+  syncOverviewChartHighlight();
+}
+
+/* =========================================================
+   ENLARGEABLE CHART MODAL (THEMED)
+   ========================================================= */
 const ENLARGEABLE_CHARTS = {
   volume: {
     src: '../figures/yearly_record_counts_modal.svg?v=5',
@@ -1215,37 +2346,80 @@ const ENLARGEABLE_CHARTS = {
   habitual: {
     src: '../figures/habitual_listening_frequency_modal.svg?v=9',
     alt: 'Distribution of User-Level Median Inactivity Gaps',
-    caption: 'Most users have short intervals between recorded listens<br>(<strong>median</strong> 1 day; <strong>P90</strong> 5 days).',
-    stats: ''
+    caption: 'Most users have short intervals between recorded listens.',
+    chips: [
+      { label: 'P50: 1 day', tone: 'amber' },
+      { label: 'P75: 3 days', tone: 'emerald' },
+      { label: 'P90: 5 days', tone: 'amber' },
+      { label: 'P95: 8.7 days', tone: 'emerald' },
+      { label: 'P99: 22.4 days', tone: 'emerald' }
+    ],
+    stats: 'Distribution of user-level median completed gap across N = 1,972 eligible users (2006–2017)'
   },
   usermax: {
     src: '../figures/user_max_inactivity_gaps_modal.svg?v=6',
     alt: 'Distribution of User-Level Maximum Inactivity Gaps',
-    caption: 'User-level maximum completed gaps span from days to nearly a decade (P50 60d; P90 664.6d; max 3,507d). Because completed gaps only observe users who eventually returned, they cannot separate temporary breaks from permanent disengagement.',
-    stats: 'Distribution of Longest Completed Break per User Across N = 1,972 Users (2006–2017) | P50 = 60d, P75 = 242d, P90 = 664.6d, P95 = 1,103.2d, P99 = 2,120.5d, Max = 3,507d'
+    caption: 'User-level maximum completed gaps span from days to nearly a decade.',
+    chips: [
+      { label: 'P50: 60 days', tone: 'amber' },
+      { label: 'P75: 242 days', tone: 'emerald' },
+      { label: 'P90: 664.6 days', tone: 'amber' },
+      { label: 'P95: 1,103.2 days', tone: 'emerald' },
+      { label: 'P99: 2,120.5 days', tone: 'emerald' },
+      { label: 'Max: 3,507 days', tone: 'emerald' }
+    ],
+    stats: 'Distribution of longest completed break per user across N = 1,972 eligible users (2006–2017)'
   }
 };
 
-function openChartModal(key) {
+async function openChartModal(key) {
   const cfg = ENLARGEABLE_CHARTS[key];
   if (!cfg) return;
+  activeModalKey = key;
   lastFocusedElement = document.activeElement;
   const modal = document.getElementById('chart-modal');
-  const img = document.getElementById('chart-modal-img');
-  img.src = cfg.src;
-  img.alt = cfg.alt;
+  const host = document.getElementById('chart-modal-svg-host');
+
   document.getElementById('chart-modal-caption').innerHTML = cfg.caption;
+  const chipsEl = document.getElementById('chart-modal-chips');
+  if (chipsEl) {
+    if (cfg.chips && cfg.chips.length) {
+      chipsEl.innerHTML = cfg.chips
+        .map(c => `<span class="stat-chip ${c.tone}">${escapeHtml(c.label)}</span>`)
+        .join('');
+      chipsEl.hidden = false;
+    } else {
+      chipsEl.innerHTML = '';
+      chipsEl.hidden = true;
+    }
+  }
   const statsEl = document.getElementById('chart-modal-stats');
   statsEl.textContent = cfg.stats || '';
   statsEl.style.display = cfg.stats ? '' : 'none';
+  statsEl.style.marginTop = (cfg.chips && cfg.chips.length) ? '8px' : '';
+
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   modal.querySelector('.chart-modal-close').focus();
+
+  try {
+    const raw = await fetchSvgText(cfg.src);
+    if (activeModalKey !== key) return;
+    const isEcdf = key === 'habitual' || key === 'usermax';
+    const svgEl = themeSvgMarkup(raw, cfg.alt, isEcdf);
+    if (svgEl) {
+      host.innerHTML = '';
+      host.appendChild(svgEl);
+      return;
+    }
+  } catch (_) {}
+  host.innerHTML = `<img id="chart-modal-img" src="${escapeHtml(cfg.src)}" alt="${escapeHtml(cfg.alt)}">`;
 }
 
 function closeChartModal() {
   const modal = document.getElementById('chart-modal');
   if (!modal.classList.contains('open')) return;
+  activeModalKey = null;
   modal.classList.remove('open');
   document.body.style.overflow = '';
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -1253,24 +2427,152 @@ function closeChartModal() {
   }
 }
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeChartModal();
-});
-
-function switchTab(tabId, btn) {
-  document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el => {
-    el.classList.remove('active');
-    el.setAttribute('aria-selected', 'false');
-  });
-  document.getElementById('tab-' + tabId).classList.add('active');
-  btn.classList.add('active');
-  btn.setAttribute('aria-selected', 'true');
+function computeBriefButtonOffset() {
+  const btn = document.getElementById('btn-open-brief');
+  const hex = document.querySelector('#brief-modal .hex-frame-shadow');
+  if (!btn || !hex) return;
+  const btnRect = btn.getBoundingClientRect();
+  const tx = (btnRect.left + btnRect.width / 2) - (window.innerWidth / 2);
+  const ty = (btnRect.top + btnRect.height / 2) - (window.innerHeight / 2);
+  hex.style.setProperty('--hex-tx', `${tx.toFixed(1)}px`);
+  hex.style.setProperty('--hex-ty', `${ty.toFixed(1)}px`);
 }
 
-function fmtNum(v) {
-  if (v === null || v === undefined) return '<code>NULL</code>';
-  return '<code>' + Number(v).toLocaleString('en-US') + '</code>';
+function openBriefModal() {
+  lastFocusedElement = document.activeElement;
+  const modal = document.getElementById('brief-modal');
+  const hex = modal?.querySelector('.hex-frame-shadow');
+  if (!modal || !hex) return;
+  computeBriefButtonOffset();
+  hex.classList.add('no-anim');
+  modal.classList.remove('open');
+  void hex.offsetWidth;
+  hex.classList.remove('no-anim');
+  requestAnimationFrame(() => {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('btn-enter-dashboard')?.focus();
+  });
+}
+
+function closeBriefModal() {
+  const modal = document.getElementById('brief-modal');
+  if (!modal || !modal.classList.contains('open')) return;
+  computeBriefButtonOffset();
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  const briefBtn = document.getElementById('btn-open-brief');
+  if (briefBtn) {
+    briefBtn.classList.remove('brief-btn-pulse');
+    void briefBtn.offsetWidth;
+    setTimeout(() => {
+      briefBtn.classList.add('brief-btn-pulse');
+    }, 470);
+  }
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeChartModal();
+    closeBriefModal();
+  }
+});
+
+/* =========================================================
+   TABS (WAI-ARIA KEYBOARD SUPPORT)
+   ========================================================= */
+function renderStageKpis(tabId) {
+  const strip = document.getElementById('kpi-strip');
+  if (!strip || tabId === 'brief') return;
+
+  const s3 = DASHBOARD_DATA?.step3_profiles?.summary_stats;
+  const prev = DASHBOARD_DATA?.step3_profiles?.previous_gap_1_comparison;
+  const activeCutoffUsers = s3 ? s3.active_on_cutoff_0d_users.toLocaleString('en-US') : '669';
+  const activeCutoffPct = s3 ? `${Number(s3.active_on_cutoff_0d_pct).toFixed(1)}%` : '32.8%';
+  const finalGtPct = prev ? `${Number(prev.final_gt_previous_gap_1_pct).toFixed(1)}%` : '53.1%';
+  const finalGtUsers = prev ? prev.final_gt_previous_gap_1_users.toLocaleString('en-US') : '1,048';
+
+  const STAGE_KPIS = {
+    step1: [
+      { label: 'Full Archive Records', value: '146,914,257', sub: '2,684 distinct users \u00b7 1970\u20132018' },
+      { label: 'Scoped Records', value: '138,695,873', sub: '94.41% of archive \u00b7 2006\u20132017' },
+      { label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
+      { label: 'Complete Calendar Years', value: '12', valueSuffix: ' of 18', sub: '6 partial or anomalous years excluded', accent: true }
+    ],
+    step2: [
+      { label: 'Eligible Cohort', value: '1,972', sub: '96.71% of 2,039 scoped users (\u22651 gap)' },
+      { label: 'Habitual Inactivity Gap', value: '1 day', sub: 'Median of user medians \u00b7 P90: 5 days' },
+      { label: 'Median Longest Break', value: '60 days', sub: 'P90: 664.6 days \u00b7 Max: 3,507 days' },
+      { label: 'Completed Gap \u2265365 Days', value: '18.66%', sub: '368 of 1,972 eligible users', accent: true }
+    ],
+    step3: [
+      { label: 'Scoped Cohort', value: '2,039', sub: 'All scoped users through 31 Dec 2017' },
+      { label: 'Median Final Inactivity', value: '8 days', sub: 'P75: 123d \u00b7 P90: 171d \u00b7 Max: 3,657d' },
+      { label: 'Active on 31 Dec 2017', value: activeCutoffUsers, sub: `${activeCutoffPct} of 2,039 \u00b7 0 days final gap` },
+      { label: 'Final Gap > Prior Gap', value: finalGtPct, sub: `${finalGtUsers} of 1,972 eligible users`, accent: true }
+    ],
+    conclusion: [
+      { label: 'Scoped Records', value: '138,695,873', sub: '94.41% of 146.91M total (2006\u20132017)' },
+      { label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
+      { label: 'Habitual Inactivity Gap', value: '1 day', sub: 'Median of user medians \u00b7 P90: 5 days' },
+      { label: 'Completed Gap \u2265365 Days', value: '18.66%', sub: '368 of 1,972 eligible users', accent: true }
+    ]
+  };
+
+  const cards = STAGE_KPIS[tabId] || STAGE_KPIS.conclusion;
+  strip.innerHTML = cards.map(c => `
+    <div class="kpi-card">
+      <div class="kpi-label">${escapeHtml(c.label)}</div>
+      <div class="kpi-value${c.accent ? ' accent-primary' : ''}">${escapeHtml(c.value)}${c.valueSuffix ? `<span class="kpi-value-suffix">${escapeHtml(c.valueSuffix)}</span>` : ''}</div>
+      <div class="kpi-sub">${escapeHtml(c.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function switchTab(tabId, btn, moveFocus = false) {
+  activeTabId = tabId;
+  document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => {
+    const active = el === btn;
+    el.classList.toggle('active', active);
+    el.setAttribute('aria-selected', String(active));
+    el.setAttribute('tabindex', active ? '0' : '-1');
+  });
+  const kpiPanel = document.getElementById('kpi-panel');
+  if (kpiPanel) kpiPanel.hidden = (tabId === 'brief');
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  renderStageKpis(tabId);
+  if (moveFocus && btn) btn.focus();
+}
+
+function initTabsKeyboard() {
+  const tabs = Array.from(document.querySelectorAll('.nav-tabs .tab-btn'));
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('keydown', (ev) => {
+      let nextIdx = -1;
+      if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (ev.key === 'Home') nextIdx = 0;
+      else if (ev.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        ev.preventDefault();
+        const target = tabs[nextIdx];
+        switchTab(target.getAttribute('data-tab'), target, true);
+      }
+    });
+  });
+}
+
+/* =========================================================
+   FORMATTING & STEP 1 YEARLY TABLE
+   ========================================================= */
+function fmtVal(v) {
+  if (v === null || v === undefined) return '<span class="null-val">&mdash;</span>';
+  return Number(v).toLocaleString('en-US');
 }
 
 const YEARLY_INITIAL_ROWS = 7;
@@ -1281,6 +2583,52 @@ function toggleYearlyTable() {
   renderYearlyTable();
 }
 
+let selectedOverviewYear = null;
+
+function syncOverviewChartHighlight() {
+  const scopeEl = document.getElementById('scope-filter');
+  const mode = scopeEl ? scopeEl.value : 'all';
+  const hasHighlight = selectedOverviewYear !== null || mode !== 'all';
+
+  let activeYears = null;
+  if (selectedOverviewYear !== null) {
+    activeYears = new Set([selectedOverviewYear]);
+  } else if (mode !== 'all' && DASHBOARD_DATA) {
+    activeYears = new Set(
+      DASHBOARD_DATA.yearly_counts
+        .filter(r => (mode === 'scoped' ? r.included_in_scope : !r.included_in_scope))
+        .map(r => r.year)
+    );
+  }
+
+  const svgs = document.querySelectorAll('#tab-step1 .svg-frame svg');
+  svgs.forEach((svg) => {
+    svg.classList.toggle('has-year-highlight', hasHighlight);
+    svg.querySelectorAll('[data-chart-year]').forEach((el) => {
+      const yr = Number(el.getAttribute('data-chart-year'));
+      el.classList.toggle('is-highlighted', Boolean(activeYears && activeYears.has(yr)));
+    });
+  });
+}
+
+function selectOverviewYear(year) {
+  if (year === null || selectedOverviewYear === year) {
+    selectedOverviewYear = null;
+  } else {
+    selectedOverviewYear = year;
+  }
+  renderYearlyTable();
+  syncOverviewChartHighlight();
+}
+
+function resetOverviewFilter() {
+  const scopeEl = document.getElementById('scope-filter');
+  if (scopeEl) scopeEl.value = 'all';
+  selectedOverviewYear = null;
+  renderYearlyTable();
+  syncOverviewChartHighlight();
+}
+
 function renderYearlyTable() {
   if (!DASHBOARD_DATA) return;
   const mode = document.getElementById('scope-filter').value;
@@ -1289,13 +2637,18 @@ function renderYearlyTable() {
     if (mode === 'excluded') return !r.included_in_scope;
     return true;
   });
+  if (selectedOverviewYear !== null && !rows.some(r => r.year === selectedOverviewYear)) {
+    selectedOverviewYear = null;
+  }
   const totalRecs = rows.reduce((acc, r) => acc + r.record_count, 0);
   const needsCollapse = rows.length > YEARLY_INITIAL_ROWS;
   const tableWrap = document.getElementById('yearly-table-wrap');
   tableWrap.classList.toggle('collapsed-scroll', needsCollapse && !yearlyTableExpanded);
 
   document.getElementById('yearly-summary-badge').innerHTML =
-    `Showing <strong>${rows.length}</strong> years | Total Records: <strong>${totalRecs.toLocaleString('en-US')}</strong>`;
+    `Showing <strong>${rows.length}</strong> years &middot; Total Records: <strong class="mono">${totalRecs.toLocaleString('en-US')}</strong>`;
+  const resetYearBtn = document.getElementById('btn-reset-year');
+  if (resetYearBtn) resetYearBtn.disabled = (mode === 'all' && selectedOverviewYear === null);
 
   const expandWrap = document.getElementById('yearly-expand-wrap');
   const toggleBtn = document.getElementById('yearly-toggle-btn');
@@ -1309,84 +2662,208 @@ function renderYearlyTable() {
   }
 
   const tbody = document.getElementById('yearly-tbody');
-  tbody.innerHTML = rows.map(r => `
-    <tr>
-      <td><code>${r.year}</code></td>
-      <td class="num">${fmtNum(r.record_count)}</td>
-      <td class="num">${fmtNum(r.distinct_users)}</td>
+  tbody.innerHTML = rows.map(r => {
+    const isSel = selectedOverviewYear === r.year;
+    return `
+    <tr class="${isSel ? 'selected-row' : ''}" data-year="${r.year}" tabindex="0" aria-selected="${isSel}" style="cursor:pointer;" onclick="selectOverviewYear(${r.year})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOverviewYear(${r.year});}">
+      <td class="mono">${r.year}</td>
+      <td class="num">${fmtVal(r.record_count)}</td>
+      <td class="num">${fmtVal(r.distinct_users)}</td>
       <td>${r.included_in_scope
         ? '<span class="badge teal">Included</span>'
-        : '<span class="badge" style="background:rgba(148,163,184,0.12);color:#94A3B8;border-color:#334E73;">Excluded</span>'}</td>
-      <td class="notes-col" style="color:var(--muted)">${r.included_in_scope ? '' : r.notes}</td>
+        : '<span class="badge neutral">Excluded</span>'}</td>
+      <td class="notes-col" style="color:var(--text-muted)">${r.included_in_scope ? '' : escapeHtml(r.notes)}</td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
+  syncOverviewChartHighlight();
 }
 
+/* =========================================================
+   STEP 2: INTERACTIVE HIATUS THRESHOLD CHART (THEMED)
+   ========================================================= */
 let selectedHiatusIndex = 11;
+let hiatusFilterActive = true;
 
-function setHiatusIndex(idx) {
-  selectedHiatusIndex = parseInt(idx, 10);
+function setHiatusIndex(idx, restoreFocus = false) {
+  const parsed = parseInt(idx, 10);
+  if (parsed < 0) {
+    resetHiatusToAllEligible();
+    return;
+  }
+  selectedHiatusIndex = parsed;
+  hiatusFilterActive = true;
   const slider = document.getElementById('hiatus-slider');
   if (slider) slider.value = selectedHiatusIndex;
+  hideHiatusTooltip();
+  updateHiatusInspector(restoreFocus ? selectedHiatusIndex : null);
+}
+
+function resetHiatusToAllEligible() {
+  hiatusFilterActive = false;
+  const slider = document.getElementById('hiatus-slider');
+  if (slider) slider.value = -1;
+  hideHiatusTooltip();
   updateHiatusInspector();
 }
 
-function updateHiatusInspector() {
+function showHiatusTooltipForGroup(groupEl, idx) {
+  if (!DASHBOARD_DATA || (hiatusFilterActive && idx === selectedHiatusIndex)) {
+    hideHiatusTooltip();
+    return;
+  }
+  const item = DASHBOARD_DATA.hiatus_incidence[idx];
+  const tip = document.getElementById('hiatus-tooltip');
+  const wrap = document.getElementById('hiatus-svg-wrap');
+  const days = item.label.replace('>= ', '');
+  tip.innerHTML = `<strong>&ge; ${escapeHtml(days)}</strong> &middot; <span class="mono"><strong>${item.user_pct.toFixed(2)}%</strong> (${item.user_count.toLocaleString('en-US')} users)</span>`;
+  tip.classList.add('visible');
+
+  const wrapRect = wrap.getBoundingClientRect();
+  const barRect = groupEl.querySelector('rect').getBoundingClientRect();
+  const halfW = tip.offsetWidth / 2;
+  const centerX = barRect.left - wrapRect.left + barRect.width / 2;
+  const clampedX = Math.max(halfW + 4, Math.min(wrapRect.width - halfW - 4, centerX));
+  const desiredTop = barRect.top - wrapRect.top - 8;
+
+  if (desiredTop < tip.offsetHeight + 4) {
+    tip.style.transform = 'translate(-50%, 0)';
+    tip.style.top = `${barRect.top - wrapRect.top + 8}px`;
+  } else {
+    tip.style.transform = 'translate(-50%, -100%)';
+    tip.style.top = `${desiredTop}px`;
+  }
+  tip.style.left = `${clampedX}px`;
+}
+
+function showHiatusTooltip(evt, idx) {
+  showHiatusTooltipForGroup(evt.currentTarget, idx);
+}
+
+function hideHiatusTooltip() {
+  const tip = document.getElementById('hiatus-tooltip');
+  if (tip) tip.classList.remove('visible');
+}
+
+function syncHiatusLocalStats() {
+  if (!DASHBOARD_DATA) return;
+  const data = DASHBOARD_DATA.hiatus_incidence;
+  const item = data[selectedHiatusIndex];
+  if (!item) return;
+
+  const days = item.label.replace('>= ', '').replace('d', '');
+  const usrLbl = document.getElementById('local-users-label');
+  const usrVal = document.getElementById('local-users-value');
+  const usrSub = document.getElementById('local-users-sub');
+  const recLbl = document.getElementById('local-records-label');
+  const recVal = document.getElementById('local-records-value');
+  const recSub = document.getElementById('local-records-sub');
+
+  const resetBtn = document.getElementById('btn-reset-hiatus');
+  if (resetBtn) {
+    resetBtn.setAttribute('aria-pressed', String(!hiatusFilterActive));
+    resetBtn.textContent = hiatusFilterActive
+      ? 'Reset to all eligible (1,972)'
+      : 'Showing all eligible (1,972)';
+  }
+
+  if (!hiatusFilterActive) {
+    const eligRec = DASHBOARD_DATA.per_user_percentiles?.eligible_record_count ?? 138035235;
+    const eligPct = DASHBOARD_DATA.per_user_percentiles?.eligible_record_pct ?? 99.52;
+    if (usrLbl) usrLbl.textContent = 'Eligible Users (\u22651d)';
+    if (usrVal) usrVal.textContent = '1,972';
+    if (usrSub) usrSub.textContent = '100.00% of 1,972 eligible';
+    if (recLbl) recLbl.textContent = 'Records (eligible cohort)';
+    if (recVal) recVal.textContent = Number(eligRec).toLocaleString('en-US');
+    if (recSub) recSub.textContent = `${Number(eligPct).toFixed(2)}% of 138.70M scoped`;
+    return;
+  }
+
+  if (usrLbl) usrLbl.textContent = `Users (\u2265${days}d cohort)`;
+  if (usrVal) usrVal.textContent = Number(item.user_count).toLocaleString('en-US');
+  if (usrSub) usrSub.textContent = `${item.user_pct.toFixed(2)}% of 1,972 eligible`;
+  if (recLbl) recLbl.textContent = `Records (\u2265${days}d cohort)`;
+  if (recVal) recVal.textContent = item.record_count !== undefined ? Number(item.record_count).toLocaleString('en-US') : '—';
+  if (recSub) recSub.textContent = item.record_pct !== undefined ? `${Number(item.record_pct).toFixed(2)}% of 138.70M scoped` : '';
+}
+
+function updateHiatusInspector(focusIdx = null) {
   if (!DASHBOARD_DATA) return;
   const data = DASHBOARD_DATA.hiatus_incidence;
   const idx = selectedHiatusIndex;
   const item = data[idx];
   const days = item.label.replace('>= ', '').replace('d', '');
 
-  document.getElementById('hiatus-compact-readout').innerHTML =
-    `\u2265 ${days} days &middot; <span style="color:var(--cyan);font-weight:700;">${item.user_pct.toFixed(2)}%</span> <span style="color:var(--muted);font-weight:400;">(<strong style="color:var(--teal);">${item.user_count.toLocaleString('en-US')}</strong> of 1,972 users)</span>`;
+  syncHiatusLocalStats();
+
+  document.getElementById('hiatus-compact-readout').innerHTML = hiatusFilterActive
+    ? `\u2265 ${days} days &middot; <span style="color:var(--accent-primary);font-weight:700;">${item.user_pct.toFixed(2)}%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong style="color:var(--accent-emerald);">${item.user_count.toLocaleString('en-US')}</strong> of 1,972 users)</span>`
+    : `\u2265 1 day (all eligible) &middot; <span style="color:var(--accent-emerald);font-weight:700;">100.00%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong>1,972</strong> of 1,972 users)</span>`;
 
   const svg = document.getElementById('hiatus-interactive-svg');
-  const padL = 36;
+  const svgW = 680;
+  const svgH = 230;
+  const padL = 38;
   const padR = 10;
   const padT = 26;
-  const padB = 26;
-  const plotW = 980 - padL - padR;
-  const plotH = 184 - padT - padB;
+  const padB = 30;
+  const plotW = svgW - padL - padR;
+  const plotH = svgH - padT - padB;
   const maxPct = 80;
+
+  const gridStroke = cssVar('--svg-grid');
+  const axisStroke = cssVar('--svg-axis');
+  const mutedText = cssVar('--text-muted');
+  const primaryText = cssVar('--text-primary');
+  const barFill = cssVar('--hiatus-bar-fill');
+  const barStroke = cssVar('--hiatus-bar-stroke');
+  const selFill = cssVar('--hiatus-bar-sel-fill');
+  const selStroke = cssVar('--hiatus-bar-sel-stroke');
+  const selText = cssVar('--hiatus-bar-sel-text');
 
   let out = '';
   [0, 20, 40, 50, 60, 80].forEach(pct => {
     const y = padT + plotH * (1 - pct / maxPct);
     const dash = pct === 50 ? ' stroke-dasharray="4,4"' : '';
-    const stroke = pct === 50 ? '#334155' : '#1E293B';
-    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${980 - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"${dash}/>`;
-    out += `<text x="${padL - 10}" y="${(y + 3).toFixed(1)}" fill="#C8D6E8" font-size="9" text-anchor="end">${pct}%</text>`;
+    const stroke = pct === 50 ? axisStroke : gridStroke;
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"${dash}/>`;
+    out += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" fill="${mutedText}" font-size="10.5" text-anchor="end">${pct}%</text>`;
   });
 
   const step = plotW / data.length;
-  const barW = Math.min(32, step * 0.44);
+  const barW = Math.min(28, step * 0.54);
 
   data.forEach((h, i) => {
-    const isSel = i === idx;
+    const isSel = hiatusFilterActive && (i === idx);
     const cx = padL + step * (i + 0.5);
     const bx = cx - barW / 2;
     const bh = Math.max(4, plotH * (h.user_pct / maxPct));
     const by = padT + plotH - bh;
-    const fill = isSel ? '#29B6F6' : 'rgba(41, 182, 246, 0.22)';
-    const stroke = isSel ? '#E0F2FE' : 'rgba(41, 182, 246, 0.55)';
+    const fill = isSel ? selFill : barFill;
+    const stroke = isSel ? selStroke : barStroke;
     const sw = isSel ? '2' : '1.2';
-    const xLblColor = isSel ? '#F4F6F9' : '#C8D6E8';
+    const xLblColor = isSel ? primaryText : mutedText;
     const xLblWeight = isSel ? '700' : '500';
-    const dShort = h.label.replace('>= ', '\u2265 ');
+    const dShort = h.label.replace('>= ', '');
 
-    out += `<g class="hiatus-bar-group" tabindex="0" role="button" aria-label="Threshold ${h.label}: ${h.user_pct.toFixed(2)} percent, ${h.user_count} users" onclick="setHiatusIndex(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setHiatusIndex(${i});}">`;
+    out += `<g class="hiatus-bar-group" data-idx="${i}" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="Threshold ${h.label}: ${h.user_pct.toFixed(2)} percent, ${h.user_count} of 1,972 users" onclick="setHiatusIndex(${i}, false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setHiatusIndex(${i}, true);}" onmouseenter="showHiatusTooltip(event, ${i})" onmouseleave="hideHiatusTooltip()" onfocus="showHiatusTooltipForGroup(this, ${i})" onblur="hideHiatusTooltip()">`;
     out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
     if (isSel) {
-      out += `<text x="${cx.toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="#29B6F6" font-size="10" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="${selText}" font-size="11" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
     }
-    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 18).toFixed(1)}" fill="${xLblColor}" font-size="9" font-weight="${xLblWeight}" text-anchor="middle">${dShort}</text>`;
+    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 19).toFixed(1)}" fill="${xLblColor}" font-size="10" font-weight="${xLblWeight}" text-anchor="middle">${dShort}</text>`;
     out += `</g>`;
   });
 
   svg.innerHTML = out;
+  if (focusIdx !== null) {
+    svg.querySelector(`.hiatus-bar-group[data-idx="${focusIdx}"]`)?.focus();
+  }
 }
 
+/* =========================================================
+   STEP 3: TOP-10 TRANSPOSED TABLE & PROFILE EXPLORER
+   ========================================================= */
 function renderTransposedTop10() {
   if (!DASHBOARD_DATA) return;
   const top10 = DASHBOARD_DATA.step3_profiles.profiles.slice(0, 10);
@@ -1399,48 +2876,87 @@ function renderTransposedTop10() {
     { key: 'previous_gap_1', label: 'Previous Gap 1 (days)' },
     { key: 'previous_gap_2', label: 'Previous Gap 2 (days)' },
     { key: 'previous_gap_3', label: 'Previous Gap 3 (days)' },
-    { key: 'active_days_per_month_1', label: 'Active Days — Month 1' },
-    { key: 'active_days_per_month_2', label: 'Active Days — Month 2' },
-    { key: 'active_days_per_month_3', label: 'Active Days — Month 3' }
+    { key: 'active_days_per_month_1', label: 'Active Days — Window 1' },
+    { key: 'active_days_per_month_2', label: 'Active Days — Window 2' },
+    { key: 'active_days_per_month_3', label: 'Active Days — Window 3' }
   ];
-  let html = '<table><thead><tr><th>User</th>' +
-    top10.map(u => `<th class="num">${u.user_name}</th>`).join('') +
+  let fixedHtml = '<div class="sample-fixed-col"><table><thead><tr><th scope="col">Metric</th></tr></thead><tbody>';
+  let scrollHtml = '<div class="sample-scroll-cols"><table><thead><tr>' +
+    top10.map(u => {
+      const isColSel = u.user_name === selectedProfileUser;
+      const colCls = isColSel ? ' class="num col-highlight"' : ' class="num"';
+      const safeUser = u.user_name.replace(/'/g, "\\'");
+      return `<th scope="col" data-top10-user="${escapeHtml(u.user_name)}"${colCls} style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)">${escapeHtml(u.user_name)}</th>`;
+    }).join('') +
     '</tr></thead><tbody>';
 
   for (const f of fields) {
     const rowCls = f.highlight ? ' class="row-highlight"' : '';
-    html += `<tr${rowCls}><td>${f.label}</td>` +
+    fixedHtml += `<tr${rowCls}><th scope="row" style="font-weight:${f.highlight ? '600' : '500'};border-bottom:1px solid var(--border-subtle);">${f.label}</th></tr>`;
+    scrollHtml += `<tr${rowCls}>` +
       top10.map(u => {
+        const isColSel = u.user_name === selectedProfileUser;
+        const colCls = isColSel ? ' class="num col-highlight"' : ' class="num"';
+        const safeUser = u.user_name.replace(/'/g, "\\'");
         const v = u[f.key];
-        if (v === null || v === undefined) return '<td class="num"><span class="null-val">NULL</span></td>';
-        if (typeof v === 'number') return `<td class="num">${v.toLocaleString('en-US')}</td>`;
-        return `<td class="num">${String(v).replace(/-/g, '\u2011')}</td>`;
+        const cellContent = (v === null || v === undefined)
+          ? '<span class="null-val">&mdash;</span>'
+          : (typeof v === 'number' ? v.toLocaleString('en-US') : escapeHtml(String(v).replace(/-/g, '\u2011')));
+        return `<td data-top10-user="${escapeHtml(u.user_name)}"${colCls} style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)">${cellContent}</td>`;
       }).join('') + '</tr>';
   }
-  html += '</tbody></table>';
-  document.getElementById('transposed-top10-wrap').innerHTML = html;
+  fixedHtml += '</tbody></table></div>';
+  scrollHtml += '</tbody></table></div>';
+  document.getElementById('transposed-top10-wrap').innerHTML = fixedHtml + scrollHtml;
 }
 
-function selectProfile(userName) {
+function fmtGapChip(v) {
+  return (v === null || v === undefined) ? '—' : `${Number(v).toLocaleString('en-US')}d`;
+}
+
+function fmtWinChip(v) {
+  return (v === null || v === undefined) ? '—' : Number(v).toLocaleString('en-US');
+}
+
+function selectProfile(userName, restoreFocus = false) {
   if (!DASHBOARD_DATA) return;
   const p = DASHBOARD_DATA.step3_profiles.profiles.find(x => x.user_name === userName);
   if (!p) return;
+  selectedProfileUser = p.user_name;
   document.getElementById('spot-segment').textContent = p.segment;
   document.getElementById('spot-user').textContent = `User: ${p.user_name}`;
   const items = [
     ['Active Lifespan', `${p.first_active_date} \u2192 ${p.last_active_date}`],
     ['Total Active Days', p.total_active_days.toLocaleString('en-US')],
-    ['Total Listen Events', p.total_listen_events.toLocaleString('en-US')],
-    ['Final Inactive Days', `${p.final_inactive_days.toLocaleString('en-US')} days`],
-    ['Recent Gaps (1 / 2 / 3)', `${p.previous_gap_1 ?? 'NULL'}d / ${p.previous_gap_2 ?? 'NULL'}d / ${p.previous_gap_3 ?? 'NULL'}d`],
-    ['Active Days/Mo (M1 / M2 / M3)', `${p.active_days_per_month_1 ?? 'NULL'} / ${p.active_days_per_month_2 ?? 'NULL'} / ${p.active_days_per_month_3 ?? 'NULL'}`]
+    ['Total Listening Events', p.total_listen_events.toLocaleString('en-US')],
+    ['Final Inactivity (to 31 Dec 2017)', `${p.final_inactive_days.toLocaleString('en-US')} days`],
+    ['Previous Gaps (1 / 2 / 3)', `${fmtGapChip(p.previous_gap_1)} / ${fmtGapChip(p.previous_gap_2)} / ${fmtGapChip(p.previous_gap_3)}`],
+    ['Active Days — Windows (1 / 2 / 3)', `${fmtWinChip(p.active_days_per_month_1)} / ${fmtWinChip(p.active_days_per_month_2)} / ${fmtWinChip(p.active_days_per_month_3)}`]
   ];
   document.getElementById('spot-grid').innerHTML = items.map(([l, v]) => `
     <div class="mini-stat">
       <div class="lbl">${l}</div>
-      <div class="val">${v}</div>
+      <div class="val">${escapeHtml(v)}</div>
     </div>
   `).join('');
+
+  document.querySelectorAll('#profiles-tbody tr[data-user]').forEach(tr => {
+    const active = tr.getAttribute('data-user') === selectedProfileUser;
+    tr.classList.toggle('selected-row', active);
+    tr.setAttribute('aria-selected', String(active));
+  });
+
+  document.querySelectorAll('#transposed-top10-wrap [data-top10-user]').forEach(cell => {
+    cell.classList.toggle('col-highlight', cell.getAttribute('data-top10-user') === selectedProfileUser);
+  });
+  const activeTop10Header = document.querySelector(`#transposed-top10-wrap thead th[data-top10-user="${CSS.escape(selectedProfileUser)}"]`);
+  if (activeTop10Header) {
+    activeTop10Header.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+
+  if (restoreFocus) {
+    document.querySelector(`#profiles-tbody tr[data-user="${CSS.escape(selectedProfileUser)}"]`)?.focus();
+  }
 }
 
 const PROFILES_INITIAL_ROWS = 8;
@@ -1455,11 +2971,15 @@ function renderProfilesTable() {
   if (!DASHBOARD_DATA) return;
   const seg = document.getElementById('segment-filter').value;
   const q = document.getElementById('user-search').value.trim().toLowerCase();
-  const rows = DASHBOARD_DATA.step3_profiles.profiles.filter(p => {
+  const allProfiles = DASHBOARD_DATA.step3_profiles.profiles;
+  const rows = allProfiles.filter(p => {
     if (seg !== 'all' && p.segment !== seg) return false;
     if (q && !p.user_name.toLowerCase().includes(q)) return false;
     return true;
   });
+
+  const countBadge = document.getElementById('profiles-count-badge');
+  if (countBadge) countBadge.textContent = `${rows.length} of ${allProfiles.length} sample shown`;
 
   const needsCollapse = rows.length > PROFILES_INITIAL_ROWS;
   const wrap = document.getElementById('profiles-table-wrap');
@@ -1477,32 +2997,56 @@ function renderProfilesTable() {
   }
 
   const tbody = document.getElementById('profiles-tbody');
-  tbody.innerHTML = rows.map(p => `
-    <tr tabindex="0" role="button" style="cursor:pointer;" onclick="selectProfile('${p.user_name.replace(/'/g, "\\'")}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProfile('${p.user_name.replace(/'/g, "\\'")}');}">
-      <td><code>${p.user_name}</code></td>
-      <td><code>${p.first_active_date.replace(/-/g, '\u2011')}</code></td>
-      <td><code>${p.last_active_date.replace(/-/g, '\u2011')}</code></td>
-      <td class="num">${fmtNum(p.total_active_days)}</td>
-      <td class="num">${fmtNum(p.total_listen_events)}</td>
-      <td class="num">${fmtNum(p.final_inactive_days)}</td>
-      <td class="num">${fmtNum(p.previous_gap_1)}</td>
-      <td class="num">${fmtNum(p.previous_gap_2)}</td>
-      <td class="num">${fmtNum(p.previous_gap_3)}</td>
-      <td class="num">${fmtNum(p.active_days_per_month_1)}</td>
-      <td class="num">${fmtNum(p.active_days_per_month_2)}</td>
-      <td class="num">${fmtNum(p.active_days_per_month_3)}</td>
-    </tr>
-  `).join('');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="color:var(--text-muted);text-align:center;padding:16px;">No sampled profiles match the current filter.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(p => {
+    const isSel = p.user_name === selectedProfileUser;
+    const safeUser = p.user_name.replace(/'/g, "\\'");
+    return `
+      <tr class="${isSel ? 'selected-row' : ''}" data-user="${escapeHtml(p.user_name)}" tabindex="0" aria-selected="${isSel}" style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProfile('${safeUser}', true);}">
+        <td class="user-cell">${escapeHtml(p.user_name)}</td>
+        <td class="mono">${escapeHtml(p.first_active_date.replace(/-/g, '\u2011'))}</td>
+        <td class="mono">${escapeHtml(p.last_active_date.replace(/-/g, '\u2011'))}</td>
+        <td class="num">${fmtVal(p.total_active_days)}</td>
+        <td class="num">${fmtVal(p.total_listen_events)}</td>
+        <td class="num">${fmtVal(p.final_inactive_days)}</td>
+        <td class="num">${fmtVal(p.previous_gap_1)}</td>
+        <td class="num">${fmtVal(p.previous_gap_2)}</td>
+        <td class="num">${fmtVal(p.previous_gap_3)}</td>
+        <td class="num">${fmtVal(p.active_days_per_month_1)}</td>
+        <td class="num">${fmtVal(p.active_days_per_month_2)}</td>
+        <td class="num">${fmtVal(p.active_days_per_month_3)}</td>
+      </tr>
+    `;
+  }).join('');
 }
 
 async function initDashboard() {
-  const res = await fetch('./dashboard_data.json');
-  DASHBOARD_DATA = await res.json();
-  renderYearlyTable();
-  updateHiatusInspector();
-  renderTransposedTop10();
-  renderProfilesTable();
-  selectProfile('Dtach');
+  initThemeToggle();
+  initTabsKeyboard();
+  hydrateThemedSvgs();
+  try {
+    const res = await fetch('./dashboard_data.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    DASHBOARD_DATA = await res.json();
+    renderStageKpis(activeTabId);
+    renderYearlyTable();
+    updateHiatusInspector();
+    renderTransposedTop10();
+    renderProfilesTable();
+    selectProfile('Dtach');
+  } catch (err) {
+    const main = document.getElementById('main-content');
+    if (main) {
+      const box = document.createElement('div');
+      box.className = 'callout amber';
+      box.innerHTML = `<strong>Could not load dashboard data:</strong> Unable to fetch <code>./dashboard_data.json</code> (${escapeHtml(err.message)}).`;
+      main.prepend(box);
+    }
+  }
 }
 
 initDashboard();
