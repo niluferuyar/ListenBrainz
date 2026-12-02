@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Activity, Breaks &amp; Returns · ListenBrainz</title>
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var qt = params.get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("lb_theme"); } catch (_) {}
+      var pref = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+      var theme = (qt === "light" || qt === "dark") ? qt : ((saved === "light" || saved === "dark") ? saved : pref);
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+  }
+
+  [data-theme="dark"] {
+    --bg-canvas: #050814;
+    --bg-surface: #090e1a;
+    --bg-elevated: #0d1526;
+    --bg-inset: #060912;
+    --bg-hover: rgba(148, 163, 184, 0.08);
+    --bg-glass: rgba(5, 8, 20, 0.92);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.3);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #ff6b35;
+    --accent-primary-soft: rgba(255, 107, 53, 0.14);
+    --accent-ui: #a5b4fc;
+    --accent-ui-on: #0b1020;
+    --svg-bg: #090e1a;
+    --svg-grid: rgba(148, 163, 184, 0.14);
+    --svg-axis: #334155;
+    --svg-series-blue: #38bdf8;
+    --svg-series-emerald: #10b981;
+    --svg-series-emerald-bright: #34d399;
+    --svg-series-amber: #f59e0b;
+    --svg-series-excluded: #475569;
+    --hiatus-bar-fill: rgba(56, 189, 248, 0.22);
+    --hiatus-bar-stroke: #38bdf8;
+    --hiatus-bar-sel-fill: rgba(255, 107, 53, 0.24);
+    --hiatus-bar-sel-stroke: #ff6b35;
+    --hiatus-bar-sel-text: #ff6b35;
+    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --modal-backdrop: rgba(5, 8, 20, 0.84);
+  }
+
+  [data-theme="light"] {
+    --bg-canvas: #f3f6fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-inset: #eef2f7;
+    --bg-hover: rgba(15, 23, 42, 0.04);
+    --bg-glass: rgba(255, 255, 255, 0.94);
+    --border-subtle: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.2);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-primary: #ea580c;
+    --accent-primary-soft: rgba(234, 88, 12, 0.1);
+    --accent-ui: #4f46e5;
+    --accent-ui-on: #ffffff;
+    --svg-bg: #ffffff;
+    --svg-grid: rgba(15, 23, 42, 0.08);
+    --svg-axis: #cbd5e1;
+    --svg-series-blue: #0284c7;
+    --svg-series-emerald: #059669;
+    --svg-series-emerald-bright: #047857;
+    --svg-series-amber: #b45309;
+    --svg-series-excluded: #94a3b8;
+    --hiatus-bar-fill: rgba(2, 132, 199, 0.20);
+    --hiatus-bar-stroke: #0284c7;
+    --hiatus-bar-sel-fill: rgba(234, 88, 12, 0.20);
+    --hiatus-bar-sel-stroke: #ea580c;
+    --hiatus-bar-sel-text: #c2410c;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+    --modal-backdrop: rgba(15, 23, 42, 0.56);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { min-height: 100vh; padding-bottom: 48px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent-ui); outline-offset: 2px; }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--accent-ui);
+    color: var(--accent-ui-on);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    z-index: 200;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Compact Sticky Top Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .top-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-title-group h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .header-utils {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, transparent);
+    background: transparent;
+    color: var(--accent-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-link-btn:hover {
+    background: var(--accent-primary-soft);
+    border-color: var(--accent-primary);
+  }
+  .header-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border-strong);
+  }
+  .icon-btn-bare {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .icon-btn-bare:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+  }
+
+  /* Main Container */
+  .dash-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Concise Finding Strip */
+  .finding-lead {
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3.5px solid var(--accent-ui);
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* 4-Column Compact Summary Strip (Fixed, Left-Aligned) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .kpi-card {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-strong) 72%, transparent) 0 4.5px,
+      transparent 4.5px 9px
+    );
+    background-size: 1px 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+  .kpi-card:last-child { background-image: none; }
+  .kpi-card.tone-primary {
+    background-color: color-mix(in srgb, var(--accent-primary) 5.5%, var(--bg-surface));
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-value.accent-primary { color: var(--accent-primary); }
+  .kpi-unit {
+    font-size: 0.88em;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* Main 2-Column Analytical Row */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 17.5px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    line-height: 1.28;
+  }
+  .guiding-question {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Always-Visible Enlarge Button (No Hover Required) */
+  .enlarge-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+  .enlarge-btn:hover {
+    border-color: var(--accent-ui);
+    color: var(--text-primary);
+  }
+
+  /* Primary Callout Metric Row Above Charts */
+  .chart-stat-banner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .stat-headline {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+  .stat-headline .big-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-headline .big-num.neutral { color: var(--text-primary); }
+  .stat-secondary {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-meta-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Controls & Segmented Switch */
+  .controls-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .seg-btn:hover { color: var(--text-primary); }
+  .seg-btn.active {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  }
+  .btn-subtle {
+    appearance: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .btn-subtle:hover { border-color: var(--accent-ui); color: var(--text-primary); }
+  .btn-subtle.clear-active {
+    border-color: var(--accent-ui);
+    color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 10%, transparent);
+    font-weight: 600;
+  }
+
+  /* Slider */
+  .slider-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .slider-head label { color: var(--text-secondary); font-weight: 500; }
+  .threshold-range {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    accent-color: var(--accent-primary);
+  }
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* SVG Containers & Tooltips */
+  .svg-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-card);
+    display: none;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+    z-index: 20;
+  }
+  .chart-tooltip.visible { display: block; }
+
+  .bar-interactive { cursor: pointer; outline: none; }
+  .bar-interactive rect.bar-rect,
+  .bar-interactive rect.dist-bar-rect { transition: fill 0.14s ease, stroke 0.14s ease, opacity 0.14s ease; }
+  .bar-interactive:focus-visible rect.bar-rect,
+  .bar-interactive:focus-visible rect.dist-bar-rect {
+    stroke: var(--accent-ui);
+    stroke-width: 2.2;
+  }
+  .final-dist-bar-group.is-user-bin .dist-bar-rect {
+    fill: color-mix(in srgb, var(--accent-ui) 22%, var(--svg-bg));
+    stroke: var(--accent-ui);
+    stroke-width: 2.1;
+  }
+  .final-dist-bar-group.is-user-bin .dist-x-lbl {
+    fill: var(--accent-ui);
+    font-weight: 700;
+  }
+  .final-dist-bar-group:hover .dist-bar-rect {
+    fill: var(--hiatus-bar-sel-fill);
+    stroke: var(--hiatus-bar-sel-stroke);
+    stroke-width: 2;
+  }
+  .final-dist-bar-group.is-user-bin:hover .dist-bar-rect {
+    fill: color-mix(in srgb, var(--accent-ui) 30%, var(--svg-bg));
+    stroke: var(--accent-ui);
+    stroke-width: 2.2;
+  }
+
+  .selected-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--accent-ui) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-ui) 38%, transparent);
+    color: var(--accent-ui);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .selected-user-pill .pill-clear {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0 0 2px;
+  }
+
+  /* Separate Percentile Summary Box Inside Cards */
+  .percentile-summary {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .percentile-summary-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2.5px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .stat-chip.amber {
+    color: var(--svg-series-amber);
+    border: 1px solid color-mix(in srgb, var(--svg-series-amber) 45%, transparent);
+  }
+  .stat-chip.emerald {
+    color: var(--svg-series-emerald-bright);
+    border: 1px solid color-mix(in srgb, var(--svg-series-emerald-bright) 42%, transparent);
+  }
+
+  /* Full-Width User Profile Explorer (Single Page Scrollbar) */
+  .explorer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .explorer-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .explorer-header h2 {
+    font-size: 18.5px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+  .explorer-header p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .control-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  .control-group select {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    padding: 6px 10px;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .quick-filter-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .quick-filter-btn {
+    appearance: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .quick-filter-btn:hover { border-color: var(--accent-ui); color: var(--text-primary); }
+  .quick-filter-btn.active {
+    background: color-mix(in srgb, var(--accent-ui) 14%, transparent);
+    border-color: var(--accent-ui);
+    color: var(--accent-ui);
+    font-weight: 600;
+  }
+  .count-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  td { color: var(--text-secondary); }
+  td.user-cell { color: var(--text-primary); font-weight: 600; }
+  th.num, td.num { text-align: right; font-family: var(--font-mono); }
+  tbody tr.profile-row { cursor: pointer; transition: background-color 0.12s ease; }
+  tbody tr.profile-row:hover { background: var(--bg-hover); }
+  tbody tr.profile-row.selected-row {
+    background: color-mix(in srgb, var(--accent-ui) 11%, transparent);
+  }
+  tbody tr.detail-row td {
+    background: var(--bg-inset);
+    padding: 12px 16px;
+    white-space: normal;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .detail-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .detail-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+  }
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .detail-item .d-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .detail-item .d-val {
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .null-val { color: var(--text-muted); }
+  .row-chevron {
+    display: inline-block;
+    width: 14px;
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+  .table-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .table-footnote {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* Expandable Data Coverage & Methodology Section */
+  details.methodology-drawer {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  details.methodology-drawer summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    transition: background-color 0.14s ease;
+  }
+  details.methodology-drawer summary::-webkit-details-marker { display: none; }
+  details.methodology-drawer summary:hover { background: var(--bg-hover); }
+  .drawer-summary-title {
+    font-size: 16.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .drawer-summary-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .drawer-toggle-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-ui);
+    border: 1px solid color-mix(in srgb, var(--accent-ui) 40%, transparent);
+    border-radius: var(--radius-pill);
+    padding: 4px 11px;
+    white-space: nowrap;
+  }
+  details.methodology-drawer[open] .drawer-toggle-pill::after { content: " ▴"; }
+  details.methodology-drawer:not([open]) .drawer-toggle-pill::after { content: " ▾"; }
+  .methodology-body {
+    padding: 4px 22px 22px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .method-card {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+  .method-card h3 {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+  }
+  .method-card code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--bg-surface);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+  .exclusion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .exclusion-chip {
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 4px 9px;
+  }
+  .github-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 13px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .github-links a {
+    color: var(--accent-ui);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .github-links a:hover { text-decoration: underline; }
+  .legend-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Chart Enlarge Modal */
+  .chart-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.16s ease, visibility 0.16s ease;
+  }
+  .chart-modal-backdrop.open { opacity: 1; visibility: visible; }
+  .chart-modal-dialog {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    width: min(980px, 95vw);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 18px 22px 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .chart-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .chart-modal-head h3 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .modal-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close-btn:hover { background: var(--accent-ui); color: var(--accent-ui-on); border-color: var(--accent-ui); }
+  .chart-modal-host svg { width: 100%; height: auto; display: block; }
+  .chart-modal-note { font-size: 13px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+
+  .page-footer {
+    max-width: 1280px;
+    margin: 24px auto 0;
+    padding: 14px 24px 0;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .page-footer a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
+  .page-footer a:hover { color: var(--accent-ui); text-decoration: underline; }
+
+  @media (max-width: 980px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-card:nth-child(2n) { background-image: none; }
+    .kpi-card:nth-child(n+3) { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
+    .grid-2, .method-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-card { background-image: none; }
+    .kpi-card + .kpi-card { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
+    .top-header-inner, .dash-shell, .page-footer { padding-left: 14px; padding-right: 14px; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="brand-bar">
+      <img src="./listenbrainz_logo.png" alt="ListenBrainz" class="brand-logo">
+      <div class="brand-title-group">
+        <h1>Listening Activity, Breaks &amp; Returns</h1>
+        <div class="brand-sub">ListenBrainz &middot; 2006–2017 &middot; An investigation into the limits of measuring churn</div>
+      </div>
+    </div>
+    <nav class="header-utils" aria-label="Project navigation">
+      <a href="./index.html" class="nav-link-btn" title="Open the full narrative case study">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Full Case Study</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" class="icon-btn-bare" aria-label="GitHub repository" title="GitHub repository">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer" class="icon-btn-bare" aria-label="LinkedIn profile" title="LinkedIn profile">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <button type="button" class="icon-btn-bare" id="btn-theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme">
+        <span id="theme-toggle-icon"></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="dash-shell" id="main-content">
+  <!-- 1. CONCISE FINDING -->
+  <p class="finding-lead">
+    Recorded listening histories show gaps in activity and subsequent returns, but do not provide sufficient evidence to determine platform churn.
+  </p>
+
+  <!-- 2. COMPACT SUMMARY STRIP (FIXED, LEFT-ALIGNED) -->
+  <section class="kpi-strip" aria-label="Summary Metrics">
+    <div class="kpi-card">
+      <div class="kpi-label">Scoped Users</div>
+      <div class="kpi-value">2,039</div>
+      <div class="kpi-sub">2006–2017 observation window</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Median Inactivity Gap</div>
+      <div class="kpi-value">1<span class="kpi-unit"> day</span></div>
+      <div class="kpi-sub">Median of users&rsquo; median completed gaps &middot; 1,972 eligible users</div>
+    </div>
+    <div class="kpi-card tone-primary">
+      <div class="kpi-label">Completed Break &ge;365 Days</div>
+      <div class="kpi-value accent-primary">18.66%</div>
+      <div class="kpi-sub">368 of 1,972 eligible users</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Median Final Inactivity</div>
+      <div class="kpi-value">8<span class="kpi-unit"> days</span></div>
+      <div class="kpi-sub">2,039 users &middot; Cutoff: 31 Dec 2017</div>
+    </div>
+  </section>
+
+  <!-- 3. MAIN ANALYTICAL ROW -->
+  <section class="grid-2" aria-label="Main Analytical Charts">
+    <!-- LEFT: COMPLETED BREAKS & RETURNS -->
+    <article class="card chart-card">
+      <div class="card-top-row">
+        <div>
+          <h2 class="card-title">Completed Breaks &amp; Returns</h2>
+          <p class="guiding-question">How many users experienced a break this long and returned?</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="enlarge-btn" onclick="openModal('hiatus')" aria-label="Enlarge Completed Breaks and Returns chart">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9.5" y2="6.5"/><line x1="2" y1="14" x2="6.5" y2="9.5"/></svg>
+            <span>Enlarge</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-stat-banner" aria-live="polite">
+        <div class="stat-headline">
+          <span id="hiatus-threshold-badge" class="mono" style="font-weight:600;color:var(--text-primary);">&ge; 365 days</span>
+          <span id="hiatus-pct-display" class="big-num">18.66%</span>
+          <span id="hiatus-count-display" class="mono">(368 of 1,972 users)</span>
+        </div>
+        <div id="hiatus-records-secondary" class="stat-secondary">Secondary: 15,690,428 records (11.31% of scoped)</div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <label for="hiatus-slider">Minimum completed break threshold</label>
+          <button type="button" class="btn-subtle" id="btn-reset-hiatus" onclick="resetHiatusToAllEligible()">Reset to all eligible (&ge;1d)</button>
+        </div>
+        <input type="range" id="hiatus-slider" class="threshold-range" min="-1" max="12" step="1" value="11" aria-label="Minimum completed break duration threshold" oninput="setHiatusIndex(this.value)">
+        <div class="slider-ticks" aria-hidden="true">
+          <span>&ge; 1d (all eligible)</span>
+          <span>&ge; 395d</span>
+        </div>
+      </div>
+
+      <div class="svg-wrap" id="hiatus-svg-wrap">
+        <svg id="hiatus-interactive-svg" viewBox="0 0 640 232" role="img" aria-label="Percentage of 1,972 eligible users with at least one completed inactivity gap meeting or exceeding each threshold"></svg>
+        <div id="hiatus-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="chart-meta-note">
+        Denominator: <strong>1,972 users with at least one completed inactivity gap.</strong> Each bar counts the percentage of eligible users who had at least one completed break meeting or exceeding that duration (an observed incidence across eligible users, not a conditional return probability).
+      </p>
+
+      <div class="percentile-summary" aria-label="Longest completed gap percentiles">
+        <div class="percentile-summary-label">Separate Summary &middot; Users&rsquo; Longest Completed Break (1,972 eligible)</div>
+        <div class="chips-row">
+          <span class="stat-chip amber">P50: 60d</span>
+          <span class="stat-chip emerald">P75: 242d</span>
+          <span class="stat-chip amber">P90: 664.6d</span>
+          <span class="stat-chip emerald">P95: 1,103.2d</span>
+          <span class="stat-chip emerald">P99: 2,120.5d</span>
+          <span class="stat-chip emerald">Max: 3,507d</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- RIGHT: FINAL INACTIVITY AT CUTOFF -->
+    <article class="card chart-card">
+      <div class="card-top-row">
+        <div>
+          <h2 class="card-title">Final Inactivity at Cutoff</h2>
+          <p class="guiding-question">How long had users been without recorded activity at the cutoff?</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="enlarge-btn" onclick="openModal('final')" aria-label="Enlarge Final Inactivity at Cutoff chart">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9.5" y2="6.5"/><line x1="2" y1="14" x2="6.5" y2="9.5"/></svg>
+            <span>Enlarge</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chart-stat-banner">
+        <div class="stat-headline">
+          <span class="big-num neutral">90.3%</span>
+          <span>had a final inactivity period under 180 days.</span>
+        </div>
+        <div class="stat-secondary">All 2,039 scoped users &middot; Cutoff: 31 Dec 2017</div>
+      </div>
+
+      <div class="controls-inline">
+        <div class="seg-group" role="group" aria-label="Final inactivity chart view">
+          <button type="button" class="seg-btn active" id="btn-final-bars" aria-pressed="true" onclick="setFinalChartMode('bars')">90-Day Intervals</button>
+          <button type="button" class="seg-btn" id="btn-final-ecdf" aria-pressed="false" onclick="setFinalChartMode('ecdf')">Cumulative Distribution</button>
+        </div>
+        <span id="final-dist-selected-pill" class="selected-user-pill" hidden></span>
+      </div>
+
+      <div class="svg-wrap" id="final-dist-svg-wrap">
+        <svg id="final-dist-svg" viewBox="0 0 640 278" role="img" aria-label="Distribution of final inactivity periods across all 2,039 scoped users through 31 December 2017"></svg>
+        <div id="final-dist-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="chart-meta-note">
+        Right-censored at 31 Dec 2017: subsequent returns beyond the observation cutoff are unobserved, so open final gaps cannot separate temporary breaks from permanent departure.
+      </p>
+
+      <div class="percentile-summary" aria-label="Final inactivity percentiles">
+        <div class="percentile-summary-label">Final Inactivity Percentiles (All 2,039 scoped users)</div>
+        <div class="chips-row">
+          <span class="stat-chip amber">P50: 8d</span>
+          <span class="stat-chip emerald">P75: 123d</span>
+          <span class="stat-chip amber">P90: 171d</span>
+          <span class="stat-chip emerald">P95: 660d</span>
+          <span class="stat-chip emerald">P99: 2,285.5d</span>
+          <span class="stat-chip emerald">Max: 3,657d</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. FULL-WIDTH USER PROFILE EXPLORER -->
+  <section class="explorer-section" aria-label="Explore Selected User Profiles">
+    <div class="explorer-header">
+      <h2>Explore Selected User Profiles</h2>
+      <p>
+        These <strong>50 selected profiles</strong> illustrate different recorded listening patterns and are not a statistically representative sample of all <strong>2,039 scoped users</strong>. Select any row to inspect prior gaps and 30-day activity windows, and to highlight that user&rsquo;s interval in the Final Inactivity chart above.
+      </p>
+    </div>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="segment-filter">User Group:</label>
+        <select id="segment-filter" onchange="renderProfilesTable()">
+          <option value="all">All 50 Selected Profiles</option>
+          <option value="top10_longest_final_inactivity">Top 10 Longest Final Inactivity (2,829–3,657d)</option>
+          <option value="long_tenure_contrasting_patterns">Long-Tenure Contrasting Activity &amp; Volume (8–12y span)</option>
+          <option value="high_volume_long_breaks">High-Volume Users with Multi-Year Breaks (8–12y span)</option>
+          <option value="bulk_upload_or_extreme_burst">Extreme Daily Record Counts (30K–45K events/day)</option>
+          <option value="sporadic_or_extended_inactivity">Extended Inactivity (372–2,797d)</option>
+          <option value="intermediate_final_inactivity">Intermediate Final Inactivity (71–179d)</option>
+          <option value="recent_active_moderate_frequency">Recent Activity (2–27d Final Gap)</option>
+          <option value="recent_active_high_frequency">Active on Cutoff (0d — 31 Dec 2017)</option>
+        </select>
+        <div class="quick-filter-group" role="group" aria-label="Quick profile filters">
+          <button type="button" class="quick-filter-btn" data-segment="long_tenure_contrasting_patterns" aria-pressed="false" onclick="toggleProfileQuickFilter('long_tenure_contrasting_patterns')">Long-Tenure Contrast</button>
+          <button type="button" class="quick-filter-btn" data-segment="high_volume_long_breaks" aria-pressed="false" onclick="toggleProfileQuickFilter('high_volume_long_breaks')">Multi-Year Breaks</button>
+          <button type="button" class="quick-filter-btn" data-segment="bulk_upload_or_extreme_burst" aria-pressed="false" onclick="toggleProfileQuickFilter('bulk_upload_or_extreme_burst')">Extreme Daily Record Counts</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <button type="button" class="btn-subtle clear-active" id="btn-clear-selection" onclick="clearSelectedProfile()" hidden>Clear selection</button>
+        <span class="count-badge" id="profiles-count-badge">50 of 50 sample shown</span>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="profiles-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>First &rarr; Last Active</th>
+            <th class="num">Active Days</th>
+            <th class="num">Listening Events</th>
+            <th class="num">Events / Active Day</th>
+            <th class="num">Final Gap</th>
+          </tr>
+        </thead>
+        <tbody id="profiles-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-footer-row">
+      <p class="table-footnote">
+        Click or press Enter on any row to expand prior gaps and 30-day activity windows. Orange marks &ge;500 events/active day; em dash (&mdash;) denotes unavailable history, distinct from 0.
+      </p>
+      <button type="button" class="btn-subtle" id="profiles-toggle-btn" onclick="toggleProfilesTable()">Show all 50 profiles</button>
+    </div>
+  </section>
+
+  <!-- 5. EXPANDABLE DATA COVERAGE & METHODOLOGY -->
+  <details class="methodology-drawer" id="methodology-drawer">
+    <summary>
+      <div>
+        <div class="drawer-summary-title">Data Coverage &amp; Methodology</div>
+        <div class="drawer-summary-sub">Annual listening volume &amp; users (1970–2018), included/excluded years, SQL metric definitions &amp; repository links</div>
+      </div>
+      <span class="drawer-toggle-pill">Expand</span>
+    </summary>
+    <div class="methodology-body">
+      <div class="controls-inline" style="margin-top:12px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="seg-group" role="group" aria-label="Coverage metric">
+            <button type="button" class="seg-btn active" id="ov-metric-records" aria-pressed="true" onclick="setOverviewMetric('records')">Annual Listening Volume</button>
+            <button type="button" class="seg-btn" id="ov-metric-users" aria-pressed="false" onclick="setOverviewMetric('users')">Annual Distinct Users</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Coverage scope filter">
+            <button type="button" class="seg-btn active" data-ov-scope="all" aria-pressed="true" onclick="setOverviewScope('all')">All Years (18)</button>
+            <button type="button" class="seg-btn" data-ov-scope="scoped" aria-pressed="false" onclick="setOverviewScope('scoped')">Included (2006–2017)</button>
+            <button type="button" class="seg-btn" data-ov-scope="excluded" aria-pressed="false" onclick="setOverviewScope('excluded')">Excluded (6)</button>
+          </div>
+        </div>
+        <button type="button" class="enlarge-btn" onclick="openModal('overview')" aria-label="Enlarge annual coverage chart">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9.5" y2="6.5"/><line x1="2" y1="14" x2="6.5" y2="9.5"/></svg>
+          <span>Enlarge</span>
+        </button>
+      </div>
+
+      <div class="svg-wrap" id="overview-svg-wrap">
+        <svg id="overview-svg" viewBox="0 0 1160 226" role="img" aria-label="Annual ListenBrainz listening volume and distinct users from 1970 to 2018"></svg>
+        <div id="overview-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-dot" id="ov-legend-included" style="background:var(--svg-series-blue);"></span>Included in scope (2006–2017: 12 complete years &middot; 138,695,873 records, 94.41% of 146,914,257)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--svg-series-excluded);"></span>Excluded (6 years)</span>
+      </div>
+
+      <div class="exclusion-list" id="exclusion-notes-list" aria-label="Excluded years and reasons"></div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Completed Inactivity Gaps</h3>
+          Measured as full calendar days with no recorded listening between consecutive active dates: <code>DATE_DIFF(next_active_date, active_date, DAY) - 1</code>, requiring at least 1 full inactive day followed by a return (<code>N = 1,972</code> eligible users).
+        </div>
+        <div class="method-card">
+          <h3>Final Inactivity Period</h3>
+          Measured as the calendar-day difference from each user&rsquo;s last recorded active date to the fixed observation cutoff: <code>DATE_DIFF('2017-12-31', MAX(active_date), DAY)</code> across all <code>2,039</code> scoped users. A value of <code>0</code> means active on 31 Dec 2017.
+        </div>
+        <div class="method-card">
+          <h3>30-Day Activity Windows (P1–P3)</h3>
+          Active days in three consecutive 30-day windows ending on each user&rsquo;s last active date <code>L</code>: <code>P1</code> (<code>L&minus;29</code> to <code>L</code>), <code>P2</code> (<code>L&minus;59</code> to <code>L&minus;30</code>), and <code>P3</code> (<code>L&minus;89</code> to <code>L&minus;60</code>). Shown only when observed span covers the window; <code>&mdash;</code> indicates unavailable history, distinct from <code>0</code>.
+        </div>
+      </div>
+
+      <div class="github-links" aria-label="SQL and methodology links on GitHub">
+        <a href="https://github.com/niluferuyar/ListenBrainz#readme" target="_blank" rel="noopener noreferrer">Methodology &amp; README &#8599;</a>
+        <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/01_yearly_record_counts.sql" target="_blank" rel="noopener noreferrer">SQL 01 · Yearly Coverage &#8599;</a>
+        <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/02_inactivity_gap_summary_stats.sql" target="_blank" rel="noopener noreferrer">SQL 02 · Completed Gaps &#8599;</a>
+        <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/04_step3_final_inactivity_analysis.sql" target="_blank" rel="noopener noreferrer">SQL 04 · Final Inactivity &amp; Profiles &#8599;</a>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer class="page-footer">
+  <span>ListenBrainz public listening archive (1970–2018) &middot; Scoped window: 2006–2017 &middot; Cutoff: 31 Dec 2017</span>
+  <span><a href="./index.html">Full Case Study</a> &middot; <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a> &middot; <a href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></span>
+</footer>
+
+<!-- ENLARGE CHART MODAL -->
+<div id="chart-modal" class="chart-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title" onclick="if(event.target===this) closeModal()">
+  <div class="chart-modal-dialog">
+    <div class="chart-modal-head">
+      <h3 id="chart-modal-title">Chart</h3>
+      <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Close enlarged chart" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="chart-modal-host" id="chart-modal-host"></div>
+    <p class="chart-modal-note" id="chart-modal-note"></p>
+  </div>
+</div>
+
+<script>
+let DASHBOARD_DATA = null;
+let overviewMetric = 'records';
+let overviewScope = 'all';
+let selectedHiatusIndex = 11;
+let hiatusFilterActive = true;
+let finalChartMode = 'bars';
+let FINAL_DIST_BINS = [];
+let selectedProfileUser = null; // Starts with no user selected or interval highlighted
+let profilesExpanded = false;
+let lastFocusedEl = null;
+
+const SEGMENT_LABELS = {
+  top10_longest_final_inactivity: 'Top 10 Longest Final Inactivity',
+  long_tenure_contrasting_patterns: 'Long-Tenure Contrasting Activity & Volume',
+  high_volume_long_breaks: 'High-Volume Users with Multi-Year Breaks',
+  bulk_upload_or_extreme_burst: 'Extreme Daily Record Counts',
+  sporadic_or_extended_inactivity: 'Extended Inactivity',
+  intermediate_final_inactivity: 'Intermediate Final Inactivity',
+  recent_active_moderate_frequency: 'Recent Activity (2–27d Final Gap)',
+  recent_active_high_frequency: 'Active on Cutoff (0d — 31 Dec 2017)'
+};
+
+function escapeHtml(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function fmtVal(v) {
+  if (v === null || v === undefined) return '<span class="null-val">&mdash;</span>';
+  return Number(v).toLocaleString('en-US');
+}
+
+/* THEME */
+function getTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+function syncThemeIcon(theme) {
+  const icon = document.getElementById('theme-toggle-icon');
+  const btn = document.getElementById('btn-theme-toggle');
+  const nextIsLight = theme === 'dark';
+  if (btn) {
+    const lbl = nextIsLight ? 'Switch to light theme' : 'Switch to dark theme';
+    btn.setAttribute('aria-label', lbl);
+    btn.setAttribute('title', lbl);
+  }
+  if (icon) {
+    icon.innerHTML = nextIsLight
+      ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  }
+}
+function setTheme(theme) {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('lb_theme', next); } catch (_) {}
+  syncThemeIcon(next);
+  if (DASHBOARD_DATA) {
+    renderHiatusChart();
+    renderFinalChart();
+    renderOverviewChart();
+  }
+}
+
+/* LEFT CHART: COMPLETED BREAKS & RETURNS */
+function setHiatusIndex(idx) {
+  const parsed = parseInt(idx, 10);
+  if (parsed < 0) { resetHiatusToAllEligible(); return; }
+  selectedHiatusIndex = parsed;
+  hiatusFilterActive = true;
+  document.getElementById('hiatus-slider').value = selectedHiatusIndex;
+  hideHiatusTooltip();
+  renderHiatusChart();
+}
+function resetHiatusToAllEligible() {
+  hiatusFilterActive = false;
+  document.getElementById('hiatus-slider').value = -1;
+  hideHiatusTooltip();
+  renderHiatusChart();
+}
+function showHiatusTooltip(groupEl, idx) {
+  if (!DASHBOARD_DATA || (hiatusFilterActive && idx === selectedHiatusIndex)) { hideHiatusTooltip(); return; }
+  const item = DASHBOARD_DATA.hiatus_incidence[idx];
+  const tip = document.getElementById('hiatus-tooltip');
+  const wrap = document.getElementById('hiatus-svg-wrap');
+  tip.innerHTML = `<strong>&ge; ${escapeHtml(item.label.replace('>= ', ''))}</strong> &middot; <span class="mono"><strong>${item.user_pct.toFixed(2)}%</strong> (${item.user_count.toLocaleString('en-US')} of 1,972)</span>`;
+  tip.classList.add('visible');
+  const wrapRect = wrap.getBoundingClientRect();
+  const barRect = groupEl.querySelector('.bar-rect').getBoundingClientRect();
+  const halfW = tip.offsetWidth / 2;
+  const cx = Math.max(halfW + 6, Math.min(wrapRect.width - halfW - 6, barRect.left - wrapRect.left + barRect.width / 2));
+  const top = barRect.top - wrapRect.top - 8;
+  tip.style.transform = top < tip.offsetHeight + 4 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)';
+  tip.style.top = `${top < tip.offsetHeight + 4 ? barRect.top - wrapRect.top + 8 : top}px`;
+  tip.style.left = `${cx}px`;
+}
+function hideHiatusTooltip() {
+  document.getElementById('hiatus-tooltip')?.classList.remove('visible');
+}
+function renderHiatusChart() {
+  const svg = document.getElementById('hiatus-interactive-svg');
+  if (!svg || !DASHBOARD_DATA?.hiatus_incidence) return;
+  const data = DASHBOARD_DATA.hiatus_incidence;
+  const item = data[selectedHiatusIndex];
+  const days = item.label.replace('>= ', '').replace('d', '');
+
+  const threshEl = document.getElementById('hiatus-threshold-badge');
+  const pctEl = document.getElementById('hiatus-pct-display');
+  const cntEl = document.getElementById('hiatus-count-display');
+  const secEl = document.getElementById('hiatus-records-secondary');
+
+  if (!hiatusFilterActive) {
+    const eligRec = DASHBOARD_DATA.per_user_percentiles?.eligible_record_count ?? 138035235;
+    const eligPct = DASHBOARD_DATA.per_user_percentiles?.eligible_record_pct ?? 99.52;
+    threshEl.textContent = '\u2265 1 day (all eligible)';
+    pctEl.textContent = '100.00%';
+    pctEl.classList.add('neutral');
+    cntEl.textContent = '(1,972 of 1,972 users)';
+    secEl.textContent = `Secondary: ${Number(eligRec).toLocaleString('en-US')} records (${Number(eligPct).toFixed(2)}% of scoped)`;
+  } else {
+    threshEl.textContent = `\u2265 ${days} days`;
+    pctEl.textContent = `${item.user_pct.toFixed(2)}%`;
+    pctEl.classList.remove('neutral');
+    cntEl.textContent = `(${Number(item.user_count).toLocaleString('en-US')} of 1,972 users)`;
+    secEl.textContent = `Secondary: ${Number(item.record_count).toLocaleString('en-US')} records (${Number(item.record_pct).toFixed(2)}% of scoped)`;
+  }
+
+  const svgW = 640, svgH = 232, padL = 54, padR = 10, padT = 20, padB = 32;
+  const plotW = svgW - padL - padR, plotH = svgH - padT - padB, maxPct = 80;
+  const gridStroke = cssVar('--svg-grid'), axisStroke = cssVar('--svg-axis'), mutedText = cssVar('--text-muted'), primaryText = cssVar('--text-primary');
+  const barFill = cssVar('--hiatus-bar-fill'), barStroke = cssVar('--hiatus-bar-stroke');
+  const selFill = cssVar('--hiatus-bar-sel-fill'), selStroke = cssVar('--hiatus-bar-sel-stroke'), selText = cssVar('--hiatus-bar-sel-text');
+
+  let out = '';
+  const yMid = padT + plotH / 2;
+  out += `<text x="14" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="11.5" font-weight="600" text-anchor="middle" transform="rotate(-90 14 ${yMid.toFixed(1)})">% of Eligible Users</text>`;
+  [0, 20, 40, 50, 60, 80].forEach(pct => {
+    const y = padT + plotH * (1 - pct / maxPct);
+    const dash = pct === 50 ? ' stroke-dasharray="4,4"' : '';
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${pct === 50 ? axisStroke : gridStroke}" stroke-width="1"${dash}/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${mutedText}" font-size="11.5" text-anchor="end">${pct}%</text>`;
+  });
+
+  const step = plotW / data.length;
+  const barW = Math.min(26, step * 0.56);
+  data.forEach((h, i) => {
+    const isSel = hiatusFilterActive && i === selectedHiatusIndex;
+    const cx = padL + step * (i + 0.5);
+    const bx = cx - barW / 2;
+    const bh = Math.max(4, plotH * (h.user_pct / maxPct));
+    const by = padT + plotH - bh;
+    const dShort = h.label.replace('>= ', '\u2265');
+    out += `<g class="bar-interactive" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="Threshold ${h.label}: ${h.user_pct.toFixed(2)} percent, ${h.user_count} of 1,972 users" onclick="setHiatusIndex(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setHiatusIndex(${i});}" onmouseenter="showHiatusTooltip(this, ${i})" onmouseleave="hideHiatusTooltip()" onfocus="showHiatusTooltip(this, ${i})" onblur="hideHiatusTooltip()">`;
+    out += `<rect x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent"/>`;
+    out += `<rect class="bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${isSel ? selFill : barFill}" stroke="${isSel ? selStroke : barStroke}" stroke-width="${isSel ? '2.2' : '1.9'}"/>`;
+    if (isSel) {
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 7).toFixed(1)}" fill="${selText}" font-size="12" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
+    }
+    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 19).toFixed(1)}" fill="${isSel ? primaryText : mutedText}" font-size="10.5" font-weight="${isSel ? '700' : '500'}" text-anchor="middle">${dShort}</text>`;
+    out += `</g>`;
+  });
+  svg.innerHTML = out;
+}
+
+/* RIGHT CHART: FINAL INACTIVITY AT CUTOFF */
+function setFinalChartMode(mode) {
+  finalChartMode = mode;
+  const bBars = document.getElementById('btn-final-bars');
+  const bEcdf = document.getElementById('btn-final-ecdf');
+  bBars.classList.toggle('active', mode === 'bars');
+  bBars.setAttribute('aria-pressed', String(mode === 'bars'));
+  bEcdf.classList.toggle('active', mode === 'ecdf');
+  bEcdf.setAttribute('aria-pressed', String(mode === 'ecdf'));
+  hideFinalDistTooltip();
+  renderFinalChart();
+}
+function getGroupedFinalBins() {
+  const raw = DASHBOARD_DATA?.step3_profiles?.histogram_90d_bins || [];
+  const totalUsers = DASHBOARD_DATA?.step3_profiles?.summary_stats?.total_users || 2039;
+  const maxDays = DASHBOARD_DATA?.step3_profiles?.summary_stats?.max || 3657;
+  const grouped = [];
+  let tail = null;
+  raw.forEach(b => {
+    const count = Number(b.user_count || 0);
+    if (b.bin_start < 1080) {
+      grouped.push({
+        shortLabel: `${b.bin_start}\u2013${b.bin_end}`,
+        rangeLabel: `${b.bin_start.toLocaleString('en-US')}\u2013${b.bin_end.toLocaleString('en-US')} days`,
+        users: count,
+        pct: Number(b.user_pct || 0),
+        cum: Number(b.cumulative_pct || 0),
+        isTail: false
+      });
+    } else {
+      if (!tail) tail = { shortLabel: '1,080+', rangeLabel: `1,080+ days (up to ${maxDays.toLocaleString('en-US')}d)`, users: 0, pct: 0, cum: 100, isTail: true };
+      tail.users += count;
+    }
+  });
+  if (tail && tail.users > 0) {
+    tail.pct = (tail.users / totalUsers) * 100;
+    grouped.push(tail);
+  }
+  return grouped;
+}
+function getSelectedProfileRecord() {
+  if (!DASHBOARD_DATA?.step3_profiles?.profiles || !selectedProfileUser) return null;
+  return DASHBOARD_DATA.step3_profiles.profiles.find(x => x.user_name === selectedProfileUser) || null;
+}
+function showFinalDistTooltip(groupEl, idx) {
+  const b = FINAL_DIST_BINS[idx];
+  if (!b) return;
+  const tip = document.getElementById('final-dist-tooltip');
+  const wrap = document.getElementById('final-dist-svg-wrap');
+  tip.innerHTML = `<strong>${escapeHtml(b.rangeLabel)}</strong><br><span class="mono"><strong>${b.pct.toFixed(2)}%</strong> (${b.users.toLocaleString('en-US')} of 2,039) &middot; Cum: ${b.cum.toFixed(1)}%</span>`;
+  tip.classList.add('visible');
+  const wrapRect = wrap.getBoundingClientRect();
+  const barRect = groupEl.querySelector('.dist-bar-rect').getBoundingClientRect();
+  const halfW = tip.offsetWidth / 2;
+  const cx = Math.max(halfW + 6, Math.min(wrapRect.width - halfW - 6, barRect.left - wrapRect.left + barRect.width / 2));
+  const top = barRect.top - wrapRect.top - 8;
+  tip.style.transform = top < tip.offsetHeight + 4 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)';
+  tip.style.top = `${top < tip.offsetHeight + 4 ? barRect.top - wrapRect.top + 8 : top}px`;
+  tip.style.left = `${cx}px`;
+}
+function hideFinalDistTooltip() {
+  document.getElementById('final-dist-tooltip')?.classList.remove('visible');
+}
+function renderFinalChart() {
+  const svg = document.getElementById('final-dist-svg');
+  if (!svg || !DASHBOARD_DATA?.step3_profiles) return;
+
+  const selProfile = getSelectedProfileRecord();
+  const pill = document.getElementById('final-dist-selected-pill');
+  const clearBtn = document.getElementById('btn-clear-selection');
+  if (pill) {
+    if (selProfile) {
+      pill.innerHTML = `<span>User: ${escapeHtml(selProfile.user_name)} &middot; <span class="mono">${Number(selProfile.final_inactive_days).toLocaleString('en-US')}d</span></span><button type="button" class="pill-clear" aria-label="Clear selected user" onclick="clearSelectedProfile()">&times;</button>`;
+      pill.hidden = false;
+    } else {
+      pill.hidden = true;
+    }
+  }
+  if (clearBtn) clearBtn.hidden = !selProfile;
+
+  if (finalChartMode === 'ecdf') {
+    renderFinalEcdf(svg, selProfile);
+    return;
+  }
+
+  const bins = getGroupedFinalBins();
+  FINAL_DIST_BINS = bins;
+  const selBinIdx = selProfile
+    ? (selProfile.final_inactive_days >= 1080 ? bins.length - 1 : Math.min(Math.floor(Math.max(0, selProfile.final_inactive_days) / 90), bins.length - 1))
+    : -1;
+
+  const svgW = 640, svgH = 278, padL = 54, padR = 12, padT = 22, padB = 60;
+  const plotW = svgW - padL - padR, plotH = svgH - padT - padB, maxPct = 80;
+  const gridStroke = cssVar('--svg-grid'), axisStroke = cssVar('--svg-axis'), mutedText = cssVar('--text-muted'), primaryText = cssVar('--text-primary');
+  const accentUi = cssVar('--accent-ui'), barFill = cssVar('--hiatus-bar-fill'), barStroke = cssVar('--hiatus-bar-stroke');
+
+  let out = '';
+  const yMid = padT + plotH / 2;
+  out += `<text x="14" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="11.5" font-weight="600" text-anchor="middle" transform="rotate(-90 14 ${yMid.toFixed(1)})">% of Scoped Users</text>`;
+  [0, 20, 40, 60, 80].forEach(pct => {
+    const y = padT + plotH * (1 - pct / maxPct);
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${pct === 0 ? axisStroke : gridStroke}" stroke-width="1"/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${mutedText}" font-size="11.5" text-anchor="end">${pct}%</text>`;
+  });
+
+  const step = plotW / bins.length;
+  const barW = Math.min(30, step * 0.62);
+  bins.forEach((b, i) => {
+    const isUserBin = i === selBinIdx;
+    const cx = padL + step * (i + 0.5);
+    const bx = cx - barW / 2;
+    const bh = Math.max(isUserBin ? 6 : 4, plotH * (b.pct / maxPct));
+    const by = padT + plotH - bh;
+    const showVal = b.pct >= 2.5 || isUserBin;
+    out += `<g class="final-dist-bar-group bar-interactive${isUserBin ? ' is-user-bin' : ''}" tabindex="0" aria-label="${escapeHtml(b.rangeLabel)}: ${b.pct.toFixed(2)} percent, ${b.users} users" onmouseenter="showFinalDistTooltip(this, ${i})" onmouseleave="hideFinalDistTooltip()" onfocus="showFinalDistTooltip(this, ${i})" onblur="hideFinalDistTooltip()">`;
+    out += `<rect x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH + 4}" fill="transparent"/>`;
+    out += `<rect class="dist-bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${bh >= 10 ? '5.5' : '2.5'}" fill="${barFill}" stroke="${barStroke}" stroke-width="${bh >= 8 ? '1.8' : '1.3'}"/>`;
+    if (showVal) {
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 6).toFixed(1)}" fill="${isUserBin ? accentUi : primaryText}" font-size="11" font-weight="${isUserBin ? '700' : '600'}" text-anchor="middle">${b.pct.toFixed(1)}%</text>`;
+    }
+    out += `<text class="dist-x-lbl" x="${cx.toFixed(1)}" y="${(padT + plotH + 14).toFixed(1)}" fill="${mutedText}" font-size="10.5" font-weight="${b.isTail ? '600' : '500'}" text-anchor="end" transform="rotate(-34 ${cx.toFixed(1)} ${(padT + plotH + 14).toFixed(1)})">${escapeHtml(b.shortLabel)}</text>`;
+    out += `</g>`;
+  });
+  out += `<text x="${(padL + plotW / 2).toFixed(1)}" y="${(svgH - 6).toFixed(1)}" fill="${mutedText}" font-size="11.5" font-weight="500" text-anchor="middle">Final Inactivity Period (Days)</text>`;
+  svg.innerHTML = out;
+}
+function renderFinalEcdf(svg, selProfile) {
+  const s3 = DASHBOARD_DATA.step3_profiles.summary_stats;
+  const rawBins = DASHBOARD_DATA.step3_profiles.histogram_90d_bins || [];
+  const maxDay = Number(s3.max || 3657);
+  const svgW = 640, svgH = 278, padL = 56, padR = 18, padT = 30, padB = 42;
+  const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+  const mapX = d => padL + (Math.min(maxDay, Math.max(0, d)) / maxDay) * plotW;
+  const mapY = p => padT + plotH * (1 - Math.min(100, Math.max(0, p)) / 100);
+
+  const ptsMap = new Map();
+  const addPt = (d, p) => { const k = Number(d.toFixed(1)); if (!ptsMap.has(k) || p > ptsMap.get(k)) ptsMap.set(k, p); };
+  addPt(0, Number(s3.active_on_cutoff_0d_pct || 32.81));
+  addPt(Number(s3.p50), 50); addPt(Number(s3.p75), 75); addPt(Number(s3.p90), 90);
+  addPt(Number(s3.p95), 95); addPt(Number(s3.p99), 99); addPt(maxDay, 100);
+  rawBins.forEach(b => { if (b.bin_end > 0 && b.bin_end < maxDay) addPt(Number(b.bin_end), Number(b.cumulative_pct || 0)); });
+  const pts = []; let mx = 0;
+  Array.from(ptsMap.entries()).sort((a, b) => a[0] - b[0]).forEach(([d, p]) => { mx = Math.max(mx, p); pts.push([d, mx]); });
+
+  const bgColor = cssVar('--svg-bg'), gridStroke = cssVar('--svg-grid'), axisStroke = cssVar('--svg-axis'), mutedText = cssVar('--text-muted'), primaryText = cssVar('--text-primary');
+  const blueSeries = cssVar('--svg-series-blue'), emeraldSeries = cssVar('--svg-series-emerald'), emeraldBright = cssVar('--svg-series-emerald-bright'), amberSeries = cssVar('--svg-series-amber'), accentUi = cssVar('--accent-ui');
+
+  let out = `<defs><linearGradient id="dashEcdfGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${blueSeries}" stop-opacity="0.32"/><stop offset="100%" stop-color="${blueSeries}" stop-opacity="0.03"/></linearGradient></defs>`;
+  const yMid = padT + plotH / 2;
+  out += `<text x="14" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="11.5" font-weight="600" text-anchor="middle" transform="rotate(-90 14 ${yMid.toFixed(1)})">Cumulative % of Users</text>`;
+  [0, 25, 50, 75, 90, 95, 100].forEach(pct => {
+    const y = mapY(pct);
+    const em = pct >= 50;
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${pct === 0 || pct === 50 || pct === 75 || pct === 90 || pct === 100 ? axisStroke : gridStroke}" stroke-width="1"${pct === 0 ? '' : ' stroke-dasharray="4,4"'}/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${em ? emeraldBright : mutedText}" font-size="${pct >= 90 ? '10.5' : '11.5'}" font-weight="${em ? '700' : '400'}" text-anchor="end">${pct}%</text>`;
+  });
+  [0, 500, 1000, 1500, 2000, 2500, 3000, maxDay].forEach(d => {
+    const x = mapX(d);
+    out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="${gridStroke}" stroke-width="1"/>`;
+    out += `<text x="${x.toFixed(1)}" y="${(padT + plotH + 17).toFixed(1)}" fill="${mutedText}" font-size="11" text-anchor="middle">${d === 0 ? '0d' : d.toLocaleString('en-US') + 'd'}</text>`;
+  });
+  const poly = pts.map(([d, p]) => `${mapX(d).toFixed(1)},${mapY(p).toFixed(1)}`);
+  out += `<polygon points="${mapX(0).toFixed(1)},${mapY(0).toFixed(1)} ${poly.join(' ')} ${mapX(maxDay).toFixed(1)},${mapY(0).toFixed(1)}" fill="url(#dashEcdfGrad)"/>`;
+  out += `<polyline points="${poly.join(' ')}" fill="none" stroke="${blueSeries}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  if (selProfile) {
+    const ux = mapX(Number(selProfile.final_inactive_days));
+    out += `<line x1="${ux.toFixed(1)}" y1="${padT}" x2="${ux.toFixed(1)}" y2="${padT + plotH}" stroke="${accentUi}" stroke-width="2" stroke-dasharray="4,3"/>`;
+  }
+
+  const markers = [
+    { d: s3.p50, p: 50, l: `P50: ${s3.p50}d`, c: amberSeries, lx: mapX(s3.p50) + 10, ly: mapY(50) + 4, a: 'start' },
+    { d: s3.p75, p: 75, l: `P75: ${s3.p75}d`, c: emeraldBright, lx: mapX(s3.p75) + 10, ly: mapY(75) + 4, a: 'start' },
+    { d: s3.p90, p: 90, l: `P90: ${s3.p90}d`, c: amberSeries, lx: mapX(s3.p90) + 10, ly: mapY(90) + 12, a: 'start' },
+    { d: s3.p95, p: 95, l: `P95: ${s3.p95}d`, c: emeraldBright, lx: mapX(s3.p95) + 10, ly: mapY(95) + 15, a: 'start' },
+    { d: s3.p99, p: 99, l: `P99: ${Number(s3.p99).toLocaleString('en-US')}d`, c: emeraldBright, lx: mapX(s3.p99), ly: mapY(99) - 11, a: 'middle' },
+    { d: maxDay, p: 100, l: `Max: ${maxDay.toLocaleString('en-US')}d`, c: emeraldBright, lx: mapX(maxDay) - 4, ly: mapY(100) - 11, a: 'end' }
+  ];
+  markers.forEach(m => {
+    const cx = mapX(m.d), cy = mapY(m.p);
+    out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.3" fill="${emeraldSeries}" stroke="${bgColor}" stroke-width="1.8"/>`;
+    out += `<text x="${m.lx.toFixed(1)}" y="${m.ly.toFixed(1)}" text-anchor="${m.a}" fill="${m.c}" font-size="11" font-weight="650">${escapeHtml(m.l)}</text>`;
+  });
+  out += `<text x="${(padL + plotW / 2).toFixed(1)}" y="${(svgH - 6).toFixed(1)}" fill="${mutedText}" font-size="11.5" font-weight="500" text-anchor="middle">Final Inactivity Period (Days)</text>`;
+  svg.innerHTML = out;
+}
+
+/* USER PROFILE EXPLORER (EXPANDABLE INLINE DETAILS, SINGLE PAGE SCROLLBAR) */
+function toggleProfileQuickFilter(segValue) {
+  const sel = document.getElementById('segment-filter');
+  sel.value = sel.value === segValue ? 'all' : segValue;
+  renderProfilesTable();
+}
+function clearSelectedProfile() {
+  selectedProfileUser = null;
+  renderProfilesTable();
+}
+function selectProfile(userName, restoreFocus = false) {
+  selectedProfileUser = (selectedProfileUser === userName) ? null : userName;
+  renderProfilesTable();
+  if (restoreFocus && selectedProfileUser) {
+    document.querySelector(`#profiles-tbody tr.profile-row[data-user="${CSS.escape(selectedProfileUser)}"]`)?.focus();
+  }
+}
+function toggleProfilesTable() {
+  profilesExpanded = !profilesExpanded;
+  renderProfilesTable();
+}
+function renderProfilesTable() {
+  if (!DASHBOARD_DATA?.step3_profiles?.profiles) return;
+  const seg = document.getElementById('segment-filter').value;
+  document.querySelectorAll('.quick-filter-btn[data-segment]').forEach(btn => {
+    const active = btn.getAttribute('data-segment') === seg;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  const all = DASHBOARD_DATA.step3_profiles.profiles;
+  const filtered = all.filter(p => seg === 'all' ? true : p.segment === seg);
+  if (selectedProfileUser && !filtered.some(p => p.user_name === selectedProfileUser)) {
+    selectedProfileUser = null;
+  }
+  renderFinalChart();
+
+  document.getElementById('profiles-count-badge').textContent = `${filtered.length} of ${all.length} sample shown`;
+  const limit = 10;
+  const needsExpand = filtered.length > limit;
+  const visibleRows = (needsExpand && !profilesExpanded) ? filtered.slice(0, limit) : filtered;
+
+  const toggleBtn = document.getElementById('profiles-toggle-btn');
+  toggleBtn.style.display = needsExpand ? '' : 'none';
+  toggleBtn.textContent = profilesExpanded ? `Show first ${limit} profiles` : `Show all ${filtered.length} profiles`;
+
+  const fmtGap = v => {
+    if (v === null || v === undefined) return '<span class="null-val">&mdash;</span>';
+    const n = Number(v), s = n.toLocaleString('en-US');
+    return n >= 365 ? `<strong style="color:var(--text-primary);font-weight:600;">${s}d</strong>` : `${s}d`;
+  };
+  const fmtP = v => (v === null || v === undefined) ? '<span class="null-val">&mdash;</span>' : `${Number(v).toLocaleString('en-US')}d`;
+  const fmtRate = (ev, d) => {
+    if (!d || d <= 0) return '<span class="null-val">&mdash;</span>';
+    const r = Number(ev) / Number(d);
+    const s = r >= 100 ? Math.round(r).toLocaleString('en-US') : r.toFixed(1);
+    return r >= 500 ? `<strong style="color:var(--accent-primary);font-weight:600;">${s}</strong>` : s;
+  };
+
+  document.getElementById('profiles-tbody').innerHTML = visibleRows.map(p => {
+    const isSel = p.user_name === selectedProfileUser;
+    const safeU = p.user_name.replace(/'/g, "\\'");
+    const d1 = escapeHtml(p.first_active_date.replace(/-/g, '\u2011'));
+    const d2 = escapeHtml(p.last_active_date.replace(/-/g, '\u2011'));
+    let rowHtml = `
+      <tr class="profile-row${isSel ? ' selected-row' : ''}" data-user="${escapeHtml(p.user_name)}" tabindex="0" aria-expanded="${isSel}" aria-selected="${isSel}" onclick="selectProfile('${safeU}', false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProfile('${safeU}', true);}">
+        <td class="user-cell"><span class="row-chevron" aria-hidden="true">${isSel ? '&#9662;' : '&#9656;'}</span>${escapeHtml(p.user_name)}</td>
+        <td class="mono">${d1} <span class="null-val">&rarr;</span> ${d2}</td>
+        <td class="num">${fmtVal(p.total_active_days)}</td>
+        <td class="num">${fmtVal(p.total_listen_events)}</td>
+        <td class="num">${fmtRate(p.total_listen_events, p.total_active_days)}</td>
+        <td class="num">${fmtVal(p.final_inactive_days)}d</td>
+      </tr>
+    `;
+    if (isSel) {
+      const grp = SEGMENT_LABELS[p.segment] || p.segment;
+      rowHtml += `
+        <tr class="detail-row">
+          <td colspan="6">
+            <div class="detail-grid">
+              <div class="detail-items">
+                <div class="detail-item">
+                  <span class="d-lbl">Previous Completed Gaps (1 / 2 / 3)</span>
+                  <span class="d-val mono">${fmtGap(p.previous_gap_1)} <span class="null-val">/</span> ${fmtGap(p.previous_gap_2)} <span class="null-val">/</span> ${fmtGap(p.previous_gap_3)}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="d-lbl">30-Day Active Windows (P1 / P2 / P3)</span>
+                  <span class="d-val mono">${fmtP(p.active_days_per_month_1)} <span class="null-val">/</span> ${fmtP(p.active_days_per_month_2)} <span class="null-val">/</span> ${fmtP(p.active_days_per_month_3)}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="d-lbl">Illustrative Group</span>
+                  <span class="d-val">${escapeHtml(grp)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn-subtle" onclick="event.stopPropagation(); clearSelectedProfile();">Clear selection</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+    return rowHtml;
+  }).join('');
+}
+
+/* DATA COVERAGE & METHODOLOGY CHART */
+function setOverviewMetric(metric) {
+  overviewMetric = metric;
+  const bRec = document.getElementById('ov-metric-records');
+  const bUsr = document.getElementById('ov-metric-users');
+  bRec.classList.toggle('active', metric === 'records');
+  bRec.setAttribute('aria-pressed', String(metric === 'records'));
+  bUsr.classList.toggle('active', metric === 'users');
+  bUsr.setAttribute('aria-pressed', String(metric === 'users'));
+  const dot = document.getElementById('ov-legend-included');
+  if (dot) dot.style.background = metric === 'records' ? 'var(--svg-series-blue)' : 'var(--svg-series-emerald)';
+  renderOverviewChart();
+}
+function setOverviewScope(scope) {
+  overviewScope = scope;
+  document.querySelectorAll('[data-ov-scope]').forEach(btn => {
+    const active = btn.getAttribute('data-ov-scope') === scope;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  renderOverviewChart();
+}
+function showOverviewTooltip(groupEl, idx) {
+  const row = DASHBOARD_DATA?.yearly_counts?.[idx];
+  if (!row) return;
+  const tip = document.getElementById('overview-tooltip');
+  const wrap = document.getElementById('overview-svg-wrap');
+  const status = row.included_in_scope ? 'Included (2006–2017)' : (row.notes || 'Excluded');
+  tip.innerHTML = `<strong>${row.year}</strong> &middot; <span style="color:var(--text-muted);">${escapeHtml(status)}</span><br><span class="mono"><strong>${row.record_count.toLocaleString('en-US')}</strong> records &middot; <strong>${row.distinct_users.toLocaleString('en-US')}</strong> users</span>`;
+  tip.classList.add('visible');
+  const wrapRect = wrap.getBoundingClientRect();
+  const barRect = groupEl.querySelector('.bar-rect').getBoundingClientRect();
+  const halfW = tip.offsetWidth / 2;
+  const cx = Math.max(halfW + 6, Math.min(wrapRect.width - halfW - 6, barRect.left - wrapRect.left + barRect.width / 2));
+  const top = barRect.top - wrapRect.top - 8;
+  tip.style.transform = top < tip.offsetHeight + 4 ? 'translate(-50%, 0)' : 'translate(-50%, -100%)';
+  tip.style.top = `${top < tip.offsetHeight + 4 ? barRect.top - wrapRect.top + 8 : top}px`;
+  tip.style.left = `${cx}px`;
+}
+function hideOverviewTooltip() {
+  document.getElementById('overview-tooltip')?.classList.remove('visible');
+}
+function renderOverviewChart() {
+  const svg = document.getElementById('overview-svg');
+  if (!svg || !DASHBOARD_DATA?.yearly_counts) return;
+  const rows = DASHBOARD_DATA.yearly_counts;
+  const isRec = overviewMetric === 'records';
+  const maxVal = isRec ? 30000000 : 2000;
+  const yTicks = isRec ? [0, 10000000, 20000000, 30000000] : [0, 500, 1000, 1500, 2000];
+  const fmtTick = v => isRec ? (v === 0 ? '0' : `${v / 1000000}M`) : v.toLocaleString('en-US');
+
+  const svgW = 1160, svgH = 226, padL = 56, padR = 14, padT = 22, padB = 34;
+  const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+  const gapBreak = 28;
+  const step = (plotW - gapBreak) / rows.length;
+  const barW = Math.min(38, step * 0.62);
+
+  const gridStroke = cssVar('--svg-grid'), axisStroke = cssVar('--svg-axis'), mutedText = cssVar('--text-muted'), primaryText = cssVar('--text-primary'), bgColor = cssVar('--svg-bg');
+  const seriesColor = isRec ? cssVar('--svg-series-blue') : cssVar('--svg-series-emerald');
+  const exclColor = cssVar('--svg-series-excluded');
+
+  let out = '';
+  yTicks.forEach(v => {
+    const y = padT + plotH * (1 - v / maxVal);
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${v === 0 ? axisStroke : gridStroke}" stroke-width="1"/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${mutedText}" font-size="11.5" text-anchor="end">${fmtTick(v)}</text>`;
+  });
+
+  let x2004Right = null, x2005Left = null;
+  rows.forEach((r, i) => {
+    const shift = r.year >= 2005 ? gapBreak : 0;
+    const cx = padL + shift + step * (i + 0.5);
+    const bx = cx - barW / 2;
+    const val = isRec ? r.record_count : r.distinct_users;
+    const bh = Math.max(val > 0 ? 3 : 1, plotH * (val / maxVal));
+    const by = padT + plotH - bh;
+    const dimmed = (overviewScope === 'scoped' && !r.included_in_scope) || (overviewScope === 'excluded' && r.included_in_scope);
+    const fill = r.included_in_scope ? seriesColor : exclColor;
+    const op = dimmed ? '0.2' : '0.92';
+    if (r.year === 2004) x2004Right = bx + barW;
+    if (r.year === 2005) x2005Left = bx;
+
+    out += `<g class="bar-interactive" tabindex="0" aria-label="${r.year}: ${r.record_count.toLocaleString('en-US')} records, ${r.distinct_users.toLocaleString('en-US')} users" onmouseenter="showOverviewTooltip(this, ${i})" onmouseleave="hideOverviewTooltip()" onfocus="showOverviewTooltip(this, ${i})" onblur="hideOverviewTooltip()">`;
+    out += `<rect x="${(padL + shift + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${plotH}" fill="transparent"/>`;
+    out += `<rect class="bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${bh >= 10 ? '6' : '2.5'}" fill="color-mix(in srgb, ${fill} 22%, var(--svg-bg))" stroke="${fill}" stroke-width="${bh >= 6 ? '2' : '1.3'}" opacity="${op}"/>`;
+    if (r.included_in_scope && !dimmed && (r.year === 2006 || r.year === 2012 || r.year === 2017)) {
+      const lbl = isRec ? `${(val / 1000000).toFixed(1)}M` : val.toLocaleString('en-US');
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" fill="${primaryText}" font-size="11" font-weight="600" text-anchor="middle">${lbl}</text>`;
+    }
+    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 18).toFixed(1)}" fill="${dimmed ? gridStroke : mutedText}" font-size="11.5" font-weight="${r.included_in_scope ? '500' : '400'}" text-anchor="middle">${r.year}</text>`;
+    out += `</g>`;
+  });
+
+  if (x2004Right !== null && x2005Left !== null) {
+    const midX = (x2004Right + x2005Left) / 2;
+    const baseY = padT + plotH;
+    out += `<line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${baseY}" stroke="${axisStroke}" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.75"/>`;
+    out += `<rect x="${(midX - 6).toFixed(1)}" y="${(baseY - 5).toFixed(1)}" width="12" height="10" fill="${bgColor}"/>`;
+    out += `<line x1="${(midX - 5).toFixed(1)}" y1="${(baseY + 5).toFixed(1)}" x2="${(midX - 1).toFixed(1)}" y2="${(baseY - 5).toFixed(1)}" stroke="${axisStroke}" stroke-width="1.5"/>`;
+    out += `<line x1="${(midX + 1).toFixed(1)}" y1="${(baseY + 5).toFixed(1)}" x2="${(midX + 5).toFixed(1)}" y2="${(baseY - 5).toFixed(1)}" stroke="${axisStroke}" stroke-width="1.5"/>`;
+  }
+
+  svg.innerHTML = out;
+
+  const exclHost = document.getElementById('exclusion-notes-list');
+  if (exclHost) {
+    const excl = rows.filter(r => !r.included_in_scope);
+    exclHost.innerHTML = excl.map(r => `<span class="exclusion-chip"><strong class="mono">${r.year}</strong>: ${escapeHtml(r.notes || 'Excluded')}</span>`).join('');
+  }
+}
+
+/* ENLARGE MODAL */
+function openModal(which) {
+  lastFocusedEl = document.activeElement;
+  const modal = document.getElementById('chart-modal');
+  const titleEl = document.getElementById('chart-modal-title');
+  const host = document.getElementById('chart-modal-host');
+  const noteEl = document.getElementById('chart-modal-note');
+
+  let srcSvg = null;
+  if (which === 'hiatus') {
+    srcSvg = document.getElementById('hiatus-interactive-svg');
+    titleEl.textContent = 'Completed Breaks & Returns (1,972 eligible users)';
+    noteEl.textContent = 'Share of 1,972 eligible users who experienced at least one completed inactivity gap meeting or exceeding each duration threshold and subsequently returned.';
+  } else if (which === 'final') {
+    srcSvg = document.getElementById('final-dist-svg');
+    titleEl.textContent = finalChartMode === 'ecdf'
+      ? 'Final Inactivity at Cutoff · Cumulative Distribution (2,039 scoped users)'
+      : 'Final Inactivity at Cutoff · 90-Day Intervals (2,039 scoped users)';
+    noteEl.textContent = 'All 2,039 scoped users measured from their last recorded active date to 31 Dec 2017. Subsequent returns beyond the cutoff are unobserved.';
+  } else if (which === 'overview') {
+    srcSvg = document.getElementById('overview-svg');
+    titleEl.textContent = overviewMetric === 'records'
+      ? 'Annual Listening Volume (1970–2018)'
+      : 'Annual Distinct Users (1970–2018)';
+    noteEl.textContent = 'Scoped analysis window covers the 12 complete calendar years from 2006 to 2017 (138,695,873 records; 94.41% of the 146,914,257-record archive).';
+  }
+  if (!srcSvg) return;
+
+  const clone = srcSvg.cloneNode(true);
+  clone.removeAttribute('id');
+  const grad = clone.querySelector('#dashEcdfGrad');
+  if (grad) {
+    grad.setAttribute('id', 'dashEcdfGradModal');
+    clone.querySelectorAll('[fill="url(#dashEcdfGrad)"]').forEach(el => el.setAttribute('fill', 'url(#dashEcdfGradModal)'));
+  }
+  host.innerHTML = '';
+  host.appendChild(clone);
+  modal.classList.add('open');
+  document.getElementById('btn-close-modal').focus();
+}
+function closeModal() {
+  const modal = document.getElementById('chart-modal');
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* INIT */
+(async function init() {
+  syncThemeIcon(getTheme());
+  document.getElementById('btn-theme-toggle').addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+  try {
+    const res = await fetch('./dashboard_data.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    DASHBOARD_DATA = await res.json();
+    renderHiatusChart();
+    renderProfilesTable();
+    renderOverviewChart();
+  } catch (err) {
+    const main = document.getElementById('main-content');
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.borderColor = 'var(--accent-primary)';
+    div.innerHTML = `<strong>Failed to load dashboard data:</strong> ${escapeHtml(err.message)}`;
+    main.prepend(div);
+  }
+})();
+</script>
+</body>
+</html>

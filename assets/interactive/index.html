@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ListenBrainz | Exploring Behavioural Churn Through Listening Data</title>
+<title>Exploring Behavioural Churn Through Listening Data | ListenBrainz</title>
 <script>
   (function () {
     try {
@@ -22,6 +22,31 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root,
+  :root {
+    /* Shared Typography, Spacing & Geometry Tokens */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --text-brand: 22px;
+    --text-brand-sub: 14px;
+    --text-page-title: 27px;
+    --text-section: 20px;
+    --text-chart: 17.5px;
+    --text-nav: 14.5px;
+    --text-kpi-val: 27.5px;
+    --text-kpi-lbl: 13.5px;
+    --text-body: 15.5px;
+    --text-meta: 12.5px;
+    --text-step: 12px;
+    --space-section: 28px;
+    --space-kpi-gap: 16px;
+    --card-padding: 20px 24px;
+    --prose-max: 100%;
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+  }
+
   [data-theme="dark"] {
     /* V2-derived Dark Theme Tokens */
     --bg-canvas: #050814;
@@ -58,12 +83,12 @@
     --svg-series-amber: #f59e0b;
     --svg-series-excluded: #475569;
     --hiatus-bar-fill: rgba(56, 189, 248, 0.22);
-    --hiatus-bar-stroke: rgba(56, 189, 248, 0.55);
-    --hiatus-bar-sel-fill: #ff6b35;
-    --hiatus-bar-sel-stroke: #ffedd5;
+    --hiatus-bar-stroke: #38bdf8;
+    --hiatus-bar-sel-fill: rgba(255, 107, 53, 0.24);
+    --hiatus-bar-sel-stroke: #ff6b35;
     --hiatus-bar-sel-text: #ff6b35;
 
-    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.25);
     --modal-backdrop: rgba(5, 8, 20, 0.84);
     --code-bg: rgba(148, 163, 184, 0.12);
     --scroll-thumb: #334155;
@@ -71,14 +96,8 @@
     --row-highlight-bg: rgba(255, 107, 53, 0.11);
     --col-highlight-bg: rgba(165, 180, 252, 0.10);
     --col-highlight-border: rgba(165, 180, 252, 0.55);
-
-    /* Typography & Geometry */
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --radius-sm: 6px;
-    --radius-md: 9px;
-    --radius-lg: 12px;
-    --radius-pill: 999px;
+    --compact-kpi-bg: #111b2e;
+    --compact-kpi-border: rgba(148, 163, 184, 0.22);
   }
 
   [data-theme="light"] {
@@ -115,13 +134,13 @@
     --svg-series-emerald-bright: #059669;
     --svg-series-amber: #b45309;
     --svg-series-excluded: #94a3b8;
-    --hiatus-bar-fill: rgba(2, 132, 199, 0.22);
-    --hiatus-bar-stroke: rgba(2, 132, 199, 0.55);
-    --hiatus-bar-sel-fill: #ea580c;
-    --hiatus-bar-sel-stroke: #9a3412;
+    --hiatus-bar-fill: rgba(2, 132, 199, 0.20);
+    --hiatus-bar-stroke: #0284c7;
+    --hiatus-bar-sel-fill: rgba(234, 88, 12, 0.20);
+    --hiatus-bar-sel-stroke: #ea580c;
     --hiatus-bar-sel-text: #c2410c;
 
-    --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
     --modal-backdrop: rgba(15, 23, 42, 0.56);
     --code-bg: rgba(15, 23, 42, 0.06);
     --scroll-thumb: #cbd5e1;
@@ -129,16 +148,18 @@
     --row-highlight-bg: rgba(234, 88, 12, 0.09);
     --col-highlight-bg: rgba(79, 70, 229, 0.07);
     --col-highlight-border: rgba(79, 70, 229, 0.55);
+    --compact-kpi-bg: #e7ecf3;
+    --compact-kpi-border: #d5dde8;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: var(--text-body);
     background: var(--bg-canvas);
     color: var(--text-primary);
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -196,7 +217,7 @@
   .top-header-inner {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 20px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -217,19 +238,44 @@
     flex-shrink: 0;
     border-radius: var(--radius-sm);
   }
+  .brand-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+  }
   .brand-bar h1 {
-    font-size: 20px;
+    font-size: var(--text-brand);
     font-weight: 700;
     color: var(--text-primary);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .brand-subtitle {
+    font-size: var(--text-brand-sub);
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.35;
     margin: 0;
   }
   .header-utils {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 14px;
     flex-shrink: 0;
+  }
+  .header-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border-subtle);
+    flex-shrink: 0;
+  }
+  .header-icon-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
   }
   .icon-btn {
     appearance: none;
@@ -248,6 +294,21 @@
     white-space: nowrap;
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
+  .icon-btn.icon-only {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+  .icon-btn.icon-only:hover {
+    background: var(--bg-hover);
+    border-color: transparent;
+    color: var(--text-primary);
+  }
   .icon-btn:hover {
     border-color: var(--border-strong);
     background: var(--bg-hover);
@@ -258,7 +319,18 @@
     cursor: default;
     pointer-events: none;
   }
-  .icon-btn[aria-pressed="true"] {
+  #btn-reset-year:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent-ui) 45%, transparent);
+    color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 8%, transparent);
+    font-weight: 600;
+  }
+  #btn-reset-year:not(:disabled):hover {
+    border-color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 15%, transparent);
+    color: var(--accent-ui);
+  }
+  .icon-btn[aria-pressed="true"]:not(#btn-theme-toggle) {
     border-color: var(--accent-ui);
     color: var(--accent-ui);
     background: color-mix(in srgb, var(--accent-ui) 12%, transparent);
@@ -269,22 +341,22 @@
     font-weight: 600;
   }
   .icon-btn.accent-brief:hover {
-    background: var(--accent-primary);
+    background: var(--accent-primary-soft);
     border-color: var(--accent-primary);
-    color: #ffffff;
+    color: var(--accent-primary);
   }
   @keyframes briefBtnPulse {
     0% {
       transform: scale(1);
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-primary) 65%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-primary) 40%, transparent);
     }
-    30% {
-      transform: scale(1.08);
-      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-primary) 40%, transparent);
+    35% {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-primary) 22%, transparent);
     }
     100% {
       transform: scale(1);
-      box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent-primary) 0%, transparent);
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-primary) 0%, transparent);
     }
   }
   .icon-btn.accent-brief.brief-btn-pulse {
@@ -371,64 +443,185 @@
   }
   .intro-assumption strong {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 500;
   }
 
-  /* 4-column KPI Strip (V1 structure + V2 cards) */
-  .kpi-panel {
-    margin-bottom: 20px;
-  }
+  /* Compact Unified 4-column Evidence Bar (Option 1 + 2) */
   .kpi-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .kpi-card {
+    gap: 0;
+    margin: 22px 0 var(--space-section);
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 18px 20px;
     box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .kpi-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 15px 18px 16px;
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-strong) 75%, transparent) 0 4.5px,
+      transparent 4.5px 9px
+    );
+    background-size: 1px 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+  .kpi-card:last-child {
+    background-image: none;
+  }
+  .kpi-card.tone-primary {
+    background: color-mix(in srgb, var(--accent-primary) 4%, transparent);
   }
   .kpi-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .kpi-icon {
+    flex-shrink: 0;
     color: var(--text-muted);
-    margin-bottom: 8px;
-    line-height: 1.35;
+    display: inline-flex;
+    align-items: center;
   }
   .kpi-value {
-    font-family: var(--font-mono);
-    font-size: 26px;
+    font-family: var(--font-sans);
+    font-size: var(--text-kpi-val);
     font-weight: 700;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
-    line-height: 1.2;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
   }
   .kpi-value.accent-primary { color: var(--accent-primary); }
   .kpi-value-suffix {
-    font-size: 22px;
+    font-size: 20.5px;
     font-weight: 500;
     color: var(--text-muted);
+  }
+  .kpi-unit {
+    font-size: 0.92em;
+    font-weight: 700;
   }
   .kpi-value.accent-blue { color: var(--accent-blue); }
   .kpi-value.accent-emerald { color: var(--accent-emerald); }
   .kpi-value.accent-amber { color: var(--accent-amber); }
   .kpi-sub {
-    font-size: 13px;
+    font-size: var(--text-meta);
+    font-weight: 400;
     color: var(--text-muted);
-    margin-top: 8px;
-    line-height: 1.45;
+    margin-top: 5px;
+    line-height: 1.4;
   }
 
-  /* V2-adapted Full-Width Tab Bar (no layout shift across tabs) */
+  /* Sticky Site Chrome (Header + Navigation Tabs) */
+  .site-chrome-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--bg-surface);
+    margin-bottom: var(--space-section);
+  }
   .tab-bar {
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 22px;
+    margin-bottom: 0;
+  }
+  .stage-sticky-top {
+    position: static;
+    padding: 0;
+    margin: 0;
+    border-bottom: none;
+    background: transparent;
+  }
+  .stage-sticky-top .kpi-strip {
+    margin: 22px 0 var(--space-section);
+  }
+
+  /* Compact Docked KPI Strip (all tabs on scroll, desktop only) */
+  .compact-kpi-bar {
+    position: fixed;
+    top: var(--chrome-h, 136px);
+    left: 0;
+    right: 0;
+    z-index: 70;
+    background: var(--compact-kpi-bg);
+    border-bottom: 1px solid var(--compact-kpi-border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .compact-kpi-bar.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .compact-kpi-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+  }
+  @media (min-width: 961px) {
+    .kpi-strip[data-kpi-stage="step3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .compact-kpi-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 16px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-strong) 75%, transparent) 0 4.5px,
+      transparent 4.5px 9px
+    );
+    background-size: 1px 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+  .compact-kpi-item:first-child { padding-left: 4px; }
+  .compact-kpi-item:last-child { background-image: none; padding-right: 4px; }
+  .compact-kpi-lbl {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .compact-kpi-val {
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .compact-kpi-val.accent-primary {
+    color: var(--accent-primary);
+  }
+  @media (max-width: 960px) {
+    .compact-kpi-bar { display: none !important; }
   }
   .nav-tabs {
     max-width: 1280px;
@@ -446,9 +639,9 @@
     color: var(--text-muted);
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-family: var(--font-sans);
-    font-size: 14.5px;
+    font-size: var(--text-nav);
     font-weight: 500;
     cursor: pointer;
     transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
@@ -465,44 +658,51 @@
     border-bottom-color: var(--accent-ui);
   }
 
-  /* Section Panel */
+  /* Research-First Section Panel (borderless on canvas — no card nesting) */
   .section-panel {
     display: none;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-card);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: var(--space-section);
+    box-shadow: none;
   }
   .section-panel.active { display: block; }
 
+  .stage-header {
+    margin-bottom: 4px;
+  }
   .stage-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: var(--text-step);
+    font-weight: 600;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--accent-primary);
     margin-bottom: 6px;
   }
   .section-title {
-    font-size: 22px;
+    font-size: var(--text-page-title);
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: var(--text-primary);
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
   }
   .section-desc {
-    font-size: 15.5px;
+    font-size: var(--text-body);
     font-weight: 400;
     color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 20px;
-    max-width: 960px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    max-width: var(--prose-max);
+    text-wrap: pretty;
+  }
+  .section-desc:last-of-type {
+    margin-bottom: 0;
   }
   .section-desc strong {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-primary);
   }
 
@@ -510,14 +710,14 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 22px;
+    margin-bottom: var(--space-section);
   }
   .step2-split {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: 18px;
     align-items: stretch;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-section);
   }
   .step2-split.reverse {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
@@ -529,34 +729,36 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    background: var(--bg-elevated);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: var(--card-padding);
+    box-shadow: var(--shadow-card);
   }
   .narrative-side-card .side-eyebrow {
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: var(--text-step);
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent-primary);
   }
   .narrative-side-card h3 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 650;
+    font-size: var(--text-section);
+    font-weight: 600;
     color: var(--text-primary);
     line-height: 1.3;
+    letter-spacing: -0.01em;
   }
   .narrative-side-card p {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.62;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--text-secondary);
   }
   .narrative-side-card p strong {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 500;
   }
   .narrative-side-card .side-actions {
     margin-top: auto;
@@ -565,18 +767,31 @@
     justify-content: flex-start;
   }
   .local-cohort-strip {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--border-subtle);
+    margin: 0 0 12px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .local-cohort-stat {
+    gap: 0;
     background: var(--bg-inset);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 10px 12px;
+    overflow: hidden;
+  }
+  .local-cohort-stat {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 11px 16px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border-strong) 75%, transparent) 0 4.5px,
+      transparent 4.5px 9px
+    );
+    background-size: 1px 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+  .local-cohort-stat:last-child {
+    background-image: none;
   }
   .local-cohort-stat .lbl {
     font-size: 11.5px;
@@ -585,11 +800,12 @@
     margin-bottom: 4px;
   }
   .local-cohort-stat .val {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 700;
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
     line-height: 1.2;
   }
   .local-cohort-stat .val.accent-primary {
@@ -601,23 +817,37 @@
     margin-top: 3px;
   }
   .card {
-    background: var(--bg-elevated);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: var(--card-padding);
+    box-shadow: var(--shadow-card);
   }
   .card h3 {
-    font-size: 17px;
+    font-size: var(--text-chart);
     font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 6px;
     line-height: 1.35;
   }
   .card p.sub {
-    font-size: 13.5px;
+    font-size: var(--text-meta);
     color: var(--text-muted);
     margin-bottom: 14px;
     line-height: 1.55;
+  }
+  .card p.explorer-desc {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .card p.explorer-desc + p.explorer-desc {
+    margin-bottom: 22px;
+  }
+  .card p.explorer-desc strong {
+    color: var(--text-primary);
+    font-weight: 500;
   }
 
   .chart-card-clickable {
@@ -651,6 +881,25 @@
     display: flex;
     flex-direction: column;
   }
+  .step2-split .card.chart-card-clickable {
+    justify-content: flex-start;
+    background: var(--svg-bg);
+  }
+  .step2-split .card.chart-card-clickable .svg-frame {
+    border-bottom: none;
+  }
+  .chart-chips-footer {
+    margin-top: auto;
+    padding: 12px 18px 14px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chart-chips-footer .stat-chips {
+    margin-top: 0;
+  }
   .card.chart-card-clickable .chart-takeaway,
   .card.fullwidth-chart-card .chart-takeaway {
     padding: 14px 18px 16px;
@@ -671,7 +920,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
+    opacity: 0.4;
     transition: opacity 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     pointer-events: none;
   }
@@ -793,8 +1042,9 @@
     gap: 8px;
   }
   .interactive-chart-title {
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
     color: var(--text-primary);
     line-height: 1.3;
     margin: 0;
@@ -924,6 +1174,94 @@
     z-index: 10;
   }
   .chart-tooltip.visible { display: block; }
+  .chart-tooltip.multiline {
+    padding: 7px 11px;
+    line-height: 1.45;
+  }
+  .final-dist-bar-group {
+    cursor: pointer;
+    outline: none;
+  }
+  .final-dist-bar-group .dist-bar-rect {
+    transition: fill 0.14s ease, stroke 0.14s ease;
+  }
+  .final-dist-bar-group.is-user-bin .dist-bar-rect {
+    fill: color-mix(in srgb, var(--accent-ui) 22%, var(--svg-bg));
+    stroke: var(--accent-ui);
+    stroke-width: 2.1;
+  }
+  .final-dist-bar-group.is-user-bin .dist-x-lbl {
+    fill: var(--accent-ui);
+    font-weight: 700;
+  }
+  .final-dist-bar-group:hover .dist-bar-rect,
+  .final-dist-bar-group:focus-visible .dist-bar-rect {
+    fill: var(--hiatus-bar-sel-fill);
+    stroke: var(--hiatus-bar-sel-stroke);
+    stroke-width: 2;
+  }
+  .final-dist-bar-group.is-user-bin:hover .dist-bar-rect,
+  .final-dist-bar-group.is-user-bin:focus-visible .dist-bar-rect {
+    fill: color-mix(in srgb, var(--accent-ui) 30%, var(--svg-bg));
+    stroke: var(--accent-ui);
+    stroke-width: 2.2;
+  }
+  .selected-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--accent-ui) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-ui) 36%, transparent);
+    color: var(--accent-ui);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .selected-user-pill .pill-clear {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0 0 2px;
+    opacity: 0.75;
+  }
+  .selected-user-pill .pill-clear:hover { opacity: 1; }
+  .quick-filter-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .quick-filter-btn {
+    appearance: none;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    line-height: 1.25;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .quick-filter-btn:hover {
+    border-color: var(--accent-ui);
+    color: var(--text-primary);
+  }
+  .quick-filter-btn.active {
+    background: color-mix(in srgb, var(--accent-ui) 14%, transparent);
+    border-color: var(--accent-ui);
+    color: var(--accent-ui);
+    font-weight: 600;
+  }
 
   .interactive-chart-card .chart-takeaway {
     padding: 14px 22px 18px;
@@ -1005,6 +1343,80 @@
     top: 0;
     z-index: 2;
   }
+  @media (min-width: 961px) {
+    .table-wrap:not(.collapsed-scroll) {
+      overflow: visible;
+      overflow-x: clip;
+    }
+    .table-wrap:not(.collapsed-scroll) thead th {
+      position: sticky;
+      top: var(--sticky-table-top, 160px);
+      z-index: 4;
+      box-shadow: inset 0 -1px 0 var(--border-strong);
+    }
+    .table-wrap:not(.collapsed-scroll) thead th:first-child {
+      border-top-left-radius: calc(var(--radius-md) - 1px);
+    }
+    .table-wrap:not(.collapsed-scroll) thead th:last-child {
+      border-top-right-radius: calc(var(--radius-md) - 1px);
+    }
+    #profiles-sticky-section.is-expanded #profiles-controls-bar {
+      position: sticky;
+      top: calc(var(--sticky-table-top, 184px) + 10px);
+      z-index: 6;
+      box-shadow: 0 -12px 0 0 var(--bg-canvas), 0 3px 0 0 var(--bg-canvas), var(--shadow-card);
+    }
+    #profiles-sticky-section.is-expanded #profiles-table-wrap thead th {
+      top: var(--sticky-profiles-thead-top, 260px);
+      z-index: 5;
+    }
+  }
+  #profiles-table-wrap.collapsed-scroll {
+    max-height: 412px;
+  }
+  #profiles-table-wrap table {
+    width: 100%;
+  }
+  #profiles-table-wrap th {
+    white-space: normal;
+    line-height: 1.25;
+    font-size: 11.5px;
+    padding: 8px 7px;
+    vertical-align: bottom;
+  }
+  #profiles-table-wrap td {
+    font-size: 12px;
+    padding: 8px 7px;
+    white-space: nowrap;
+  }
+  #profiles-frame-stage {
+    position: relative;
+  }
+  .col-frames-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .col-frame-box {
+    position: absolute;
+    top: -10px;
+    bottom: -10px;
+    border: 1.5px solid var(--accent-primary);
+    border-radius: 6px;
+    background: transparent;
+    opacity: 0.8;
+    box-sizing: border-box;
+  }
+  .col-frame-box.join-left {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .col-frame-box.join-right {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
 
   #transposed-top10-wrap {
     display: flex;
@@ -1033,13 +1445,19 @@
   }
   #transposed-top10-wrap th {
     background: var(--bg-elevated);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--text-primary);
+    padding: 8px 7px;
   }
   #transposed-top10-wrap td {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-secondary);
+    padding: 8px 7px;
+  }
+  .sample-fixed-col th,
+  .sample-fixed-col td {
+    padding: 8px 10px;
   }
   .sample-fixed-col td {
     font-weight: 500;
@@ -1163,6 +1581,7 @@
     padding: 2px 6px;
     border-radius: 4px;
     color: var(--text-primary);
+    white-space: nowrap;
   }
 
   /* Controls */
@@ -1174,16 +1593,22 @@
     justify-content: space-between;
     margin-bottom: 14px;
     padding: 12px 16px;
-    background: var(--bg-inset);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .card .controls-bar {
+    background: var(--bg-inset);
     border-radius: var(--radius-md);
+    box-shadow: none;
   }
   .control-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    font-size: 13px;
+    font-size: var(--text-meta);
     color: var(--text-muted);
   }
   .control-group strong { color: var(--text-primary); }
@@ -1204,26 +1629,320 @@
 
   /* Callouts & Spotlight */
   .callout {
-    background: var(--bg-inset);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-left: 4px solid var(--accent-ui);
-    border-radius: var(--radius-md);
-    padding: 18px 20px;
-    margin: 20px 0 0;
-    font-size: 15.5px;
-    line-height: 1.65;
+    border-radius: var(--radius-lg);
+    padding: var(--card-padding);
+    margin: var(--space-section) 0 0;
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--text-secondary);
+    box-shadow: var(--shadow-card);
   }
-  .callout strong { color: var(--text-primary); font-weight: 600; }
+  .card .callout {
+    background: var(--bg-inset);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    margin: 0;
+  }
+  .callout strong { color: var(--text-primary); font-weight: 500; }
   .callout.teal { border-left-color: var(--accent-ui); }
   .callout.amber { border-left-color: var(--accent-ui); }
+  .combined-eval-card {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .combined-eval-head h3 {
+    margin: 0;
+    font-size: var(--text-section);
+    font-weight: 650;
+    color: var(--text-primary);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+  .combined-eval-subtitle {
+    margin: 3px 0 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .combined-eval-intro {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .eval-linked-box {
+    padding: 16px 18px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .eval-linked-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .eval-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .eval-panel-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .eval-panel-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .eval-panel-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .cohort-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .cohort-bar-row {
+    appearance: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) 104px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .cohort-bar-row:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+  }
+  .cohort-bar-row:focus-visible {
+    outline: 2px solid var(--accent-ui);
+    outline-offset: 2px;
+  }
+  .cohort-bar-row.is-selected {
+    border-color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 8%, var(--bg-surface));
+    box-shadow: inset 3px 0 0 var(--accent-ui);
+  }
+  .cohort-row-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cohort-sel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-ui);
+    flex-shrink: 0;
+    opacity: 0;
+  }
+  .cohort-bar-row.is-selected .cohort-sel-dot {
+    opacity: 1;
+  }
+  .cohort-track {
+    display: block;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .cohort-fill {
+    display: block;
+    height: 100%;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--svg-series-blue) 22%, var(--bg-surface));
+    border: 2px solid var(--svg-series-blue);
+    box-sizing: border-box;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .cohort-bar-row.is-selected .cohort-fill {
+    background: color-mix(in srgb, var(--accent-ui) 22%, var(--bg-surface));
+    border-color: var(--accent-ui);
+  }
+  .cohort-row-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cohort-row-val .cohort-n {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  /* Right Panel: 4 Proportional Area-Scaled Circles */
+  .outcome-bubbles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .outcome-bubble-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .outcome-bubble-stage {
+    width: 100%;
+    height: 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .outcome-bubble {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .outcome-bubble.seg-0d {
+    background: color-mix(in srgb, var(--svg-series-emerald) 24%, var(--bg-surface));
+    border: 2px solid var(--svg-series-emerald);
+  }
+  .outcome-bubble.seg-1-89 {
+    background: color-mix(in srgb, var(--svg-series-blue) 22%, var(--bg-surface));
+    border: 2px solid var(--svg-series-blue);
+  }
+  .outcome-bubble.seg-90-179 {
+    background: color-mix(in srgb, var(--svg-series-blue) 12%, var(--bg-elevated));
+    border: 2px solid color-mix(in srgb, var(--svg-series-blue) 52%, var(--border-strong));
+  }
+  .outcome-bubble.seg-180p {
+    background: color-mix(in srgb, var(--svg-series-excluded) 20%, var(--bg-surface));
+    border: 2px solid var(--svg-series-excluded);
+  }
+  .outcome-bubble-pct {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+  .outcome-bubble-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .outcome-bubble-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+  .eval-dynamic-summary {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-ui);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+  .eval-qualification {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.58;
+  }
+  details.eval-disclosure {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-inset);
+    overflow: hidden;
+  }
+  details.eval-disclosure summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    user-select: none;
+  }
+  details.eval-disclosure summary::-webkit-details-marker { display: none; }
+  details.eval-disclosure summary:hover { background: var(--bg-hover); }
+  details.eval-disclosure summary::after {
+    content: "▾";
+    color: var(--text-muted);
+    font-size: 12px;
+    transition: transform 0.15s ease;
+  }
+  details.eval-disclosure[open] summary::after {
+    transform: rotate(180deg);
+  }
+  .eval-disclosure-body {
+    padding: 0 14px 12px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  @media (max-width: 860px) {
+    .eval-linked-grid { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 560px) {
+    .outcome-bubbles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .eval-linked-box { padding: 12px; }
+    .cohort-bar-row { grid-template-columns: 64px minmax(0, 1fr) 90px; gap: 6px; padding: 7px 8px; }
+  }
 
   .profile-spotlight {
-    background: var(--bg-elevated);
+    background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 16px 20px;
-    margin-bottom: 18px;
+    padding: var(--card-padding);
+    margin-bottom: var(--space-section);
+    box-shadow: var(--shadow-card);
   }
   .spotlight-grid {
     display: grid;
@@ -1237,7 +1956,7 @@
     border-radius: var(--radius-md);
     padding: 10px 12px;
   }
-  .mini-stat .lbl { font-size: 12px; color: var(--text-muted); }
+  .mini-stat .lbl { font-size: var(--text-meta); color: var(--text-muted); }
   .mini-stat .val {
     font-family: var(--font-mono);
     font-size: 15.5px;
@@ -1248,41 +1967,43 @@
   }
 
   .step2-conclusion {
-    margin-top: 24px;
-    font-size: 15.5px;
-    line-height: 1.65;
+    margin-top: var(--space-section);
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--text-secondary);
-    max-width: 960px;
+    max-width: var(--prose-max);
   }
-  .step2-conclusion strong { color: var(--text-primary); }
+  .step2-conclusion strong { color: var(--text-primary); font-weight: 500; }
 
   .conclusion-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 18px;
+    margin-bottom: var(--space-section);
   }
   .conclusion-card {
-    padding: 22px 24px;
-    font-size: 15px;
-    line-height: 1.62;
+    padding: var(--card-padding);
+    font-size: var(--text-body);
+    line-height: 1.6;
     color: var(--text-secondary);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
   .conclusion-card .side-eyebrow {
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: var(--text-step);
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--accent-primary);
   }
   .conclusion-card h3 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 650;
+    font-size: var(--text-section);
+    font-weight: 600;
     color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
   }
   .conclusion-card ul {
     margin-left: 20px;
@@ -1292,7 +2013,7 @@
   .conclusion-decision {
     margin: 0;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 500;
   }
   .future-list {
     display: grid;
@@ -1314,7 +2035,7 @@
   .future-item strong {
     display: block;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 500;
     margin-bottom: 4px;
   }
   .page-footer {
@@ -1362,7 +2083,7 @@
     align-items: center;
     gap: 8px;
     padding: 9px 16px;
-    background: var(--accent-primary-soft);
+    background: transparent;
     color: var(--accent-primary);
     border: 1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent);
     border-radius: var(--radius-md);
@@ -1373,9 +2094,9 @@
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .btn-primary-subtle:hover {
-    background: var(--accent-primary);
+    background: var(--accent-primary-soft);
     border-color: var(--accent-primary);
-    color: #ffffff;
+    color: var(--accent-primary);
   }
 
   /* Hexagonal Project Brief Front Window */
@@ -1392,9 +2113,9 @@
     visibility: hidden;
     pointer-events: none;
     transition:
-      background-color 0.42s ease,
-      backdrop-filter 0.42s ease,
-      visibility 0s linear 0.56s;
+      background-color 0.24s ease,
+      backdrop-filter 0.24s ease,
+      visibility 0s linear 0.28s;
   }
   .brief-modal-backdrop.open {
     background: var(--modal-backdrop);
@@ -1402,31 +2123,31 @@
     visibility: visible;
     pointer-events: auto;
     transition:
-      background-color 0.36s ease,
-      backdrop-filter 0.36s ease,
+      background-color 0.24s ease,
+      backdrop-filter 0.24s ease,
       visibility 0s linear 0s;
   }
   .hex-frame-shadow {
     --hex-tx: 0px;
     --hex-ty: 0px;
     position: relative;
-    height: min(950px, 94vh);
-    aspect-ratio: 0.8660254 / 1;
-    max-width: 94vw;
+    height: min(940px, 94vh);
+    aspect-ratio: 1.06 / 1;
+    max-width: min(1020px, 94vw);
     filter: drop-shadow(0 28px 58px rgba(15, 23, 42, 0.38));
-    transform: translate(var(--hex-tx), var(--hex-ty)) scale(0.05);
+    transform: translate(var(--hex-tx), var(--hex-ty)) scale(0.9);
     opacity: 0;
     will-change: transform, opacity;
     transition:
-      transform 0.54s cubic-bezier(0.32, 0, 0.15, 1),
-      opacity 0.16s ease 0.38s;
+      transform 0.26s cubic-bezier(0.32, 0, 0.2, 1),
+      opacity 0.2s ease 0s;
   }
   .brief-modal-backdrop.open .hex-frame-shadow {
     transform: translate(0px, 0px) scale(1);
     opacity: 1;
     transition:
-      transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.14s ease 0s;
+      transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s ease 0s;
   }
   .hex-frame-shadow.no-anim {
     transition: none !important;
@@ -1450,7 +2171,7 @@
     width: 100%;
     height: 100%;
     background: transparent;
-    padding: 62px 64px 82px;
+    padding: 40px 56px 56px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1461,7 +2182,7 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     text-align: center;
   }
   .hex-window-apex img {
@@ -1470,7 +2191,7 @@
     display: block;
   }
   .hex-window-apex .stage-eyebrow {
-    font-size: 16.5px;
+    font-size: 15px;
     letter-spacing: 0.08em;
   }
   .hex-window-title-row {
@@ -1478,7 +2199,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
   .hex-window-close {
     width: 30px;
@@ -1503,36 +2224,96 @@
   }
   .hex-window-inner .section-title {
     font-size: 20.5px;
-    line-height: 1.3;
+    line-height: 1.26;
     text-wrap: balance;
     margin-bottom: 0;
   }
+  .brief-about-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+  }
+  .brief-about-row .brief-subhead {
+    margin: 0;
+  }
+  .brief-about-row .info-tip-popup {
+    left: 0;
+    transform: translateX(0);
+    width: 300px;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
+  }
+  .brief-subhead {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 13px 0 4px;
+  }
+  .brief-subhead:first-of-type {
+    margin-top: 0;
+  }
   .hex-window-inner .subtitle {
-    font-size: 15px;
-    line-height: 1.58;
+    font-size: 14.5px;
+    line-height: 1.56;
   }
   .hex-window-inner .intro-questions {
-    margin-top: 12px;
+    margin-top: 14px;
     padding: 12px 16px;
-    font-size: 14.5px;
-    line-height: 1.52;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .hex-window-inner .intro-questions p {
+    margin-bottom: 6px;
+    font-size: 13.5px;
   }
   .hex-window-inner .intro-questions ul {
-    grid-template-columns: 1fr;
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 28px;
+  }
+  .hex-window-inner .intro-questions .brief-q-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-muted);
   }
   .hex-window-inner .callout {
-    margin: 12px 22px 0;
+    margin: 14px 26px 0;
     padding: 12px 16px;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.52;
+  }
+  .brief-tools {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .brief-tools strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+    margin-right: 6px;
   }
   .hex-window-inner .brief-actions {
     margin-top: 20px;
   }
+  .hex-window-inner .brief-actions .btn-primary-subtle {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
 
   @media (max-width: 960px) {
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-card:nth-child(2n) { background-image: none; }
+    .kpi-card:nth-child(n+3) { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
     .step2-split,
     .step2-split.reverse { grid-template-columns: 1fr; }
   }
@@ -1543,39 +2324,61 @@
   }
   @media (max-height: 820px) and (min-width: 769px) {
     .hex-window-inner {
-      padding: 46px 52px 62px;
+      padding: 36px 46px 48px;
     }
     .hex-window-apex {
-      gap: 4px;
-      margin-bottom: 10px;
+      gap: 3px;
+      margin-bottom: 6px;
     }
     .hex-window-apex img {
-      height: 48px;
+      height: 36px;
     }
     .hex-window-apex .stage-eyebrow {
-      font-size: 14px;
+      font-size: 12px;
+    }
+    .hex-window-title-row {
+      margin-bottom: 6px;
     }
     .hex-window-inner .section-title {
-      font-size: 17.5px;
+      font-size: 16px;
+    }
+    .brief-about-row {
+      margin: 0 0 6px;
+    }
+    .brief-subhead {
+      font-size: 10px;
+      margin: 6px 0 2px;
     }
     .hex-window-inner .subtitle {
-      font-size: 13.5px;
-      line-height: 1.48;
+      font-size: 12px;
+      line-height: 1.38;
     }
     .hex-window-inner .intro-questions {
-      margin-top: 8px;
-      padding: 9px 13px;
-      font-size: 12.5px;
-      line-height: 1.44;
+      margin-top: 6px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    .hex-window-inner .intro-questions p {
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+    .hex-window-inner .intro-questions .brief-q-note {
+      font-size: 11px;
+      margin-top: 4px;
     }
     .hex-window-inner .callout {
-      margin: 8px 26px 0;
-      padding: 9px 13px;
-      font-size: 12.5px;
-      line-height: 1.44;
+      margin: 6px 26px 0;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      line-height: 1.36;
+    }
+    .brief-tools {
+      margin-top: 7px;
+      font-size: 11px;
     }
     .hex-window-inner .brief-actions {
-      margin-top: 12px;
+      margin-top: 8px;
     }
   }
 
@@ -1616,32 +2419,65 @@
   }
   @media (max-width: 480px) {
     .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-card { background-image: none; }
+    .kpi-card + .kpi-card { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
   }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="site-chrome-sticky" id="site-chrome-sticky">
 <header class="top-header">
   <div class="top-header-inner">
     <div class="brand-bar">
       <img src="listenbrainz_logo.png" alt="ListenBrainz" class="brand-logo">
-      <h1>ListenBrainz | Exploring Behavioural Churn Through Listening Data</h1>
+      <div class="brand-stack">
+        <h1>Exploring Behavioural Churn Through Listening Data</h1>
+        <p class="brand-subtitle">An independent analytical case study &middot; ListenBrainz &middot; 2006–2017</p>
+      </div>
     </div>
     <div class="header-utils">
       <button type="button" class="icon-btn accent-brief" id="btn-open-brief" aria-label="Open Project Brief" onclick="openBriefModal()">
-        <span aria-hidden="true">&#x2B21;</span>
-        <span class="icon-btn-label">Project Brief</span>
-      </button>
-      <a class="icon-btn" href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
+          <path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>
         </svg>
-        <span class="icon-btn-label">GitHub</span>
-      </a>
-      <button type="button" class="icon-btn" id="btn-theme-toggle" aria-pressed="false" aria-label="Switch to light theme">
-        <span id="theme-toggle-icon" aria-hidden="true">☀</span>
-        <span id="theme-toggle-label" class="icon-btn-label">Light theme</span>
+        <span>Project Brief</span>
       </button>
+      <a class="icon-btn" id="link-open-dashboard" href="./dashboard.html" aria-label="Open interactive overview dashboard" title="Open unified single-page dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="7" height="9" x="3" y="3" rx="1"/>
+          <rect width="7" height="5" x="14" y="3" rx="1"/>
+          <rect width="7" height="9" x="14" y="12" rx="1"/>
+          <rect width="7" height="5" x="3" y="16" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <div class="header-icon-group">
+        <a class="icon-btn icon-only" href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+        </a>
+        <a class="icon-btn icon-only" href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn profile" title="LinkedIn profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect width="4" height="12" x="2" y="9"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <button type="button" class="icon-btn icon-only" id="btn-theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <span id="theme-toggle-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+          </span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -1654,22 +2490,29 @@
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-conclusion" data-tab="conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
   </nav>
 </div>
+</div>
+
+<div class="compact-kpi-bar" id="step3-compact-kpi" aria-label="Stage Key Metrics (Compact)" aria-hidden="true">
+  <div class="compact-kpi-inner" id="step3-compact-kpi-inner"></div>
+</div>
 
 <main id="main-content" class="app-shell">
-  <section id="kpi-panel" class="kpi-panel" aria-label="Stage Key Metrics Summary">
-    <div class="kpi-strip" id="kpi-strip"></div>
-  </section>
-
   <!-- TAB 1: STEP 1 -->
   <section id="tab-step1" class="section-panel active" role="tabpanel">
-    <div class="stage-eyebrow">STEP 01 / 03</div>
-    <h2 class="section-title">Dataset Coverage &amp; Justification for the 2006–2017 Window</h2>
-    <p class="section-desc" style="margin-bottom:12px;">
-      The <strong>full unfiltered dataset (1970–2018)</strong> contains <strong>146,914,257 listening records</strong> across <strong>2,684 distinct users</strong>, spanning from <code>1970-01-01 00:00:00 UTC</code> to <code>2018-07-24 16:57:19 UTC</code>.
-    </p>
-    <p class="section-desc">
-      The <strong>scoped dataset (2006–2017)</strong> covers 12 years of listening records. The analysis excludes 1970 Unix Epoch placeholders (369,886 records), sparse pre-2005 outliers, the partial 2005 ramp-up year, and the truncated 2018 year, retaining <strong>138,695,873 records (94.41%)</strong> across <strong>2,039 distinct users</strong>.
-    </p>
+    <div class="stage-sticky-top">
+      <div class="stage-header">
+        <div class="stage-eyebrow">STEP 01 / 03</div>
+        <h2 class="section-title">Dataset Coverage &amp; Analysis Window</h2>
+        <p class="section-desc">
+          The full unfiltered dataset (1970–2018) contains 146,914,257 listening records across 2,684 distinct users, spanning from <code>1970-01-01 00:00:00 UTC</code> to <code>2018-07-24 16:57:19 UTC</code>.
+        </p>
+        <p class="section-desc">
+          To establish a clean observation baseline, the <strong>scoped 2006–2017 window</strong> excludes 1970 Unix Epoch placeholders (369,886 records), sparse pre-2005 outliers, the partial 2005 ramp-up year, and the truncated 2018 year. This retains <strong>94.41% of all records</strong> (138,695,873) across 2,039 distinct users.
+        </p>
+      </div>
+
+      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="step1" aria-label="Data Overview Key Metrics"></div>
+    </div>
 
     <div class="grid-2">
       <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Yearly Listening Volume chart" onclick="openChartModal('volume')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('volume');}">
@@ -1685,7 +2528,7 @@
           </span>
         </div>
         <p class="chart-takeaway">
-          Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.
+          Recorded listening volume rises across each full calendar year in the 2006–2017 observation window.
         </p>
       </div>
 
@@ -1702,7 +2545,7 @@
           </span>
         </div>
         <p class="chart-takeaway">
-          Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.
+          Distinct users with recorded listens increase across each full calendar year in the 2006–2017 window.
         </p>
       </div>
     </div>
@@ -1746,14 +2589,20 @@
 
   <!-- TAB 2: STEP 2 -->
   <section id="tab-step2" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">STEP 02 / 03</div>
-    <h2 class="section-title">Inactivity &amp; Return Patterns</h2>
-    <p class="section-desc" style="margin-bottom:12px;">
-      This analysis examines periods of inactivity followed by a return to listening, referred to as completed inactivity gaps.
-    </p>
-    <p class="section-desc">
-      Summary statistics are calculated per user for gaps of at least one day, then aggregated across <strong>1,972 eligible users</strong>.
-    </p>
+    <div class="stage-sticky-top">
+      <div class="stage-header">
+        <div class="stage-eyebrow">STEP 02 / 03</div>
+        <h2 class="section-title">Inactivity &amp; Return Patterns</h2>
+        <p class="section-desc">
+          Listening records are first aggregated into daily activity for each user. This step examines intervals of at least one day between consecutive active listening dates, referred to as &ldquo;completed inactivity gaps&rdquo;. Summary statistics are calculated per user, then aggregated across <strong>1,972 eligible users</strong>.
+        </p>
+        <p class="section-desc">
+          The aim is to assess whether these patterns can support a reliable <strong>time-to-churn threshold</strong>.
+        </p>
+      </div>
+
+      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="step2" aria-label="Inactivity and Returns Key Metrics"></div>
+    </div>
 
     <!-- ROW 1: 1. MEDIAN INACTIVITY GAPS + SIDE SUMMARY -->
     <div class="step2-split">
@@ -1769,50 +2618,47 @@
             </svg>
           </span>
         </div>
+        <div class="chart-chips-footer">
+          <div class="stat-chips" aria-label="User-level median inactivity gap percentiles">
+            <span class="stat-chip amber">P50: 1 day</span>
+            <span class="stat-chip emerald">P75: 3 days</span>
+            <span class="stat-chip amber">P90: 5 days</span>
+            <span class="stat-chip emerald">P95: 8.7 days</span>
+            <span class="stat-chip emerald">P99: 22.4 days</span>
+          </div>
+        </div>
       </div>
 
       <aside class="narrative-side-card" aria-label="Habitual listening frequency summary">
-        <div class="side-eyebrow">01 &middot; HABITUAL GAPS</div>
+        <div class="side-eyebrow">2.1 &middot; HABITUAL GAPS</div>
         <h3>Most users listen at short intervals</h3>
         <p>
           Most users have short intervals between recorded listens. Across the <strong>1,972 eligible users</strong>, the typical user's median completed gap is just <strong>1 day</strong>, and 90% of users have a median gap of <strong>5 days</strong> or fewer.
         </p>
         <p>
-          This frequent-listening baseline raises the key question explored below: how often do these same listeners take extended breaks and later return?
+          This frequent-listening baseline raises the key question explored in the next steps:<br>
+          <em style="color:var(--text-primary);">&ldquo;How often do these same listeners take breaks of 30 days or longer and later return?&rdquo;</em>
         </p>
-        <div class="stat-chips" aria-label="User-level median inactivity gap percentiles">
-          <span class="stat-chip amber">P50: 1 day</span>
-          <span class="stat-chip emerald">P75: 3 days</span>
-          <span class="stat-chip amber">P90: 5 days</span>
-          <span class="stat-chip emerald">P95: 8.7 days</span>
-          <span class="stat-chip emerald">P99: 22.4 days</span>
-        </div>
       </aside>
     </div>
 
     <!-- ROW 2: 2. KEY TAKEAWAY LEFT · EXTENDED INACTIVITY CHART RIGHT -->
     <div class="step2-split reverse">
       <aside class="narrative-side-card" aria-label="Extended inactivity and return patterns summary">
-        <div class="side-eyebrow">02 &middot; EXTENDED BREAKS &amp; RETURNS</div>
+        <div class="side-eyebrow">2.2 &middot; EXTENDED BREAKS &amp; RETURNS</div>
         <h3>Extended breaks followed by returns are common</h3>
         <p>
-          Although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. Notably, <strong>18.66% of the analysed users (368 of 1,972) experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity</strong>.
+          Although users typically have short intervals between recorded listens, extended breaks followed by returns are relatively common. <strong>18.66% of eligible users (368 of 1,972) had at least one completed inactivity gap of 365 days or longer before returning to recorded listening activity.</strong>
         </p>
         <p>
-          Across shorter thresholds, <strong>65.01%</strong> took a completed break of at least 30 days and <strong>43.26%</strong> took at least 90 days. Historical completed gaps alone therefore do not establish a reliable behavioural churn threshold.
+          At shorter thresholds, <strong>65.01%</strong> had a completed break of at least <strong>30 days</strong>, and <strong>43.26%</strong> had one of at least <strong>90 days</strong>.
         </p>
-        <div class="local-cohort-strip" id="hiatus-local-stats" aria-live="polite">
-          <div class="local-cohort-stat">
-            <div class="lbl" id="local-users-label">Users (&ge;365d cohort)</div>
-            <div class="val accent-primary" id="local-users-value">368</div>
-            <div class="sub" id="local-users-sub">18.66% of 1,972 eligible</div>
-          </div>
-          <div class="local-cohort-stat">
-            <div class="lbl" id="local-records-label">Records (&ge;365d cohort)</div>
-            <div class="val" id="local-records-value">15,690,428</div>
-            <div class="sub" id="local-records-sub">11.31% of 138.70M scoped</div>
-          </div>
-        </div>
+        <p>
+          These observed returns show why a prolonged gap alone is insufficient evidence of churn. A substantial proportion of eligible users (<strong>18.66%</strong>) experienced a break of at least 365 days followed by a return to recorded listening activity.
+        </p>
+        <p>
+          <strong>The next step examines each user&rsquo;s longest completed break</strong> to explore how widely the duration of these breaks varies across users.
+        </p>
       </aside>
 
       <div class="card interactive-chart-card">
@@ -1832,10 +2678,23 @@
             </button>
           </div>
 
+          <div class="local-cohort-strip" id="hiatus-local-stats" aria-live="polite" style="margin:0 0 12px;">
+            <div class="local-cohort-stat">
+              <div class="lbl" id="local-records-label">Records (&ge;365d cohort)</div>
+              <div class="val" id="local-records-value">15,690,428</div>
+              <div class="sub" id="local-records-sub">11.31% of 138.70M scoped</div>
+            </div>
+            <div class="local-cohort-stat">
+              <div class="lbl" id="local-users-label">Users (&ge;365d cohort)</div>
+              <div class="val accent-primary" id="local-users-value">368</div>
+              <div class="sub" id="local-users-sub">18.66% of 1,972 eligible</div>
+            </div>
+          </div>
+
           <div class="threshold-inspector-bar">
             <div class="threshold-slider-head">
               <label for="hiatus-slider" class="threshold-slider-label">Minimum Inactivity Gap</label>
-              <span id="hiatus-compact-readout" class="threshold-compact-result">&ge; 365 days &middot; <span style="color:var(--accent-primary);font-weight:700;">18.66%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong style="color:var(--accent-emerald);">368</strong> of 1,972 users)</span></span>
+              <span id="hiatus-compact-readout" class="threshold-compact-result">&ge; 365 days</span>
             </div>
             <input type="range" id="hiatus-slider" class="threshold-range" min="-1" max="12" step="1" value="11" aria-label="Minimum inactivity gap threshold" oninput="setHiatusIndex(this.value)">
             <div class="threshold-range-ticks" aria-hidden="true">
@@ -1844,7 +2703,7 @@
             </div>
           </div>
 
-          <div class="interactive-svg-wrap" id="hiatus-svg-wrap" style="margin-top:auto;">
+          <div class="interactive-svg-wrap" id="hiatus-svg-wrap" style="margin-top:4px;">
             <svg id="hiatus-interactive-svg" viewBox="0 0 680 230" role="img" aria-label="Interactive bar chart of extended inactivity gap incidence across users"></svg>
             <div id="hiatus-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
           </div>
@@ -1854,9 +2713,9 @@
 
     <!-- ROW 3: 3. MAXIMUM INACTIVITY GAPS CHART LEFT · KEY TAKEAWAY & CONCLUSION RIGHT -->
     <div class="step2-split">
-      <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of User-Level Maximum Inactivity Gaps chart" onclick="openChartModal('usermax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('usermax');}">
-        <div class="svg-frame" data-themed-svg="../figures/user_max_inactivity_gaps.svg?v=23" data-svg-alt="Distribution of User-Level Maximum Inactivity Gaps" style="border-bottom:none;">
-          <img src="../figures/user_max_inactivity_gaps.svg?v=23" alt="Distribution of User-Level Maximum Inactivity Gaps">
+      <div class="card chart-card-clickable" tabindex="0" role="button" aria-label="Enlarge Distribution of Users’ Longest Inactivity Gaps chart" onclick="openChartModal('usermax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('usermax');}">
+        <div class="svg-frame" data-themed-svg="../figures/user_max_inactivity_gaps.svg?v=23" data-svg-alt="Distribution of Users’ Longest Inactivity Gaps" style="border-bottom:none;">
+          <img src="../figures/user_max_inactivity_gaps.svg?v=23" alt="Distribution of Users’ Longest Inactivity Gaps">
           <span class="expand-icon-btn" aria-hidden="true">
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="10 2 14 2 14 6"></polyline>
@@ -1866,25 +2725,32 @@
             </svg>
           </span>
         </div>
+        <div class="chart-chips-footer" aria-label="User-level maximum inactivity gap percentiles">
+          <div class="stat-chips">
+            <span class="stat-chip amber">P50: 60 days</span>
+            <span class="stat-chip emerald">P75: 242 days</span>
+            <span class="stat-chip amber">P90: 664.6 days</span>
+          </div>
+          <div class="stat-chips">
+            <span class="stat-chip emerald">P95: 1,103.2 days</span>
+            <span class="stat-chip emerald">P99: 2,120.5 days</span>
+            <span class="stat-chip emerald">Max: 3,507 days</span>
+          </div>
+        </div>
       </div>
 
-      <aside class="narrative-side-card" aria-label="Maximum gaps and basis for Step 3">
-        <div class="side-eyebrow">03 &middot; MAXIMUM GAPS &amp; BASIS FOR STEP 3</div>
+      <aside class="narrative-side-card" aria-label="Longest gaps and basis for Step 3">
+        <div class="side-eyebrow">2.3 &middot; LONGEST GAPS &amp; BASIS FOR STEP 3</div>
         <h3>Longest completed breaks span years</h3>
         <p>
-          Each eligible user's longest completed break varies widely, from a few days to nearly a decade — with a median maximum gap of <strong>60 days</strong>, a 90th percentile of <strong>664.6 days</strong>, and a global maximum of <strong>3,507 days</strong>.
+          Users&rsquo; longest completed inactivity gaps vary widely, with a median of <strong>60 days</strong>, a 90th percentile of <strong>664.6 days</strong>, and an overall longest gap of <strong>3,507 days</strong>.
         </p>
         <p>
-          Because completed inactivity gaps capture only breaks followed by an observed return, they exclude users' final, ongoing inactivity periods. Therefore, <strong>Step 3 investigates users' final inactivity periods</strong> through the 31 December 2017 observation cutoff.
+          These gaps do not necessarily mean users stopped listening to music or using ListenBrainz, as they may track their listening inconsistently or upload listening histories retrospectively. The data describes recorded listening patterns but does not, on its own, reliably establish user churn or platform engagement.
         </p>
-        <div class="stat-chips" aria-label="User-level maximum inactivity gap percentiles">
-          <span class="stat-chip amber">P50: 60 days</span>
-          <span class="stat-chip emerald">P75: 242 days</span>
-          <span class="stat-chip amber">P90: 664.6 days</span>
-          <span class="stat-chip emerald">P95: 1,103.2 days</span>
-          <span class="stat-chip emerald">P99: 2,120.5 days</span>
-          <span class="stat-chip emerald">Max: 3,507 days</span>
-        </div>
+        <p>
+          To explore these recorded listening patterns further, <strong>Step 3 examines users&rsquo; final inactivity periods</strong>, measured from each user&rsquo;s last recorded listening date to the observation cutoff of <strong>31 December 2017</strong>.
+        </p>
       </aside>
     </div>
     <div class="stage-next-row">
@@ -1896,82 +2762,210 @@
 
   <!-- TAB 3: STEP 3 -->
   <section id="tab-step3" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">STEP 03 / 03</div>
-    <h2 class="section-title">Final Inactivity &amp; Pre-Disengagement Behaviour Analysis</h2>
-    <p class="section-desc">
-      This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive), alongside their three most recent completed inactivity gaps and listening frequency during their final three months (<code>active_days_per_month_1..3</code>).
-    </p>
-
-    <div class="card" id="sample-data-card" style="margin-bottom:20px;">
-      <h3>Sample Data — 10 Longest Final Inactivity Periods</h3>
-      <p class="sub">Top 10 users ranked by final inactivity duration (descending).</p>
-      <div class="table-wrap" id="transposed-top10-wrap"></div>
-    </div>
-
-    <div class="profile-spotlight" id="profile-spotlight">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <div>
-          <span class="badge cyan" id="spot-segment">top10_longest_final_inactivity</span>
-          <h3 style="display:inline-block;margin-left:8px;font-size:17px;font-weight:600;color:var(--text-primary);" id="spot-user">User: Dtach</h3>
-        </div>
-        <div style="font-size:13px;color:var(--text-muted);">Select any user row in the table below to inspect their profile</div>
+    <div class="stage-sticky-top">
+      <div class="stage-header">
+        <div class="stage-eyebrow">STEP 03 / 03</div>
+        <h2 class="section-title">Final Inactivity &amp; Prior Listening Patterns</h2>
+        <p class="section-desc">
+          This step examines final inactivity periods across all 2,039 users, measured from each user’s last recorded listening date to the observation cutoff of <strong>31 December 2017</strong>.
+        </p>
+        <p class="section-desc">
+          Each profile is examined alongside its three most recent completed inactivity gaps and the number of active listening days in three consecutive 30-day periods ending on its last recorded listening date.
+        </p>
       </div>
-      <div class="spotlight-grid" id="spot-grid"></div>
+
+      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="step3" aria-label="Final Inactivity Key Metrics"></div>
     </div>
 
-    <div class="card">
-      <h3>Interactive User Profile Explorer (50 Representative Profiles from BigQuery)</h3>
-      <p class="sub">Includes the Top 10 longest final-inactivity users plus 40 stratified profiles across sporadic, intermediate, moderate, and high-frequency active users (50 selected examples; not all 2,039 scoped users).</p>
-      <div class="controls-bar">
-        <div class="control-group">
-          <label for="segment-filter">Cohort Segment:</label>
+    <!-- 3.1: FINAL INACTIVITY DISTRIBUTION -->
+    <div class="card" style="padding:18px 22px;margin-bottom:20px;">
+      <div class="side-eyebrow" style="font-size:var(--text-step);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-primary);margin-bottom:6px;">3.1 &middot; FINAL INACTIVITY DISTRIBUTION</div>
+      <h3 style="font-size:var(--text-section);font-weight:600;color:var(--text-primary);margin:0 0 8px;line-height:1.3;">Most final gaps are short, with a long right-censored tail</h3>
+      <p class="explorer-desc" style="margin-bottom:8px;">
+        Across all <strong>2,039 scoped users</strong>, final inactivity periods are <strong>right-censored at the observation cutoff of 31 December 2017</strong>. <strong>69.6%</strong> (1,419 users) have a final inactivity period under 90 days&mdash;including <strong>32.8%</strong> (669 users) active on the cutoff date&mdash;and <strong>90.3%</strong> fall under 180 days.
+      </p>
+      <p class="explorer-desc" style="margin-bottom:0;">
+        The remaining <strong>9.7%</strong> form a long right-hand tail extending to <strong>3,657 days</strong>, with <strong>62 users (3.0%)</strong> having no recorded listening activity for <strong>1,080 days or longer</strong>.
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card interactive-chart-card chart-card-clickable" style="margin-bottom:0;display:flex;flex-direction:column;" tabindex="0" role="button" aria-label="Enlarge Distribution of Users’ Final Inactivity Periods chart" onclick="openChartModal('finalEcdf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartModal('finalEcdf');}">
+        <div class="interactive-chart-surface" style="border-bottom:none;flex:1;display:flex;flex-direction:column;">
+          <span class="expand-icon-btn" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="10 2 14 2 14 6"></polyline>
+              <polyline points="6 14 2 14 2 10"></polyline>
+              <line x1="14" y1="2" x2="9.5" y2="6.5"></line>
+              <line x1="2" y1="14" x2="6.5" y2="9.5"></line>
+            </svg>
+          </span>
+          <div class="interactive-chart-header" style="margin-bottom:8px;padding-right:26px;">
+            <div class="interactive-chart-title-group">
+              <h3 class="interactive-chart-title">Distribution of Users&rsquo; Final Inactivity Periods</h3>
+              <span class="info-tip-wrap" onclick="event.stopPropagation()">
+                <button type="button" class="info-tip-btn" aria-label="Final inactivity ECDF definition" aria-describedby="final-ecdf-info-tip" onclick="event.stopPropagation()">i</button>
+                <span id="final-ecdf-info-tip" class="info-tip-popup" role="tooltip">
+                  Empirical cumulative distribution (ECDF) of final inactivity periods across all 2,039 scoped users, measured from each user&rsquo;s last recorded listening date to 31 December 2017.
+                </span>
+              </span>
+            </div>
+          </div>
+          <div class="interactive-svg-wrap" id="final-ecdf-svg-wrap" style="margin-top:auto;margin-bottom:auto;">
+            <svg id="final-ecdf-svg" viewBox="0 0 680 360" role="img" aria-label="Cumulative distribution line chart of final inactivity periods across 2,039 scoped users"></svg>
+          </div>
+        </div>
+        <div class="chart-chips-footer" aria-label="User-level final inactivity percentiles">
+          <div class="stat-chips">
+            <span class="stat-chip amber">P50: 8 days</span>
+            <span class="stat-chip emerald">P75: 123 days</span>
+            <span class="stat-chip amber">P90: 171 days</span>
+          </div>
+          <div class="stat-chips">
+            <span class="stat-chip emerald">P95: 660 days</span>
+            <span class="stat-chip emerald">P99: 2,285.5 days</span>
+            <span class="stat-chip emerald">Max: 3,657 days</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card interactive-chart-card" style="margin-bottom:0;display:flex;flex-direction:column;">
+        <div class="interactive-chart-surface" style="border-bottom:none;flex:1;display:flex;flex-direction:column;">
+          <div class="interactive-chart-header" style="margin-bottom:8px;">
+            <div class="interactive-chart-title-group">
+              <h3 class="interactive-chart-title">Final Inactivity Periods by 90-Day Interval</h3>
+              <span class="info-tip-wrap">
+                <button type="button" class="info-tip-btn" aria-label="Final inactivity interval distribution definition" aria-describedby="final-dist-info-tip">i</button>
+                <span id="final-dist-info-tip" class="info-tip-popup" role="tooltip">
+                  Share of all 2,039 scoped users in each 90-day final inactivity interval through 31 December 2017. Values of 1,080 days or more are grouped into the final bar. Clicking any user in the explorer below highlights their interval in purple.
+                </span>
+              </span>
+            </div>
+            <span id="final-dist-selected-pill" class="selected-user-pill" hidden></span>
+          </div>
+          <div class="interactive-svg-wrap" id="final-dist-svg-wrap" style="margin-top:auto;margin-bottom:auto;">
+            <svg id="final-dist-svg" viewBox="0 0 680 360" role="img" aria-label="Bar chart showing the distribution of final inactivity periods in 90-day intervals across 2,039 scoped users"></svg>
+            <div id="final-dist-tooltip" class="chart-tooltip multiline" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="chart-chips-footer" aria-label="Final inactivity interval highlights">
+          <div class="stat-chips">
+            <span class="stat-chip emerald">0d (Active on cutoff): 32.8%</span>
+            <span class="stat-chip amber">&lt; 90d: 69.6%</span>
+          </div>
+          <div class="stat-chips">
+            <span class="stat-chip amber">&lt; 180d: 90.3%</span>
+            <span class="stat-chip emerald">&ge; 1,080d: 3.0% (62 users)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2: INTERACTIVE USER PROFILE EXPLORER -->
+    <div class="card" style="padding:18px 22px;margin-bottom:16px;">
+      <div class="side-eyebrow" style="font-size:var(--text-step);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-primary);margin-bottom:6px;">3.2 &middot; USER PROFILE EXPLORER</div>
+      <h3 style="font-size:var(--text-section);font-weight:600;color:var(--text-primary);margin:0 0 8px;line-height:1.3;">Interactive User Profile Explorer</h3>
+      <p class="explorer-desc" style="margin-bottom:8px;">
+        Explore <strong>50 selected user profiles</strong>: The 10 with the longest final inactivity periods, 10 long-tenure users (8–12y span) with contrasting activity and volume, 8 high-volume users with multi-year breaks, 2 extreme bulk-upload examples, and 20 additional examples across extended, intermediate, and recent activity.
+      </p>
+      <p class="explorer-desc" style="margin-bottom:0;">
+        These profiles illustrate different recorded listening patterns and are not a statistically representative sample of all <strong>2,039 scoped users</strong>.
+      </p>
+    </div>
+
+    <div class="sticky-table-section" id="profiles-sticky-section">
+      <div class="controls-bar" id="profiles-controls-bar">
+        <div class="control-group" style="flex-wrap:wrap;gap:10px;">
+          <label for="segment-filter">User Group:</label>
           <select id="segment-filter" onchange="renderProfilesTable()">
-            <option value="all">All 50 Representative Profiles</option>
+            <option value="all">All 50 Selected Profiles</option>
             <option value="top10_longest_final_inactivity">Top 10 Longest Final Inactivity (2,829–3,657d)</option>
-            <option value="sporadic_or_extended_inactivity">Sporadic / Extended Inactivity (372–2,797d)</option>
+            <option value="long_tenure_contrasting_patterns">Long-Tenure Contrasting Activity &amp; Volume (8–12y span)</option>
+            <option value="high_volume_long_breaks">High-Volume Users with Multi-Year Breaks (8–12y span)</option>
+            <option value="bulk_upload_or_extreme_burst">Bulk Upload / Extreme Burst (30K–45K events/day)</option>
+            <option value="sporadic_or_extended_inactivity">Extended Inactivity (372–2,797d)</option>
             <option value="intermediate_final_inactivity">Intermediate Final Inactivity (71–179d)</option>
-            <option value="recent_active_moderate_frequency">Recent-Active Moderate Frequency (2–27d)</option>
-            <option value="recent_active_high_frequency">Recent-Active High Frequency (0d — Active on 31 Dec 2017)</option>
+            <option value="recent_active_moderate_frequency">Recent Activity (2–27d Final Gap)</option>
+            <option value="recent_active_high_frequency">Active on Cutoff (0d — 31 Dec 2017)</option>
           </select>
+          <div class="quick-filter-group" role="group" aria-label="Quick irregularity filters">
+            <button type="button" class="quick-filter-btn" data-segment="long_tenure_contrasting_patterns" aria-pressed="false" onclick="toggleProfileQuickFilter('long_tenure_contrasting_patterns')">Long-Tenure Contrast</button>
+            <button type="button" class="quick-filter-btn" data-segment="high_volume_long_breaks" aria-pressed="false" onclick="toggleProfileQuickFilter('high_volume_long_breaks')">Multi-Year Breaks</button>
+            <button type="button" class="quick-filter-btn" data-segment="bulk_upload_or_extreme_burst" aria-pressed="false" onclick="toggleProfileQuickFilter('bulk_upload_or_extreme_burst')">Bulk Uploads</button>
+          </div>
         </div>
         <div class="control-group">
-          <label for="user-search">Search User:</label>
-          <input type="search" id="user-search" placeholder="Filter sample..." oninput="renderProfilesTable()">
           <span class="badge neutral" id="profiles-count-badge">50 of 50 sample shown</span>
         </div>
       </div>
-      <div class="table-wrap collapsed-scroll" id="profiles-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>User</th>
-              <th>First Active Date</th>
-              <th>Last Active Date</th>
-              <th class="num">Total Active Days</th>
-              <th class="num">Total Listening Events</th>
-              <th class="num">Final Inactivity (days)</th>
-              <th class="num">Previous Gap 1 (days)</th>
-              <th class="num">Previous Gap 2 (days)</th>
-              <th class="num">Previous Gap 3 (days)</th>
-              <th class="num">Active Days — Window 1</th>
-              <th class="num">Active Days — Window 2</th>
-              <th class="num">Active Days — Window 3</th>
-            </tr>
-          </thead>
-          <tbody id="profiles-tbody"></tbody>
-        </table>
-      </div>
-      <div class="table-expand-row" id="profiles-expand-wrap" style="display:none;">
-        <button type="button" class="btn-secondary" id="profiles-toggle-btn" onclick="toggleProfilesTable()"></button>
-      </div>
-      <p class="table-footnote">Window 1 is the 30 days ending on each user's last recorded active date (L&minus;29 to L); Windows 2 and 3 precede it (L&minus;59 to L&minus;30 and L&minus;89 to L&minus;60). Em dash (&mdash;) indicates unavailable history, distinct from 0.</p>
-    </div>
 
-    <div class="callout amber" style="margin-top:20px;">
-      <strong>Step 3 Evaluation:</strong><br>
-      The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.<br><br>
-      Since ListenBrainz is a voluntary music-tracking platform, users can either track their listening activity continuously or upload their listening history retrospectively. Consequently, prolonged gaps in recorded activity do not necessarily indicate actual inactivity or disengagement from the platform. As a result, inactivity gaps and listening frequencies cannot be reliably interpreted as definitive measures of user engagement or churn based on the available records alone.
+      <div id="profiles-frame-stage">
+        <div class="table-wrap collapsed-scroll" id="profiles-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>First &rarr; Last Active</th>
+                <th class="num">Active Days</th>
+                <th class="num">Listening Events</th>
+                <th class="num">Events / Active Day</th>
+                <th class="num">Final Gap</th>
+                <th class="num">Prev Gap 1 / 2 / 3 (days)</th>
+                <th class="num">Active Days (P1 / P2 / P3)</th>
+              </tr>
+            </thead>
+            <tbody id="profiles-tbody"></tbody>
+          </table>
+        </div>
+        <div id="profiles-col-frames" class="col-frames-overlay" aria-hidden="true"></div>
+      </div>
     </div>
+    <div class="table-expand-row" id="profiles-expand-wrap" style="display:none;">
+      <button type="button" class="btn-secondary" id="profiles-toggle-btn" onclick="toggleProfilesTable()"></button>
+    </div>
+    <p class="table-footnote">P1 is the 30 days ending on each user&rsquo;s last recorded active date (L&minus;29 to L); P2 and P3 precede it (L&minus;59 to L&minus;30 and L&minus;89 to L&minus;60).<br>Em dash (&mdash;) indicates unavailable history, distinct from 0.</p>
+
+    <section class="callout amber combined-eval-card" aria-labelledby="combined-eval-heading">
+      <div class="combined-eval-head">
+        <h3 id="combined-eval-heading">Long listening breaks do not establish churn</h3>
+        <div class="combined-eval-subtitle">Combined evidence from Steps 2 and 3</div>
+        <p class="combined-eval-intro">
+          Select a completed-break cohort on the left to inspect how those same users ended the observation window on 31 December 2017.
+        </p>
+      </div>
+
+      <div class="eval-linked-box" role="region" aria-label="Linked cohort comparison between Step 2 longest completed break and Step 3 final inactivity">
+        <div class="eval-linked-grid">
+          <div class="eval-panel">
+            <div class="eval-panel-head">
+              <div class="eval-panel-title">Longest completed break</div>
+              <div class="eval-panel-sub">Select a cohort &middot; Share of 1,972 eligible users</div>
+            </div>
+            <div class="cohort-bar-list" id="step2-cohort-bars" role="group" aria-label="Completed break cohorts"></div>
+          </div>
+
+          <div class="eval-panel">
+            <div class="eval-panel-head">
+              <div class="eval-panel-title">Final inactivity at 31 Dec 2017</div>
+              <div class="eval-panel-sub" id="step3-cohort-sub">&ge; 365d cohort &middot; 368 users (share of selected cohort &middot; circle area proportional to %)</div>
+            </div>
+            <div class="outcome-bubbles-grid" id="step3-outcome-bubbles" role="img" aria-label="Proportional circles showing final inactivity distribution for the selected cohort"></div>
+            <p class="eval-dynamic-summary" id="step3-dynamic-summary" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="eval-qualification">
+        Recorded inactivity cannot reliably distinguish platform disengagement from interrupted tracking or retrospective submissions, and final inactivity intervals are right-censored at 31 December 2017.
+      </p>
+
+      <details class="eval-disclosure">
+        <summary>Why listening history cannot establish churn</summary>
+        <div class="eval-disclosure-body">
+          Because ListenBrainz relies on voluntary scrobbling and retrospective history uploads, recorded activity mixes listening behaviour with data-submission behaviour. In the sampled user profiles, extreme daily record counts (30K–45K events/day) are consistent with retrospective bulk uploads rather than real-time listening, while multi-year gaps followed immediately by near-daily activity are consistent with interrupted tracking rather than permanent disengagement.
+        </div>
+      </details>
+    </section>
     <div class="stage-next-row">
       <button type="button" class="btn-primary-subtle" onclick="switchTab('conclusion', document.querySelector('.tab-btn[data-tab=&quot;conclusion&quot;]'), true); window.scrollTo({ top: 0, behavior: 'smooth' });">
         Continue to Conclusion <span aria-hidden="true">&rarr;</span>
@@ -1981,11 +2975,17 @@
 
   <!-- TAB 4: CONCLUSION -->
   <section id="tab-conclusion" class="section-panel" role="tabpanel">
-    <div class="stage-eyebrow">CONCLUSION</div>
-    <h2 class="section-title">Conclusion &amp; Analytical Decision</h2>
-    <p class="section-desc">
-      Synthesis of findings across Step 1, Step 2, and Step 3 and the decision to discontinue churn threshold modelling.
-    </p>
+    <div class="stage-sticky-top">
+      <div class="stage-header">
+        <div class="stage-eyebrow">CONCLUSION</div>
+        <h2 class="section-title">Conclusion &amp; Analytical Decision</h2>
+        <p class="section-desc">
+          Synthesis of findings across Step 1, Step 2, and Step 3 and the methodological decision to discontinue churn analysis.
+        </p>
+      </div>
+
+      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="conclusion" aria-label="Conclusion Key Metrics"></div>
+    </div>
     <div class="conclusion-grid">
       <div class="card conclusion-card">
         <div class="side-eyebrow">ORIGINAL RESEARCH QUESTIONS</div>
@@ -1998,65 +2998,56 @@
           <li>How could user disengagement and churn be prevented?</li>
         </ul>
         <p>
-          Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records alone cannot establish.
+          Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records in this dataset cannot establish.
         </p>
       </div>
 
       <div class="card conclusion-card">
         <div class="side-eyebrow">ANALYTICAL DECISION</div>
-        <h3>Discontinue unsupported churn modelling</h3>
+        <h3>Discontinue unsupported churn analysis</h3>
         <div class="callout" style="margin:0;">
           <p class="conclusion-decision">
             Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
           </p>
         </div>
         <p>
-          Historical listening records describe activity and completed return patterns well, but voluntary scrobbling and retrospective uploads mean recorded inactivity gaps do not reliably identify disengagement.
-        </p>
-        <p>
-          Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can guide the direction of an investigation and inform when to stop rather than force an unsupported metric.
+          Recorded inactivity was initially treated as a potential proxy for user churn. However, further investigation showed that the available listening records could not reliably distinguish platform disengagement from inconsistent tracking or retrospective uploads. The proposed measure therefore lacked sufficient validity for estimating churn.
         </p>
       </div>
     </div>
 
-    <div class="card conclusion-card">
+    <div class="card conclusion-card" style="margin-bottom:var(--space-section);">
+      <div class="side-eyebrow">KEY TAKEAWAY</div>
+      <p>
+        Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can guide the direction of an investigation and inform when to stop rather than force an unsupported metric.
+      </p>
+    </div>
+
+    <div class="card conclusion-card" style="margin-bottom:0;">
       <div class="side-eyebrow">PROPOSED FUTURE EVIDENCE</div>
-      <h3>What a future churn investigation would require</h3>
-      <p>The following are proposed data requirements for a separate future study (not present in this archive):</p>
-      <ul class="future-list">
-        <li class="future-item">
-          <strong>Direct platform activity signals</strong>
-          Session logins, page views, or playback telemetry rather than voluntary scrobble history alone.
-        </li>
-        <li class="future-item">
-          <strong>Submission-time provenance</strong>
-          Metadata separating live listening tracking from bulk or retrospective history uploads.
-        </li>
-        <li class="future-item">
-          <strong>Prospective cohort design</strong>
-          Defined sign-up cohorts and observation windows capable of measuring at-risk retention directly.
-        </li>
-      </ul>
+      <p>
+        A separate future churn investigation would require submission-time provenance&mdash;metadata separating live listening tracking from bulk or retrospective history uploads (not present in this archive).
+      </p>
     </div>
   </section>
 </main>
 
 <footer class="page-footer">
   <span>Source: ListenBrainz public listening archive (1970–2018)</span>
-  <span>Scoped window: 2006–2017 &middot; Cutoff: 31 Dec 2017 &middot; <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></span>
+  <span>Scoped window: 2006–2017 &middot; Cutoff: 31 Dec 2017 &middot; <a href="./dashboard.html">Dashboard</a> &middot; <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a> &middot; <a href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></span>
 </footer>
 
 <div id="brief-modal" class="brief-modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" onclick="if(event.target===this) closeBriefModal()">
   <div class="hex-frame-shadow">
     <div class="hex-window-outer">
-      <svg class="hex-bg-svg" viewBox="0 0 866 1000" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="hex-bg-svg" viewBox="0 0 1060 1000" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="hexBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.58"/>
             <stop offset="100%" stop-color="#ea580c" stop-opacity="0.68"/>
           </linearGradient>
         </defs>
-        <path d="M 424 9 Q 433 4 442 9 L 853 247 Q 862 252 862 262 L 862 738 Q 862 748 853 753 L 442 991 Q 433 996 424 991 L 13 753 Q 4 748 4 738 L 4 262 Q 4 252 13 247 Z" fill="var(--bg-surface)" stroke="url(#hexBorderGrad)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M 520 9 Q 530 4 540 9 L 1047 235 Q 1056 240 1056 250 L 1056 750 Q 1056 760 1047 765 L 540 991 Q 530 996 520 991 L 13 765 Q 4 760 4 750 L 4 250 Q 4 240 13 235 Z" fill="var(--bg-surface)" stroke="url(#hexBorderGrad)" stroke-width="2.8" stroke-linejoin="round"/>
       </svg>
       <div class="hex-window-inner">
         <div class="hex-window-apex">
@@ -2064,23 +3055,34 @@
           <span class="stage-eyebrow" style="margin:0;">PROJECT BRIEF</span>
         </div>
         <div class="hex-window-title-row">
-          <h2 id="brief-modal-title" class="section-title">Investigating Behavioural Churn Through Listening Data</h2>
+          <h2 id="brief-modal-title" class="section-title">Investigating Behavioural Churn Using ListenBrainz Data</h2>
           <button type="button" class="hex-window-close" aria-label="Close Project Brief" onclick="closeBriefModal()">&times;</button>
         </div>
+        <h3 class="brief-subhead">About ListenBrainz</h3>
         <p class="subtitle">
-          This project investigates whether historical listening records from 2006 to 2017 can be used to analyse behavioural churn among ListenBrainz users. The objective is to understand users' recorded listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
+          ListenBrainz is a free, open-source music listening tracking platform that collects and makes listening histories publicly available.
+        </p>
+        <h3 class="brief-subhead">Project Objective</h3>
+        <p class="subtitle">
+          This project investigates whether historical listening records from 2006–2017 can support an analysis of behavioural churn.<br>
+          It examines recorded listening activity, breaks and subsequent returns, then evaluates whether these patterns provide a reliable basis for measuring platform engagement and retention.
         </p>
         <div class="intro-questions">
-          <p>The analysis aims to address four key business questions:</p>
+          <p>Original Business Questions &mdash; The investigation began with four questions:</p>
           <ul>
             <li>What was the monthly churn rate between 2006 and 2017?</li>
             <li>Why do users take breaks from the platform, and do they eventually return?</li>
             <li>What could be done to keep users engaged with the platform?</li>
             <li>How could user disengagement and churn be prevented?</li>
           </ul>
+          <p class="brief-q-note">These questions guide the investigation. The analysis first assesses which can be answered using the available records.</p>
         </div>
         <div class="callout">
-          <strong>Initial assumption:</strong> Recorded listening activity is treated as a proxy for user engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement.
+          <strong>Initial Assumption:</strong> Recorded listening activity is initially treated as a proxy for engagement with ListenBrainz, while periods without recorded activity are considered potential indicators of disengagement. The investigation evaluates whether this assumption is supported.
+        </div>
+        <div class="brief-tools">
+          <div><strong>Data &amp; Tools</strong> ListenBrainz public listening archive &middot; Google BigQuery &middot; SQL</div>
+          <div>Analytical observation window: 2006–2017</div>
         </div>
         <div class="brief-actions">
           <button type="button" class="btn-primary-subtle" id="btn-enter-dashboard" onclick="closeBriefModal()">
@@ -2140,11 +3142,16 @@ function syncThemeToggleUi(theme) {
   const label = document.getElementById('theme-toggle-label');
   const targetIsLight = theme === 'dark';
   if (btn) {
+    const nextLabel = targetIsLight ? 'Switch to light theme' : 'Switch to dark theme';
     btn.setAttribute('aria-pressed', String(theme === 'light'));
-    btn.setAttribute('aria-label', targetIsLight ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.setAttribute('aria-label', nextLabel);
+    btn.setAttribute('title', nextLabel);
   }
-  if (icon) icon.textContent = targetIsLight ? '☀' : '☾';
-  if (label) label.textContent = targetIsLight ? 'Light theme' : 'Dark theme';
+  if (icon) {
+    icon.innerHTML = targetIsLight
+      ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+      : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+  }
 }
 
 function setTheme(theme, persist = true) {
@@ -2156,6 +3163,9 @@ function setTheme(theme, persist = true) {
   syncThemeToggleUi(next);
   if (DASHBOARD_DATA) {
     updateHiatusInspector();
+    renderFinalInactivityEcdfChart();
+    renderFinalInactivityDistChart();
+    renderCombinedTreemaps();
   }
 }
 
@@ -2258,10 +3268,19 @@ function themeSvgMarkup(rawSvg, altText, expandEcdf = false) {
   const svgEl = doc.querySelector('svg');
   if (!svgEl) return null;
   if (expandEcdf) {
-    expandEcdfVerticalRatio(svgEl, 1.18, 18);
+    expandEcdfVerticalRatio(svgEl, 1.18, -6);
+    svgEl.querySelectorAll('text').forEach((t) => {
+      const fs = parseFloat(t.getAttribute('font-size') || '0');
+      if (fs >= 15 && fs <= 19) {
+        t.setAttribute('font-size', String(fs + 1));
+      }
+    });
   }
   svgEl.querySelectorAll('text').forEach((t) => {
     const txt = (t.textContent || '').trim();
+    if (txt === 'Distribution of User-Level Maximum Inactivity Gaps') {
+      t.textContent = 'Distribution of Users\u2019 Longest Inactivity Gaps';
+    }
     if (/^(P50|P90):/.test(txt)) {
       t.setAttribute('fill', 'var(--svg-series-amber)');
       const curSize = parseFloat(t.getAttribute('font-size') || '14');
@@ -2287,23 +3306,193 @@ async function fetchSvgText(url) {
   return text;
 }
 
-function tagYearlyChartSvg(svgEl) {
+function enhanceYearlyChartSvg(svgEl) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const vbAttr = svgEl.getAttribute('viewBox');
+  const vb = vbAttr ? vbAttr.trim().split(/\s+/).map(Number) : null;
+  const shiftX = 28;
+  const shiftY = -18;
+
+  // 1. Tag every year bar, data value, and rotated x-axis year label
+  const yearGroups = [];
   svgEl.querySelectorAll('text[transform*="rotate(-90"]').forEach((lbl) => {
     const yr = (lbl.textContent || '').trim();
     if (!/^\d{4}$/.test(yr)) return;
     lbl.setAttribute('data-chart-year', yr);
     lbl.classList.add('yearly-lbl');
     const val = lbl.previousElementSibling;
+    const bar = val && val.tagName.toLowerCase() === 'text' ? val.previousElementSibling : null;
     if (val && val.tagName.toLowerCase() === 'text') {
       val.setAttribute('data-chart-year', yr);
       val.classList.add('yearly-val');
-      const bar = val.previousElementSibling;
-      if (bar && bar.tagName.toLowerCase() === 'rect') {
-        bar.setAttribute('data-chart-year', yr);
-        bar.classList.add('yearly-bar');
-      }
+    }
+    if (bar && bar.tagName.toLowerCase() === 'rect') {
+      bar.setAttribute('data-chart-year', yr);
+      bar.classList.add('yearly-bar');
+    }
+    yearGroups.push({ year: Number(yr), bar, val, lbl });
+  });
+
+  if (!vb || vb.length !== 4 || yearGroups.length === 0) return;
+
+  // 2. Extend viewBox width for the temporal axis break & trim excess vertical gap
+  svgEl.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${(vb[2] + shiftX).toFixed(1)} ${(vb[3] + shiftY).toFixed(1)}`);
+  const bgRect = svgEl.querySelector('rect');
+  if (bgRect && parseFloat(bgRect.getAttribute('width') || '0') > 500) {
+    bgRect.setAttribute('width', (parseFloat(bgRect.getAttribute('width')) + shiftX).toFixed(1));
+    bgRect.setAttribute('height', (parseFloat(bgRect.getAttribute('height')) + shiftY).toFixed(1));
+  }
+
+  // 3. Improve legend marker-to-label and inter-item spacing + match outlined bar style
+  const legendRects = Array.from(svgEl.querySelectorAll('rect')).filter(r => parseFloat(r.getAttribute('width') || '0') === 12);
+  legendRects.forEach((lr) => {
+    const baseFill = lr.getAttribute('fill');
+    if (baseFill) {
+      lr.setAttribute('fill', `color-mix(in srgb, ${baseFill} 22%, var(--svg-bg))`);
+      lr.setAttribute('stroke', baseFill);
+      lr.setAttribute('stroke-width', '2');
+      lr.setAttribute('rx', '3');
     }
   });
+  if (legendRects.length >= 2) {
+    const inclText = legendRects[0].nextElementSibling;
+    if (inclText && inclText.tagName.toLowerCase() === 'text') {
+      inclText.setAttribute('x', (parseFloat(inclText.getAttribute('x')) + 4).toFixed(1));
+    }
+    const exclRect = legendRects[1];
+    const exclText = exclRect.nextElementSibling;
+    exclRect.setAttribute('x', (parseFloat(exclRect.getAttribute('x')) + 24).toFixed(1));
+    if (exclText && exclText.tagName.toLowerCase() === 'text') {
+      exclText.setAttribute('x', (parseFloat(exclText.getAttribute('x')) + 28).toFixed(1));
+    }
+  }
+
+  // 4. Shift plot gridlines & y-axis tick labels up by shiftY, extend x2 by shiftX, bump y-tick font size
+  let baselineY = 420 + shiftY;
+  let plotTopY = 110 + shiftY;
+  const gridYs = [];
+  svgEl.querySelectorAll('line').forEach((line) => {
+    const y1 = parseFloat(line.getAttribute('y1'));
+    const y2 = parseFloat(line.getAttribute('y2'));
+    const x2 = parseFloat(line.getAttribute('x2'));
+    if (!Number.isNaN(y1) && y1 >= 95) {
+      const ny1 = y1 + shiftY;
+      line.setAttribute('y1', ny1.toFixed(1));
+      line.setAttribute('y2', (y2 + shiftY).toFixed(1));
+      if (!Number.isNaN(x2)) line.setAttribute('x2', (x2 + shiftX).toFixed(1));
+      gridYs.push(ny1);
+    }
+  });
+  if (gridYs.length) {
+    baselineY = Math.max(...gridYs);
+    plotTopY = Math.min(...gridYs);
+  }
+
+  svgEl.querySelectorAll('text').forEach((t) => {
+    if (t.hasAttribute('data-chart-year')) return;
+    const y = parseFloat(t.getAttribute('y'));
+    if (!Number.isNaN(y) && y >= 95) {
+      t.setAttribute('y', (y + shiftY).toFixed(1));
+      const fs = parseFloat(t.getAttribute('font-size') || '18');
+      if (fs >= 16 && fs <= 20) t.setAttribute('font-size', String(fs + 1));
+    }
+  });
+
+  // 5. Shift continuous 2005-2018 bars right by shiftX, all bars up by shiftY, bump label readability
+  let x2004Right = null;
+  let x2005Left = null;
+  let x1970Left = null;
+  yearGroups.forEach(({ year, bar, val, lbl }) => {
+    const dx = year >= 2005 ? shiftX : 0;
+    if (bar) {
+      const bx = parseFloat(bar.getAttribute('x')) + dx;
+      const by = parseFloat(bar.getAttribute('y')) + shiftY;
+      const bw = parseFloat(bar.getAttribute('width'));
+      const bh = parseFloat(bar.getAttribute('height') || '0');
+      const baseFill = bar.getAttribute('fill') || 'var(--svg-series-blue)';
+      bar.setAttribute('x', bx.toFixed(1));
+      bar.setAttribute('y', by.toFixed(1));
+      bar.setAttribute('rx', bh >= 10 ? '6' : '2');
+      bar.setAttribute('fill', `color-mix(in srgb, ${baseFill} 22%, var(--svg-bg))`);
+      bar.setAttribute('stroke', baseFill);
+      bar.setAttribute('stroke-width', bh >= 6 ? '2.4' : '1.4');
+      if (year === 1970) x1970Left = bx;
+      if (year === 2004) x2004Right = bx + bw;
+      if (year === 2005) x2005Left = bx;
+    }
+    if (val) {
+      const vx = parseFloat(val.getAttribute('x')) + dx;
+      const vy = parseFloat(val.getAttribute('y')) + shiftY - 1;
+      val.setAttribute('x', vx.toFixed(1));
+      val.setAttribute('y', vy.toFixed(1));
+      val.setAttribute('font-size', '14.5');
+      val.setAttribute('font-weight', '500');
+      val.setAttribute('letter-spacing', '-0.35');
+    }
+    if (lbl) {
+      const lx = parseFloat(lbl.getAttribute('x')) + dx;
+      const ly = parseFloat(lbl.getAttribute('y')) + shiftY + 2;
+      lbl.setAttribute('x', lx.toFixed(1));
+      lbl.setAttribute('y', ly.toFixed(1));
+      lbl.setAttribute('font-size', '19');
+      lbl.setAttribute('transform', `rotate(-90 ${lx.toFixed(1)} ${ly.toFixed(1)})`);
+    }
+  });
+
+  // 6. Insert subtle temporal axis-break indicator between irregular historical years (1970–2004) and continuous 2005–2018
+  if (x2004Right !== null && x2005Left !== null) {
+    const midX = (x2004Right + x2005Left) / 2;
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'temporal-axis-break');
+    g.setAttribute('aria-hidden', 'true');
+
+    const sepLine = document.createElementNS(ns, 'line');
+    sepLine.setAttribute('x1', midX.toFixed(1));
+    sepLine.setAttribute('y1', (plotTopY - 4).toFixed(1));
+    sepLine.setAttribute('x2', midX.toFixed(1));
+    sepLine.setAttribute('y2', baselineY.toFixed(1));
+    sepLine.setAttribute('stroke', 'var(--svg-axis)');
+    sepLine.setAttribute('stroke-width', '1.25');
+    sepLine.setAttribute('stroke-dasharray', '4 4');
+    sepLine.setAttribute('opacity', '0.75');
+    g.appendChild(sepLine);
+
+    // Mask baseline behind double-slash break
+    const maskRect = document.createElementNS(ns, 'rect');
+    maskRect.setAttribute('x', (midX - 7).toFixed(1));
+    maskRect.setAttribute('y', (baselineY - 5).toFixed(1));
+    maskRect.setAttribute('width', '14');
+    maskRect.setAttribute('height', '10');
+    maskRect.setAttribute('fill', 'var(--svg-bg)');
+    g.appendChild(maskRect);
+
+    [-3.5, 3.5].forEach((offset) => {
+      const slash = document.createElementNS(ns, 'line');
+      slash.setAttribute('x1', (midX + offset - 3).toFixed(1));
+      slash.setAttribute('y1', (baselineY + 6).toFixed(1));
+      slash.setAttribute('x2', (midX + offset + 3).toFixed(1));
+      slash.setAttribute('y2', (baselineY - 6).toFixed(1));
+      slash.setAttribute('stroke', 'var(--svg-axis)');
+      slash.setAttribute('stroke-width', '1.6');
+      slash.setAttribute('stroke-linecap', 'round');
+      g.appendChild(slash);
+    });
+
+    if (x1970Left !== null) {
+      const histCenterX = (x1970Left + x2004Right) / 2;
+      const note = document.createElementNS(ns, 'text');
+      note.setAttribute('x', histCenterX.toFixed(1));
+      note.setAttribute('y', (plotTopY + 12).toFixed(1));
+      note.setAttribute('fill', 'var(--text-muted)');
+      note.setAttribute('font-size', '13.5');
+      note.setAttribute('font-weight', '500');
+      note.setAttribute('text-anchor', 'middle');
+      note.textContent = 'Non-contiguous years';
+      g.appendChild(note);
+    }
+
+    svgEl.appendChild(g);
+  }
 }
 
 async function hydrateThemedSvgs() {
@@ -2317,7 +3506,7 @@ async function hydrateThemedSvgs() {
       const isYearly = url.includes('yearly_record_counts') || url.includes('yearly_distinct_users');
       const svgEl = themeSvgMarkup(raw, alt, isEcdf);
       if (!svgEl) return;
-      if (isYearly) tagYearlyChartSvg(svgEl);
+      if (isYearly) enhanceYearlyChartSvg(svgEl);
       const existingImg = frame.querySelector('img');
       if (existingImg) existingImg.replaceWith(svgEl);
     } catch (_) {
@@ -2334,14 +3523,14 @@ const ENLARGEABLE_CHARTS = {
   volume: {
     src: '../figures/yearly_record_counts_modal.svg?v=5',
     alt: 'Yearly Listening Volume (1970–2018)',
-    caption: 'Demonstrates steady growth in archived scrobbles across the 2006–2017 analysis window.',
-    stats: 'Total dataset: 146,914,257 records (1970-01-01 to 2018-07-24) | Scoped window (2006–2017): 138,695,873 records (94.41%)'
+    caption: 'Recorded listening volume rises across each full calendar year in the 2006–2017 observation window.',
+    stats: 'Total dataset: 146,914,257 records across 18 distinct calendar years (1970–2018) | Scoped window (2006–2017): 138,695,873 records (94.41%)'
   },
   users: {
     src: '../figures/yearly_distinct_users_modal.svg?v=5',
     alt: 'Annual Distinct Users (1970–2018)',
-    caption: 'Annual distinct user counts increased steadily throughout the 2006–2017 analysis window.',
-    stats: 'Total dataset: 2,684 distinct users (1970–2018) | Scoped window (2006–2017): 2,039 distinct users'
+    caption: 'Distinct users with recorded listens increase across each full calendar year in the 2006–2017 window.',
+    stats: 'Total dataset: 2,684 distinct users across 18 distinct calendar years (1970–2018) | Scoped window (2006–2017): 2,039 distinct users'
   },
   habitual: {
     src: '../figures/habitual_listening_frequency_modal.svg?v=9',
@@ -2358,7 +3547,7 @@ const ENLARGEABLE_CHARTS = {
   },
   usermax: {
     src: '../figures/user_max_inactivity_gaps_modal.svg?v=6',
-    alt: 'Distribution of User-Level Maximum Inactivity Gaps',
+    alt: 'Distribution of Users\u2019 Longest Inactivity Gaps',
     caption: 'User-level maximum completed gaps span from days to nearly a decade.',
     chips: [
       { label: 'P50: 60 days', tone: 'amber' },
@@ -2369,6 +3558,21 @@ const ENLARGEABLE_CHARTS = {
       { label: 'Max: 3,507 days', tone: 'emerald' }
     ],
     stats: 'Distribution of longest completed break per user across N = 1,972 eligible users (2006–2017)'
+  },
+  finalEcdf: {
+    inlineSvgId: 'final-ecdf-svg',
+    title: 'Distribution of Users\u2019 Final Inactivity Periods',
+    alt: 'Distribution of Users\u2019 Final Inactivity Periods',
+    caption: 'Most final inactivity periods are short (69.6% under 90 days; 90.3% under 180 days), with a long right-censored tail extending to 3,657 days.',
+    chips: [
+      { label: 'P50: 8 days', tone: 'amber' },
+      { label: 'P75: 123 days', tone: 'emerald' },
+      { label: 'P90: 171 days', tone: 'amber' },
+      { label: 'P95: 660 days', tone: 'emerald' },
+      { label: 'P99: 2,285.5 days', tone: 'emerald' },
+      { label: 'Max: 3,657 days', tone: 'emerald' }
+    ],
+    stats: 'Distribution of final inactivity periods across N = 2,039 scoped users through 31 December 2017'
   }
 };
 
@@ -2402,12 +3606,48 @@ async function openChartModal(key) {
   document.body.style.overflow = 'hidden';
   modal.querySelector('.chart-modal-close').focus();
 
+  if (cfg.inlineSvgId) {
+    const srcSvg = document.getElementById(cfg.inlineSvgId);
+    if (srcSvg) {
+      const clone = srcSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.width = '100%';
+      clone.style.height = 'auto';
+      clone.style.display = 'block';
+      // Avoid duplicate linearGradient IDs between inline chart and modal
+      const grad = clone.querySelector('#finalEcdfAreaGrad');
+      if (grad) {
+        grad.setAttribute('id', 'finalEcdfAreaGradModal');
+        clone.querySelectorAll('[fill="url(#finalEcdfAreaGrad)"]').forEach((el) => {
+          el.setAttribute('fill', 'url(#finalEcdfAreaGradModal)');
+        });
+      }
+      if (cfg.title) {
+        clone.setAttribute('viewBox', '0 -28 680 388');
+        const ns = 'http://www.w3.org/2000/svg';
+        const titleEl = document.createElementNS(ns, 'text');
+        titleEl.setAttribute('x', '16');
+        titleEl.setAttribute('y', '-6');
+        titleEl.setAttribute('fill', cssVar('--text-primary'));
+        titleEl.setAttribute('font-size', '17');
+        titleEl.setAttribute('font-weight', '650');
+        titleEl.textContent = cfg.title;
+        clone.prepend(titleEl);
+      }
+      host.innerHTML = '';
+      host.appendChild(clone);
+      return;
+    }
+  }
+
   try {
     const raw = await fetchSvgText(cfg.src);
     if (activeModalKey !== key) return;
     const isEcdf = key === 'habitual' || key === 'usermax';
+    const isYearly = key === 'volume' || key === 'users';
     const svgEl = themeSvgMarkup(raw, cfg.alt, isEcdf);
     if (svgEl) {
+      if (isYearly) enhanceYearlyChartSvg(svgEl);
       host.innerHTML = '';
       host.appendChild(svgEl);
       return;
@@ -2432,8 +3672,8 @@ function computeBriefButtonOffset() {
   const hex = document.querySelector('#brief-modal .hex-frame-shadow');
   if (!btn || !hex) return;
   const btnRect = btn.getBoundingClientRect();
-  const tx = (btnRect.left + btnRect.width / 2) - (window.innerWidth / 2);
-  const ty = (btnRect.top + btnRect.height / 2) - (window.innerHeight / 2);
+  const tx = ((btnRect.left + btnRect.width / 2) - (window.innerWidth / 2)) * 0.22;
+  const ty = ((btnRect.top + btnRect.height / 2) - (window.innerHeight / 2)) * 0.22;
   hex.style.setProperty('--hex-tx', `${tx.toFixed(1)}px`);
   hex.style.setProperty('--hex-ty', `${ty.toFixed(1)}px`);
 }
@@ -2467,7 +3707,7 @@ function closeBriefModal() {
     void briefBtn.offsetWidth;
     setTimeout(() => {
       briefBtn.classList.add('brief-btn-pulse');
-    }, 470);
+    }, 220);
   }
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
@@ -2485,9 +3725,6 @@ document.addEventListener('keydown', e => {
    TABS (WAI-ARIA KEYBOARD SUPPORT)
    ========================================================= */
 function renderStageKpis(tabId) {
-  const strip = document.getElementById('kpi-strip');
-  if (!strip || tabId === 'brief') return;
-
   const s3 = DASHBOARD_DATA?.step3_profiles?.summary_stats;
   const prev = DASHBOARD_DATA?.step3_profiles?.previous_gap_1_comparison;
   const activeCutoffUsers = s3 ? s3.active_on_cutoff_0d_users.toLocaleString('en-US') : '669';
@@ -2495,42 +3732,124 @@ function renderStageKpis(tabId) {
   const finalGtPct = prev ? `${Number(prev.final_gt_previous_gap_1_pct).toFixed(1)}%` : '53.1%';
   const finalGtUsers = prev ? prev.final_gt_previous_gap_1_users.toLocaleString('en-US') : '1,048';
 
+  const KPI_ICONS = {
+    archive: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
+    filter: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+    users: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    span: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m15 8 4 4-4 4"/><path d="m9 8-4 4 4 4"/></svg>',
+    returnGap: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+    active: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+    compare: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
+  };
+
   const STAGE_KPIS = {
     step1: [
-      { label: 'Full Archive Records', value: '146,914,257', sub: '2,684 distinct users \u00b7 1970\u20132018' },
-      { label: 'Scoped Records', value: '138,695,873', sub: '94.41% of archive \u00b7 2006\u20132017' },
-      { label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
-      { label: 'Complete Calendar Years', value: '12', valueSuffix: ' of 18', sub: '6 partial or anomalous years excluded', accent: true }
+      { icon: 'archive', label: 'Full Archive Records', value: '146.9', unit: 'M', title: '146,914,257 listening records', sub: '2,684 distinct users \u00b7 1970\u20132018' },
+      { icon: 'filter', label: 'Scoped Records', value: '138.7', unit: 'M', title: '138,695,873 listening records', sub: '94.41% of archive \u00b7 2006\u20132017' },
+      { icon: 'users', label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
+      { icon: 'calendar', label: 'Scoped Calendar Years', value: '12', sub: '18 distinct years with records \u00b7 6 excluded' }
     ],
     step2: [
-      { label: 'Eligible Cohort', value: '1,972', sub: '96.71% of 2,039 scoped users (\u22651 gap)' },
-      { label: 'Habitual Inactivity Gap', value: '1 day', sub: 'Median of user medians \u00b7 P90: 5 days' },
-      { label: 'Median Longest Break', value: '60 days', sub: 'P90: 664.6 days \u00b7 Max: 3,507 days' },
-      { label: 'Completed Gap \u2265365 Days', value: '18.66%', sub: '368 of 1,972 eligible users', accent: true }
+      { icon: 'users', label: 'Eligible Users', value: '1,972', sub: '96.71% of 2,039 scoped users (\u22651 gap)' },
+      { icon: 'clock', label: 'Median Inactivity Gap', value: '1', unit: ' day', sub: 'Median of users\u2019 median gaps \u00b7 P90: 5 days' },
+      { icon: 'span', label: 'Typical Longest Break', value: '60', unit: ' days', sub: 'Median of users\u2019 longest completed gaps' },
+      { icon: 'returnGap', label: 'Users with a Year or Longer Break', value: '18.66%', sub: '368 of 1,972 eligible users', tone: 'primary', accent: true }
     ],
     step3: [
-      { label: 'Scoped Cohort', value: '2,039', sub: 'All scoped users through 31 Dec 2017' },
-      { label: 'Median Final Inactivity', value: '8 days', sub: 'P75: 123d \u00b7 P90: 171d \u00b7 Max: 3,657d' },
-      { label: 'Active on 31 Dec 2017', value: activeCutoffUsers, sub: `${activeCutoffPct} of 2,039 \u00b7 0 days final gap` },
-      { label: 'Final Gap > Prior Gap', value: finalGtPct, sub: `${finalGtUsers} of 1,972 eligible users`, accent: true }
+      { icon: 'users', label: 'Scoped Users', value: '2,039', sub: 'All scoped users through 31 Dec 2017' },
+      { icon: 'clock', label: 'Median Final Inactivity', value: '8', unit: ' days', sub: `P75: 123d \u00b7 ${activeCutoffPct} active on cutoff` },
+      { icon: 'span', label: 'P90 Final Inactivity', value: '171', unit: ' days', sub: '90th percentile \u00b7 Max: 3,657d' }
     ],
     conclusion: [
-      { label: 'Scoped Records', value: '138,695,873', sub: '94.41% of 146.91M total (2006\u20132017)' },
-      { label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
-      { label: 'Habitual Inactivity Gap', value: '1 day', sub: 'Median of user medians \u00b7 P90: 5 days' },
-      { label: 'Completed Gap \u2265365 Days', value: '18.66%', sub: '368 of 1,972 eligible users', accent: true }
+      { icon: 'filter', label: 'Scoped Records', value: '138.7', unit: 'M', title: '138,695,873 listening records', sub: '94.41% of 146.9M total (2006\u20132017)' },
+      { icon: 'users', label: 'Scoped Users', value: '2,039', sub: '1,972 with \u22651 completed gap' },
+      { icon: 'clock', label: 'Median Inactivity Gap', value: '1', unit: ' day', sub: 'Median of users\u2019 median gaps \u00b7 P90: 5 days' },
+      { icon: 'returnGap', label: 'Users with a Year or Longer Break', value: '18.7%', sub: '368 of 1,972 eligible users', tone: 'primary', accent: true }
     ]
   };
 
-  const cards = STAGE_KPIS[tabId] || STAGE_KPIS.conclusion;
-  strip.innerHTML = cards.map(c => `
-    <div class="kpi-card">
-      <div class="kpi-label">${escapeHtml(c.label)}</div>
-      <div class="kpi-value${c.accent ? ' accent-primary' : ''}">${escapeHtml(c.value)}${c.valueSuffix ? `<span class="kpi-value-suffix">${escapeHtml(c.valueSuffix)}</span>` : ''}</div>
-      <div class="kpi-sub">${escapeHtml(c.sub)}</div>
-    </div>
-  `).join('');
+  document.querySelectorAll('.stage-kpi-strip[data-kpi-stage]').forEach(strip => {
+    const stageKey = strip.getAttribute('data-kpi-stage');
+    if (tabId && stageKey !== tabId && strip.children.length > 0) return;
+    const cards = STAGE_KPIS[stageKey] || STAGE_KPIS.conclusion;
+    strip.innerHTML = cards.map(c => `
+      <div class="kpi-card tone-${c.tone || 'neutral'}">
+        <div class="kpi-label"><span class="kpi-icon">${KPI_ICONS[c.icon] || ''}</span><span>${escapeHtml(c.label)}</span></div>
+        <div class="kpi-value${c.accent ? ' accent-primary' : ''}"${c.title ? ` title="${escapeHtml(c.title)}"` : ''}>${escapeHtml(c.value)}${c.unit ? `<span class="kpi-unit">${escapeHtml(c.unit)}</span>` : ''}${c.valueSuffix ? `<span class="kpi-value-suffix">${escapeHtml(c.valueSuffix)}</span>` : ''}</div>
+        <div class="kpi-sub">${escapeHtml(c.sub)}</div>
+      </div>
+    `).join('');
+  });
+  const COMPACT_STAGE_KPIS = {
+    step1: [
+      { label: 'Full Archive', value: '146.9M', title: '146,914,257 listening records' },
+      { label: 'Scoped Records', value: '138.7M', title: '138,695,873 listening records' },
+      { label: 'Scoped Users', value: '2,039' },
+      { label: 'Scoped Years', value: '12' }
+    ],
+    step2: [
+      { label: 'Eligible Users', value: '1,972' },
+      { label: 'Median Gap', value: '1 day' },
+      { label: 'Longest Break', value: '60 days' },
+      { label: 'Gap \u2265 365d', value: '18.66%', accent: true }
+    ],
+    step3: [
+      { label: 'Scoped Users', value: '2,039' },
+      { label: 'Median Final Gap', value: '8 days' },
+      { label: 'P90 Final Gap', value: '171 days' }
+    ],
+    conclusion: [
+      { label: 'Scoped Records', value: '138.7M', title: '138,695,873 listening records' },
+      { label: 'Scoped Users', value: '2,039' },
+      { label: 'Median Gap', value: '1 day' },
+      { label: 'Gap \u2265 365d', value: '18.7%', accent: true }
+    ]
+  };
+
+  const compactHost = document.getElementById('step3-compact-kpi-inner');
+  if (compactHost) {
+    const activeKey = tabId || activeTabId || 'step1';
+    const compactItems = COMPACT_STAGE_KPIS[activeKey] || COMPACT_STAGE_KPIS.step1;
+    compactHost.style.gridTemplateColumns = `repeat(${compactItems.length}, minmax(0, 1fr))`;
+    compactHost.innerHTML = compactItems.map(c => `
+      <div class="compact-kpi-item">
+        <span class="compact-kpi-lbl">${escapeHtml(c.label)}</span>
+        <span class="compact-kpi-val${c.accent ? ' accent-primary' : ''}"${c.title ? ` title="${escapeHtml(c.title)}"` : ''}>${escapeHtml(c.value)}${c.valueSuffix ? `<span style="font-size:13px;font-weight:500;color:var(--text-muted);">${escapeHtml(c.valueSuffix)}</span>` : ''}</span>
+      </div>
+    `).join('');
+  }
 }
+
+function updateStep3CompactKpi() {
+  const chrome = document.getElementById('site-chrome-sticky');
+  const compactBar = document.getElementById('step3-compact-kpi');
+  const fullStrip = document.querySelector(`#tab-${activeTabId} .stage-kpi-strip`);
+  if (!chrome || !compactBar) return;
+
+  const chromeH = Math.round(chrome.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--chrome-h', `${chromeH}px`);
+
+  const shouldShow = window.innerWidth > 960
+    && Boolean(fullStrip)
+    && fullStrip.getBoundingClientRect().top <= chromeH;
+
+  compactBar.classList.toggle('visible', shouldShow);
+  compactBar.setAttribute('aria-hidden', String(!shouldShow));
+  const compactH = shouldShow ? Math.round(compactBar.getBoundingClientRect().height) : 0;
+  const stickyBase = chromeH + compactH;
+  document.documentElement.style.setProperty('--sticky-table-top', `${stickyBase}px`);
+
+  const profControls = document.getElementById('profiles-controls-bar');
+  if (profControls && profControls.offsetHeight > 0) {
+    const profControlsH = Math.round(profControls.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--sticky-profiles-thead-top', `${stickyBase + 10 + profControlsH + 14}px`);
+  }
+}
+
+window.addEventListener('scroll', updateStep3CompactKpi, { passive: true });
+window.addEventListener('resize', updateStep3CompactKpi, { passive: true });
 
 function switchTab(tabId, btn, moveFocus = false) {
   activeTabId = tabId;
@@ -2541,11 +3860,11 @@ function switchTab(tabId, btn, moveFocus = false) {
     el.setAttribute('aria-selected', String(active));
     el.setAttribute('tabindex', active ? '0' : '-1');
   });
-  const kpiPanel = document.getElementById('kpi-panel');
-  if (kpiPanel) kpiPanel.hidden = (tabId === 'brief');
   const panel = document.getElementById('tab-' + tabId);
   if (panel) panel.classList.add('active');
   renderStageKpis(tabId);
+  updateStep3CompactKpi();
+  if (tabId === 'step3') requestAnimationFrame(syncProfileColumnFrames);
   if (moveFocus && btn) btn.focus();
 }
 
@@ -2797,16 +4116,16 @@ function updateHiatusInspector(focusIdx = null) {
   syncHiatusLocalStats();
 
   document.getElementById('hiatus-compact-readout').innerHTML = hiatusFilterActive
-    ? `\u2265 ${days} days &middot; <span style="color:var(--accent-primary);font-weight:700;">${item.user_pct.toFixed(2)}%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong style="color:var(--accent-emerald);">${item.user_count.toLocaleString('en-US')}</strong> of 1,972 users)</span>`
-    : `\u2265 1 day (all eligible) &middot; <span style="color:var(--accent-emerald);font-weight:700;">100.00%</span> <span style="color:var(--text-muted);font-weight:400;">(<strong>1,972</strong> of 1,972 users)</span>`;
+    ? `<span style="color:var(--accent-primary);font-weight:600;">\u2265 ${days} days</span>`
+    : `<span style="color:var(--text-secondary);font-weight:600;">\u2265 1 day (all eligible)</span>`;
 
   const svg = document.getElementById('hiatus-interactive-svg');
   const svgW = 680;
-  const svgH = 230;
-  const padL = 38;
+  const svgH = 232;
+  const padL = 64;
   const padR = 10;
-  const padT = 26;
-  const padB = 30;
+  const padT = 18;
+  const padB = 32;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
   const maxPct = 80;
@@ -2822,12 +4141,14 @@ function updateHiatusInspector(focusIdx = null) {
   const selText = cssVar('--hiatus-bar-sel-text');
 
   let out = '';
+  const yMid = padT + plotH / 2;
+  out += `<text x="15" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 15 ${yMid.toFixed(1)})">Percentage of Eligible Users</text>`;
   [0, 20, 40, 50, 60, 80].forEach(pct => {
     const y = padT + plotH * (1 - pct / maxPct);
     const dash = pct === 50 ? ' stroke-dasharray="4,4"' : '';
     const stroke = pct === 50 ? axisStroke : gridStroke;
     out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"${dash}/>`;
-    out += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" fill="${mutedText}" font-size="10.5" text-anchor="end">${pct}%</text>`;
+    out += `<text x="${padL - 8}" y="${(y + 4.5).toFixed(1)}" fill="${mutedText}" font-size="12.5" text-anchor="end">${pct}%</text>`;
   });
 
   const step = plotW / data.length;
@@ -2841,17 +4162,17 @@ function updateHiatusInspector(focusIdx = null) {
     const by = padT + plotH - bh;
     const fill = isSel ? selFill : barFill;
     const stroke = isSel ? selStroke : barStroke;
-    const sw = isSel ? '2' : '1.2';
+    const sw = isSel ? '2.2' : '1.9';
     const xLblColor = isSel ? primaryText : mutedText;
     const xLblWeight = isSel ? '700' : '500';
-    const dShort = h.label.replace('>= ', '');
+    const dShort = h.label.replace('>= ', '\u2265');
 
     out += `<g class="hiatus-bar-group" data-idx="${i}" tabindex="0" role="button" aria-pressed="${isSel}" aria-label="Threshold ${h.label}: ${h.user_pct.toFixed(2)} percent, ${h.user_count} of 1,972 users" onclick="setHiatusIndex(${i}, false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setHiatusIndex(${i}, true);}" onmouseenter="showHiatusTooltip(event, ${i})" onmouseleave="hideHiatusTooltip()" onfocus="showHiatusTooltipForGroup(this, ${i})" onblur="hideHiatusTooltip()">`;
-    out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    out += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
     if (isSel) {
-      out += `<text x="${cx.toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="${selText}" font-size="11" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="${selText}" font-size="12.5" font-weight="700" text-anchor="middle">${h.user_pct.toFixed(2)}%</text>`;
     }
-    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 19).toFixed(1)}" fill="${xLblColor}" font-size="10" font-weight="${xLblWeight}" text-anchor="middle">${dShort}</text>`;
+    out += `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 21).toFixed(1)}" fill="${xLblColor}" font-size="11.5" font-weight="${xLblWeight}" text-anchor="middle">${dShort}</text>`;
     out += `</g>`;
   });
 
@@ -2862,83 +4183,354 @@ function updateHiatusInspector(focusIdx = null) {
 }
 
 /* =========================================================
-   STEP 3: TOP-10 TRANSPOSED TABLE & PROFILE EXPLORER
+   STEP 3: FINAL INACTIVITY DISTRIBUTION CHART (THEMED)
    ========================================================= */
-function renderTransposedTop10() {
-  if (!DASHBOARD_DATA) return;
-  const top10 = DASHBOARD_DATA.step3_profiles.profiles.slice(0, 10);
-  const fields = [
-    { key: 'first_active_date', label: 'First Active Date' },
-    { key: 'last_active_date', label: 'Last Active Date' },
-    { key: 'total_active_days', label: 'Total Active Days' },
-    { key: 'total_listen_events', label: 'Total Listening Events' },
-    { key: 'final_inactive_days', label: 'Final Inactivity (days)', highlight: true },
-    { key: 'previous_gap_1', label: 'Previous Gap 1 (days)' },
-    { key: 'previous_gap_2', label: 'Previous Gap 2 (days)' },
-    { key: 'previous_gap_3', label: 'Previous Gap 3 (days)' },
-    { key: 'active_days_per_month_1', label: 'Active Days — Window 1' },
-    { key: 'active_days_per_month_2', label: 'Active Days — Window 2' },
-    { key: 'active_days_per_month_3', label: 'Active Days — Window 3' }
-  ];
-  let fixedHtml = '<div class="sample-fixed-col"><table><thead><tr><th scope="col">Metric</th></tr></thead><tbody>';
-  let scrollHtml = '<div class="sample-scroll-cols"><table><thead><tr>' +
-    top10.map(u => {
-      const isColSel = u.user_name === selectedProfileUser;
-      const colCls = isColSel ? ' class="num col-highlight"' : ' class="num"';
-      const safeUser = u.user_name.replace(/'/g, "\\'");
-      return `<th scope="col" data-top10-user="${escapeHtml(u.user_name)}"${colCls} style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)">${escapeHtml(u.user_name)}</th>`;
-    }).join('') +
-    '</tr></thead><tbody>';
+let FINAL_DIST_BINS = [];
 
-  for (const f of fields) {
-    const rowCls = f.highlight ? ' class="row-highlight"' : '';
-    fixedHtml += `<tr${rowCls}><th scope="row" style="font-weight:${f.highlight ? '600' : '500'};border-bottom:1px solid var(--border-subtle);">${f.label}</th></tr>`;
-    scrollHtml += `<tr${rowCls}>` +
-      top10.map(u => {
-        const isColSel = u.user_name === selectedProfileUser;
-        const colCls = isColSel ? ' class="num col-highlight"' : ' class="num"';
-        const safeUser = u.user_name.replace(/'/g, "\\'");
-        const v = u[f.key];
-        const cellContent = (v === null || v === undefined)
-          ? '<span class="null-val">&mdash;</span>'
-          : (typeof v === 'number' ? v.toLocaleString('en-US') : escapeHtml(String(v).replace(/-/g, '\u2011')));
-        return `<td data-top10-user="${escapeHtml(u.user_name)}"${colCls} style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)">${cellContent}</td>`;
-      }).join('') + '</tr>';
+function getGroupedFinalInactivityBins() {
+  const raw = DASHBOARD_DATA?.step3_profiles?.histogram_90d_bins;
+  if (!Array.isArray(raw) || !raw.length) return [];
+  const totalUsers = DASHBOARD_DATA?.step3_profiles?.summary_stats?.total_users || 2039;
+  const maxDays = DASHBOARD_DATA?.step3_profiles?.summary_stats?.max || 3657;
+
+  const grouped = [];
+  let tail = null;
+
+  raw.forEach((b) => {
+    const count = Number(b.user_count || 0);
+    const pct = Number(b.user_pct || 0);
+    const cumPct = Number(b.cumulative_pct || 0);
+    if (b.bin_start < 1080) {
+      grouped.push({
+        shortLabel: `${b.bin_start}\u2013${b.bin_end}`,
+        rangeLabel: `${b.bin_start.toLocaleString('en-US')}\u2013${b.bin_end.toLocaleString('en-US')} days`,
+        users: count,
+        pct_of_users: pct,
+        cumulative_pct: cumPct,
+        users_with_prev_gap_1: Number(b.users_with_prev_gap_1 || 0),
+        users_final_gt_prev_gap_1: Number(b.users_final_gt_prev_gap_1 || 0),
+        isTail: false
+      });
+    } else {
+      if (!tail) {
+        tail = {
+          shortLabel: '1,080+',
+          rangeLabel: `1,080+ days (up to ${maxDays.toLocaleString('en-US')}d)`,
+          users: 0,
+          pct_of_users: 0,
+          cumulative_pct: 100,
+          users_with_prev_gap_1: 0,
+          users_final_gt_prev_gap_1: 0,
+          isTail: true
+        };
+      }
+      tail.users += count;
+      tail.users_with_prev_gap_1 += Number(b.users_with_prev_gap_1 || 0);
+      tail.users_final_gt_prev_gap_1 += Number(b.users_final_gt_prev_gap_1 || 0);
+    }
+  });
+
+  if (tail && tail.users > 0) {
+    tail.pct_of_users = (tail.users / totalUsers) * 100;
+    tail.cumulative_pct = 100;
+    grouped.push(tail);
   }
-  fixedHtml += '</tbody></table></div>';
-  scrollHtml += '</tbody></table></div>';
-  document.getElementById('transposed-top10-wrap').innerHTML = fixedHtml + scrollHtml;
+  return grouped;
 }
 
-function fmtGapChip(v) {
-  return (v === null || v === undefined) ? '—' : `${Number(v).toLocaleString('en-US')}d`;
+function showFinalDistTooltipForGroup(groupEl, idx) {
+  const b = FINAL_DIST_BINS[idx];
+  if (!b) return;
+  const tip = document.getElementById('final-dist-tooltip');
+  const wrap = document.getElementById('final-dist-svg-wrap');
+  if (!tip || !wrap) return;
+  const totalUsers = DASHBOARD_DATA?.step3_profiles?.summary_stats?.total_users || 2039;
+
+  const prevLine = b.users_with_prev_gap_1 > 0
+    ? `<br><span style="color:var(--text-muted);">Final &gt; Prev Gap 1:</span> <span class="mono">${((b.users_final_gt_prev_gap_1 / b.users_with_prev_gap_1) * 100).toFixed(1)}% (${b.users_final_gt_prev_gap_1.toLocaleString('en-US')}/${b.users_with_prev_gap_1.toLocaleString('en-US')})</span>`
+    : '';
+
+  tip.innerHTML = `<strong>${escapeHtml(b.rangeLabel)}</strong><br><span class="mono"><strong>${b.pct_of_users.toFixed(2)}%</strong> (${b.users.toLocaleString('en-US')} of ${totalUsers.toLocaleString('en-US')} users)</span> &middot; <span style="color:var(--text-muted);">Cum: ${b.cumulative_pct.toFixed(1)}%</span>${prevLine}`;
+  tip.classList.add('visible');
+
+  const wrapRect = wrap.getBoundingClientRect();
+  const barRect = groupEl.querySelector('.dist-bar-rect').getBoundingClientRect();
+  const halfW = tip.offsetWidth / 2;
+  const centerX = barRect.left - wrapRect.left + barRect.width / 2;
+  const clampedX = Math.max(halfW + 6, Math.min(wrapRect.width - halfW - 6, centerX));
+  const desiredTop = barRect.top - wrapRect.top - 10;
+
+  if (desiredTop < tip.offsetHeight + 4) {
+    tip.style.transform = 'translate(-50%, 0)';
+    tip.style.top = `${Math.max(8, barRect.top - wrapRect.top + 8)}px`;
+  } else {
+    tip.style.transform = 'translate(-50%, -100%)';
+    tip.style.top = `${desiredTop}px`;
+  }
+  tip.style.left = `${clampedX}px`;
 }
 
-function fmtWinChip(v) {
-  return (v === null || v === undefined) ? '—' : Number(v).toLocaleString('en-US');
+function hideFinalDistTooltip() {
+  const tip = document.getElementById('final-dist-tooltip');
+  if (tip) tip.classList.remove('visible');
 }
 
+function renderFinalInactivityEcdfChart() {
+  const svg = document.getElementById('final-ecdf-svg');
+  if (!svg || !DASHBOARD_DATA?.step3_profiles) return;
+  const s3 = DASHBOARD_DATA.step3_profiles.summary_stats;
+  const rawBins = DASHBOARD_DATA.step3_profiles.histogram_90d_bins || [];
+  if (!s3) return;
+
+  const maxDay = Number(s3.max || 3657);
+  const svgW = 680;
+  const svgH = 360;
+  const padL = 62;
+  const padR = 20;
+  const padT = 34;
+  const padB = 44;
+  const plotW = svgW - padL - padR;
+  const plotH = svgH - padT - padB;
+
+  const mapX = (d) => padL + (Math.min(maxDay, Math.max(0, d)) / maxDay) * plotW;
+  const mapY = (pct) => padT + plotH * (1 - Math.min(100, Math.max(0, pct)) / 100);
+
+  // Build verified monotonic ECDF points from exact summary_stats percentiles + 90-day cumulative bins
+  const ptsMap = new Map();
+  const addPt = (d, p) => {
+    const key = Number(d.toFixed(1));
+    if (!ptsMap.has(key) || p > ptsMap.get(key)) ptsMap.set(key, p);
+  };
+  addPt(0, Number(s3.active_on_cutoff_0d_pct || 32.81));
+  addPt(Number(s3.p50), 50);
+  addPt(Number(s3.p75), 75);
+  addPt(Number(s3.p90), 90);
+  addPt(Number(s3.p95), 95);
+  addPt(Number(s3.p99), 99);
+  addPt(maxDay, 100);
+  rawBins.forEach((b) => {
+    const endDay = Math.min(maxDay, Number(b.bin_end));
+    const cumPct = Number(b.cumulative_pct || 0);
+    if (endDay > 0 && endDay < maxDay) {
+      addPt(endDay, cumPct);
+    }
+  });
+
+  const sortedPts = Array.from(ptsMap.entries())
+    .sort((a, b) => a[0] - b[0]);
+  // Ensure strict non-decreasing cumulative percentages
+  const pts = [];
+  let maxSeenPct = 0;
+  sortedPts.forEach(([d, p]) => {
+    const clampedP = Math.max(maxSeenPct, p);
+    maxSeenPct = clampedP;
+    pts.push([d, clampedP]);
+  });
+
+  const bgColor = cssVar('--svg-bg');
+  const gridStroke = cssVar('--svg-grid');
+  const axisStroke = cssVar('--svg-axis');
+  const mutedText = cssVar('--text-muted');
+  const primaryText = cssVar('--text-primary');
+  const blueSeries = cssVar('--svg-series-blue');
+  const emeraldSeries = cssVar('--svg-series-emerald');
+  const emeraldBright = cssVar('--svg-series-emerald-bright');
+  const amberSeries = cssVar('--svg-series-amber');
+
+  let out = `<defs>
+    <linearGradient id="finalEcdfAreaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${blueSeries}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="${blueSeries}" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>`;
+
+  // Rotated Y-axis title
+  const yMid = padT + plotH / 2;
+  out += `<text x="15" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="12.5" font-weight="600" text-anchor="middle" transform="rotate(-90 15 ${yMid.toFixed(1)})">Cumulative Percentage of Users (%)</text>`;
+
+  // Horizontal gridlines & Y ticks (matching Step 2 ECDF)
+  [
+    { pct: 0, em: false, fs: 12 },
+    { pct: 25, em: false, fs: 12 },
+    { pct: 50, em: true, fs: 12 },
+    { pct: 75, em: true, fs: 12 },
+    { pct: 90, em: true, fs: 11 },
+    { pct: 95, em: true, fs: 10.5 },
+    { pct: 100, em: true, fs: 11 }
+  ].forEach(({ pct, em, fs }) => {
+    const y = mapY(pct);
+    const dash = pct === 0 ? '' : ' stroke-dasharray="4,4"';
+    const stroke = (pct === 0 || pct === 50 || pct === 75 || pct === 90 || pct === 100) ? axisStroke : gridStroke;
+    const fill = em ? emeraldBright : mutedText;
+    const fw = em ? '700' : '400';
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"${dash}/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="${fill}" font-size="${fs}" font-weight="${fw}" text-anchor="end">${pct}%</text>`;
+  });
+
+  // Vertical gridlines & X ticks
+  [0, 500, 1000, 1500, 2000, 2500, 3000, maxDay].forEach((d) => {
+    const x = mapX(d);
+    const lbl = d === 0 ? '0d' : `${d.toLocaleString('en-US')}d`;
+    out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="${gridStroke}" stroke-width="1"/>`;
+    out += `<text x="${x.toFixed(1)}" y="${(padT + plotH + 18).toFixed(1)}" fill="${mutedText}" font-size="11.5" text-anchor="middle">${lbl}</text>`;
+  });
+
+  // X-axis title
+  const xMid = padL + plotW / 2;
+  out += `<text x="${xMid.toFixed(1)}" y="${(svgH - 6).toFixed(1)}" fill="${mutedText}" font-size="12" font-weight="500" text-anchor="middle">Final Inactivity Period (Days)</text>`;
+
+  // Area polygon + ECDF polyline
+  const polyCoords = pts.map(([d, p]) => `${mapX(d).toFixed(1)},${mapY(p).toFixed(1)}`);
+  const areaCoords = [
+    `${mapX(0).toFixed(1)},${mapY(0).toFixed(1)}`,
+    ...polyCoords,
+    `${mapX(maxDay).toFixed(1)},${mapY(0).toFixed(1)}`
+  ].join(' ');
+  out += `<polygon points="${areaCoords}" fill="url(#finalEcdfAreaGrad)"/>`;
+  out += `<polyline points="${polyCoords.join(' ')}" fill="none" stroke="${blueSeries}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  // Percentile markers & callouts
+  const markers = [
+    { d: Number(s3.p50), pct: 50, label: `P50: ${s3.p50} days`, tone: amberSeries, lx: mapX(s3.p50) + 11, ly: mapY(50) + 4, anchor: 'start' },
+    { d: Number(s3.p75), pct: 75, label: `P75: ${s3.p75} days`, tone: emeraldBright, lx: mapX(s3.p75) + 11, ly: mapY(75) + 4, anchor: 'start' },
+    { d: Number(s3.p90), pct: 90, label: `P90: ${s3.p90} days`, tone: amberSeries, lx: mapX(s3.p90) + 11, ly: mapY(90) + 12, anchor: 'start' },
+    { d: Number(s3.p95), pct: 95, label: `P95: ${s3.p95} days`, tone: emeraldBright, lx: mapX(s3.p95) + 10, ly: mapY(95) + 15, anchor: 'start' },
+    { d: Number(s3.p99), pct: 99, label: `P99: ${Number(s3.p99).toLocaleString('en-US')} days`, tone: emeraldBright, lx: mapX(s3.p99), ly: mapY(99) - 12, anchor: 'middle' },
+    { d: maxDay, pct: 100, label: `Max: ${maxDay.toLocaleString('en-US')} days`, tone: emeraldBright, lx: mapX(maxDay) - 4, ly: mapY(100) - 12, anchor: 'end' }
+  ];
+
+  markers.forEach((m) => {
+    const cx = mapX(m.d);
+    const cy = mapY(m.pct);
+    out += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="${emeraldSeries}" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85"/>`;
+    out += `<line x1="${padL}" y1="${cy.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${emeraldSeries}" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85"/>`;
+  });
+
+  markers.forEach((m) => {
+    const cx = mapX(m.d);
+    const cy = mapY(m.pct);
+    out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.6" fill="${emeraldSeries}" stroke="${bgColor}" stroke-width="1.8"/>`;
+    out += `<text x="${m.lx.toFixed(1)}" y="${m.ly.toFixed(1)}" text-anchor="${m.anchor}" fill="${m.tone}" font-size="11.5" font-weight="650">${escapeHtml(m.label)}</text>`;
+  });
+
+  svg.innerHTML = out;
+}
+
+function getSelectedProfileRecord() {
+  if (!DASHBOARD_DATA?.step3_profiles?.profiles || !selectedProfileUser) return null;
+  return DASHBOARD_DATA.step3_profiles.profiles.find(x => x.user_name === selectedProfileUser) || null;
+}
+
+function getBinIndexForFinalInactivity(days, bins) {
+  if (days === null || days === undefined || !bins.length) return -1;
+  const d = Number(days);
+  if (Number.isNaN(d)) return -1;
+  if (d >= 1080) return bins.length - 1;
+  const idx = Math.floor(Math.max(0, d) / 90);
+  return Math.min(idx, bins.length - 1);
+}
+
+function clearSelectedProfile() {
+  selectedProfileUser = null;
+  document.querySelectorAll('#profiles-tbody tr[data-user]').forEach(tr => {
+    tr.classList.remove('selected-row');
+    tr.setAttribute('aria-selected', 'false');
+  });
+  renderFinalInactivityDistChart();
+}
+
+function renderFinalInactivityDistChart() {
+  const svg = document.getElementById('final-dist-svg');
+  if (!svg || !DASHBOARD_DATA) return;
+  const bins = getGroupedFinalInactivityBins();
+  FINAL_DIST_BINS = bins;
+  if (!bins.length) return;
+
+  const selProfile = getSelectedProfileRecord();
+  const selBinIdx = selProfile ? getBinIndexForFinalInactivity(selProfile.final_inactive_days, bins) : -1;
+
+  const pill = document.getElementById('final-dist-selected-pill');
+  if (pill) {
+    if (selProfile && selBinIdx >= 0) {
+      pill.innerHTML = `<span>User: ${escapeHtml(selProfile.user_name)} &middot; <span class="mono">${Number(selProfile.final_inactive_days).toLocaleString('en-US')}d</span></span><button type="button" class="pill-clear" aria-label="Clear selected user highlight" onclick="clearSelectedProfile()">&times;</button>`;
+      pill.hidden = false;
+    } else {
+      pill.innerHTML = '';
+      pill.hidden = true;
+    }
+  }
+
+  const svgW = 680;
+  const svgH = 360;
+  const padL = 62;
+  const padR = 14;
+  const padT = 26;
+  const padB = 66;
+  const plotW = svgW - padL - padR;
+  const plotH = svgH - padT - padB;
+  const maxPct = 80;
+
+  const gridStroke = cssVar('--svg-grid');
+  const axisStroke = cssVar('--svg-axis');
+  const mutedText = cssVar('--text-muted');
+  const primaryText = cssVar('--text-primary');
+  const accentUi = cssVar('--accent-ui');
+  const barFill = cssVar('--hiatus-bar-fill');
+  const barStroke = cssVar('--hiatus-bar-stroke');
+
+  let out = '';
+  const yMid = padT + plotH / 2;
+  out += `<text x="15" y="${yMid.toFixed(1)}" fill="${primaryText}" font-size="13" font-weight="600" text-anchor="middle" transform="rotate(-90 15 ${yMid.toFixed(1)})">Percentage of Scoped Users</text>`;
+
+  [0, 20, 40, 60, 80].forEach((pct) => {
+    const y = padT + plotH * (1 - pct / maxPct);
+    const stroke = pct === 0 ? axisStroke : gridStroke;
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1"/>`;
+    out += `<text x="${padL - 8}" y="${(y + 4.5).toFixed(1)}" fill="${mutedText}" font-size="12.5" text-anchor="end">${pct}%</text>`;
+  });
+
+  const step = plotW / bins.length;
+  const barW = Math.min(32, step * 0.62);
+
+  bins.forEach((b, i) => {
+    const isUserBin = i === selBinIdx;
+    const cx = padL + step * (i + 0.5);
+    const bx = cx - barW / 2;
+    const rawH = plotH * (b.pct_of_users / maxPct);
+    const bh = Math.max(isUserBin ? 6 : 4, rawH);
+    const by = padT + plotH - bh;
+    const lx = cx;
+    const ly = padT + plotH + 14;
+    const showVal = b.pct_of_users >= 2.5 || isUserBin;
+
+    out += `<g class="final-dist-bar-group${isUserBin ? ' is-user-bin' : ''}" data-idx="${i}" tabindex="0" role="listitem" aria-label="${escapeHtml(b.rangeLabel)}: ${b.pct_of_users.toFixed(2)} percent, ${b.users} users${isUserBin ? `, includes selected user ${escapeHtml(selProfile.user_name)}` : ''}" onmouseenter="showFinalDistTooltipForGroup(this, ${i})" onmouseleave="hideFinalDistTooltip()" onfocus="showFinalDistTooltipForGroup(this, ${i})" onblur="hideFinalDistTooltip()">`;
+    out += `<rect x="${(padL + step * i).toFixed(1)}" y="${padT}" width="${step.toFixed(1)}" height="${(plotH + 4).toFixed(1)}" fill="transparent"/>`;
+    out += `<rect class="dist-bar-rect" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${bh >= 10 ? '5.5' : '2.5'}" fill="${barFill}" stroke="${barStroke}" stroke-width="${bh >= 8 ? '1.8' : '1.3'}"/>`;
+    if (showVal) {
+      out += `<text x="${cx.toFixed(1)}" y="${(by - 6).toFixed(1)}" fill="${isUserBin ? accentUi : primaryText}" font-size="11.5" font-weight="${isUserBin ? '700' : '600'}" text-anchor="middle">${b.pct_of_users.toFixed(1)}%</text>`;
+    }
+    out += `<text class="dist-x-lbl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${mutedText}" font-size="11" font-weight="${b.isTail ? '600' : '500'}" text-anchor="end" transform="rotate(-34 ${lx.toFixed(1)} ${ly.toFixed(1)})">${escapeHtml(b.shortLabel)}</text>`;
+    out += `</g>`;
+  });
+
+  const xMid = padL + plotW / 2;
+  out += `<text x="${xMid.toFixed(1)}" y="${(svgH - 6).toFixed(1)}" fill="${mutedText}" font-size="12" font-weight="500" text-anchor="middle">Final Inactivity Period (Days)</text>`;
+
+  svg.innerHTML = out;
+}
+
+/* =========================================================
+   STEP 3: INTERACTIVE USER PROFILE EXPLORER
+   ========================================================= */
 function selectProfile(userName, restoreFocus = false) {
   if (!DASHBOARD_DATA) return;
+  if (selectedProfileUser === userName) {
+    clearSelectedProfile();
+    return;
+  }
   const p = DASHBOARD_DATA.step3_profiles.profiles.find(x => x.user_name === userName);
   if (!p) return;
   selectedProfileUser = p.user_name;
-  document.getElementById('spot-segment').textContent = p.segment;
-  document.getElementById('spot-user').textContent = `User: ${p.user_name}`;
-  const items = [
-    ['Active Lifespan', `${p.first_active_date} \u2192 ${p.last_active_date}`],
-    ['Total Active Days', p.total_active_days.toLocaleString('en-US')],
-    ['Total Listening Events', p.total_listen_events.toLocaleString('en-US')],
-    ['Final Inactivity (to 31 Dec 2017)', `${p.final_inactive_days.toLocaleString('en-US')} days`],
-    ['Previous Gaps (1 / 2 / 3)', `${fmtGapChip(p.previous_gap_1)} / ${fmtGapChip(p.previous_gap_2)} / ${fmtGapChip(p.previous_gap_3)}`],
-    ['Active Days — Windows (1 / 2 / 3)', `${fmtWinChip(p.active_days_per_month_1)} / ${fmtWinChip(p.active_days_per_month_2)} / ${fmtWinChip(p.active_days_per_month_3)}`]
-  ];
-  document.getElementById('spot-grid').innerHTML = items.map(([l, v]) => `
-    <div class="mini-stat">
-      <div class="lbl">${l}</div>
-      <div class="val">${escapeHtml(v)}</div>
-    </div>
-  `).join('');
 
   document.querySelectorAll('#profiles-tbody tr[data-user]').forEach(tr => {
     const active = tr.getAttribute('data-user') === selectedProfileUser;
@@ -2946,20 +4538,14 @@ function selectProfile(userName, restoreFocus = false) {
     tr.setAttribute('aria-selected', String(active));
   });
 
-  document.querySelectorAll('#transposed-top10-wrap [data-top10-user]').forEach(cell => {
-    cell.classList.toggle('col-highlight', cell.getAttribute('data-top10-user') === selectedProfileUser);
-  });
-  const activeTop10Header = document.querySelector(`#transposed-top10-wrap thead th[data-top10-user="${CSS.escape(selectedProfileUser)}"]`);
-  if (activeTop10Header) {
-    activeTop10Header.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-  }
+  renderFinalInactivityDistChart();
 
   if (restoreFocus) {
     document.querySelector(`#profiles-tbody tr[data-user="${CSS.escape(selectedProfileUser)}"]`)?.focus();
   }
 }
 
-const PROFILES_INITIAL_ROWS = 8;
+const PROFILES_INITIAL_ROWS = 10;
 let profilesTableExpanded = false;
 
 function toggleProfilesTable() {
@@ -2967,23 +4553,76 @@ function toggleProfilesTable() {
   renderProfilesTable();
 }
 
+function toggleProfileQuickFilter(segValue) {
+  const select = document.getElementById('segment-filter');
+  if (!select) return;
+  select.value = (select.value === segValue) ? 'all' : segValue;
+  renderProfilesTable();
+}
+
+function getProfileFocusCols(seg) {
+  if (!seg || seg === 'all') return [];
+  if (seg === 'long_tenure_contrasting_patterns' || seg === 'bulk_upload_or_extreme_burst') return [2, 3, 4];
+  if (seg === 'high_volume_long_breaks') return [6];
+  return [5]; // Final Gap column for all final-inactivity-based groups
+}
+
+function syncProfileColumnFrames() {
+  const overlay = document.getElementById('profiles-col-frames');
+  const stage = document.getElementById('profiles-frame-stage');
+  if (!overlay || !stage) return;
+  const seg = document.getElementById('segment-filter')?.value || 'all';
+  const focusCols = getProfileFocusCols(seg);
+
+  if (!focusCols.length) {
+    overlay.innerHTML = '';
+    return;
+  }
+
+  const ths = document.querySelectorAll('#profiles-table-wrap thead th');
+  const stageRect = stage.getBoundingClientRect();
+  if (!stageRect.width || !stageRect.height) return;
+
+  const firstTh = ths[focusCols[0]];
+  const lastTh = ths[focusCols[focusCols.length - 1]];
+  if (!firstTh || !lastTh) {
+    overlay.innerHTML = '';
+    return;
+  }
+  const rFirst = firstTh.getBoundingClientRect();
+  const rLast = lastTh.getBoundingClientRect();
+  const left = rFirst.left - stageRect.left;
+  const width = rLast.right - rFirst.left;
+  overlay.innerHTML = `<div class="col-frame-box" style="left:${left.toFixed(1)}px;width:${width.toFixed(1)}px;"></div>`;
+}
+
+window.addEventListener('resize', syncProfileColumnFrames, { passive: true });
+
 function renderProfilesTable() {
   if (!DASHBOARD_DATA) return;
   const seg = document.getElementById('segment-filter').value;
-  const q = document.getElementById('user-search').value.trim().toLowerCase();
-  const allProfiles = DASHBOARD_DATA.step3_profiles.profiles;
-  const rows = allProfiles.filter(p => {
-    if (seg !== 'all' && p.segment !== seg) return false;
-    if (q && !p.user_name.toLowerCase().includes(q)) return false;
-    return true;
+  document.querySelectorAll('.quick-filter-btn[data-segment]').forEach(btn => {
+    const active = btn.getAttribute('data-segment') === seg;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
+  const allProfiles = DASHBOARD_DATA.step3_profiles.profiles;
+  const rows = allProfiles.filter(p => (seg === 'all' ? true : p.segment === seg));
+  if (selectedProfileUser && rows.length && !rows.some(p => p.user_name === selectedProfileUser)) {
+    selectedProfileUser = rows[0].user_name;
+  }
+  renderFinalInactivityDistChart();
 
   const countBadge = document.getElementById('profiles-count-badge');
   if (countBadge) countBadge.textContent = `${rows.length} of ${allProfiles.length} sample shown`;
 
   const needsCollapse = rows.length > PROFILES_INITIAL_ROWS;
+  const isCollapsed = needsCollapse && !profilesTableExpanded;
   const wrap = document.getElementById('profiles-table-wrap');
-  wrap.classList.toggle('collapsed-scroll', needsCollapse && !profilesTableExpanded);
+  wrap.classList.toggle('collapsed-scroll', isCollapsed);
+  const stickySec = document.getElementById('profiles-sticky-section');
+  if (stickySec) stickySec.classList.toggle('is-expanded', !isCollapsed);
+  updateStep3CompactKpi();
 
   const expandWrap = document.getElementById('profiles-expand-wrap');
   const toggleBtn = document.getElementById('profiles-toggle-btn');
@@ -2997,31 +4636,173 @@ function renderProfilesTable() {
   }
 
   const tbody = document.getElementById('profiles-tbody');
+  const focusCols = getProfileFocusCols(seg);
+  const colFocusClass = (colIdx) => {
+    if (!focusCols.includes(colIdx)) return '';
+    let cls = 'col-focus-cell';
+    if (colIdx === focusCols[0]) cls += ' col-focus-start';
+    if (colIdx === focusCols[focusCols.length - 1]) cls += ' col-focus-end';
+    return cls;
+  };
+  document.querySelectorAll('#profiles-table-wrap thead th').forEach((th, idx) => {
+    th.classList.remove('col-focus-cell', 'col-focus-start', 'col-focus-end');
+    const c = colFocusClass(idx);
+    if (c) th.classList.add(...c.split(' '));
+  });
+
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="12" style="color:var(--text-muted);text-align:center;padding:16px;">No sampled profiles match the current filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="color:var(--text-muted);text-align:center;padding:16px;">No sampled profiles match the current filter.</td></tr>';
     return;
   }
+
+  const fmtGapPart = (v) => {
+    if (v === null || v === undefined) return '<span class="null-val">&mdash;</span>';
+    const n = Number(v);
+    const s = n.toLocaleString('en-US');
+    return n >= 365 ? `<strong style="color:var(--text-primary);font-weight:600;">${s}</strong>` : s;
+  };
+  const fmtPeriodPart = (v) => (v === null || v === undefined) ? '<span class="null-val">&mdash;</span>' : Number(v).toLocaleString('en-US');
+  const fmtRate = (events, days) => {
+    if (!days || days <= 0) return '<span class="null-val">&mdash;</span>';
+    const rate = Number(events) / Number(days);
+    const formatted = rate >= 100
+      ? Math.round(rate).toLocaleString('en-US')
+      : rate.toFixed(1);
+    return rate >= 500
+      ? `<strong style="color:var(--accent-primary);font-weight:600;">${formatted}</strong>`
+      : formatted;
+  };
 
   tbody.innerHTML = rows.map(p => {
     const isSel = p.user_name === selectedProfileUser;
     const safeUser = p.user_name.replace(/'/g, "\\'");
+    const d1 = escapeHtml(p.first_active_date.replace(/-/g, '\u2011'));
+    const d2 = escapeHtml(p.last_active_date.replace(/-/g, '\u2011'));
+    const gapsCombined = `${fmtGapPart(p.previous_gap_1)} <span class="null-val">/</span> ${fmtGapPart(p.previous_gap_2)} <span class="null-val">/</span> ${fmtGapPart(p.previous_gap_3)}`;
+    const periodsCombined = `${fmtPeriodPart(p.active_days_per_month_1)} <span class="null-val">/</span> ${fmtPeriodPart(p.active_days_per_month_2)} <span class="null-val">/</span> ${fmtPeriodPart(p.active_days_per_month_3)}`;
     return `
       <tr class="${isSel ? 'selected-row' : ''}" data-user="${escapeHtml(p.user_name)}" tabindex="0" aria-selected="${isSel}" style="cursor:pointer;" onclick="selectProfile('${safeUser}', false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProfile('${safeUser}', true);}">
         <td class="user-cell">${escapeHtml(p.user_name)}</td>
-        <td class="mono">${escapeHtml(p.first_active_date.replace(/-/g, '\u2011'))}</td>
-        <td class="mono">${escapeHtml(p.last_active_date.replace(/-/g, '\u2011'))}</td>
+        <td class="mono">${d1} <span class="null-val">&rarr;</span> ${d2}</td>
         <td class="num">${fmtVal(p.total_active_days)}</td>
         <td class="num">${fmtVal(p.total_listen_events)}</td>
-        <td class="num">${fmtVal(p.final_inactive_days)}</td>
-        <td class="num">${fmtVal(p.previous_gap_1)}</td>
-        <td class="num">${fmtVal(p.previous_gap_2)}</td>
-        <td class="num">${fmtVal(p.previous_gap_3)}</td>
-        <td class="num">${fmtVal(p.active_days_per_month_1)}</td>
-        <td class="num">${fmtVal(p.active_days_per_month_2)}</td>
-        <td class="num">${fmtVal(p.active_days_per_month_3)}</td>
+        <td class="num">${fmtRate(p.total_listen_events, p.total_active_days)}</td>
+        <td class="num">${fmtVal(p.final_inactive_days)}d</td>
+        <td class="num">${gapsCombined}</td>
+        <td class="num">${periodsCombined}</td>
       </tr>
     `;
   }).join('');
+  requestAnimationFrame(syncProfileColumnFrames);
+}
+
+/* =========================================================
+   COMBINED EVALUATION (STEPS 2 & 3): LINKED COHORT BARS
+   Exact BigQuery cross-tab of all 1,972 eligible users
+   Ordered chronologically by longest completed break
+   ========================================================= */
+const STEP2_STEP3_COHORTS = [
+  { id: '1_29d', label: '1–29d', users: 690, s3: { d0: 282, d1_89: 218, d90_179: 165, d180p: 25 } },
+  { id: '30_89d', label: '30–89d', users: 429, s3: { d0: 151, d1_89: 172, d90_179: 82, d180p: 24 } },
+  { id: '90_179d', label: '90–179d', users: 242, s3: { d0: 67, d1_89: 96, d90_179: 54, d180p: 25 } },
+  { id: '180_364d', label: '180–364d', users: 243, s3: { d0: 65, d1_89: 97, d90_179: 38, d180p: 43 } },
+  { id: '365plus', label: '≥ 365d', users: 368, s3: { d0: 91, d1_89: 143, d90_179: 61, d180p: 73 } }
+];
+const STEP2_ELIGIBLE_TOTAL = 1972;
+let selectedTreemapCohortId = '365plus';
+
+function selectTreemapCohort(cohortId, restoreFocus = false) {
+  selectedTreemapCohortId = cohortId;
+  renderCombinedTreemaps();
+  if (restoreFocus) {
+    document.querySelector(`#step2-cohort-bars button[data-cohort-id="${CSS.escape(cohortId)}"]`)?.focus();
+  }
+}
+
+function renderCombinedTreemaps() {
+  const leftHost = document.getElementById('step2-cohort-bars');
+  const bubblesHost = document.getElementById('step3-outcome-bubbles');
+  const rightSub = document.getElementById('step3-cohort-sub');
+  const summaryEl = document.getElementById('step3-dynamic-summary');
+  if (!leftHost || !bubblesHost) return;
+
+  const maxUsers = Math.max(...STEP2_STEP3_COHORTS.map(c => c.users));
+
+  // 1. LEFT: Chronologically ordered horizontal bar chart (share of 1,972 eligible users)
+  leftHost.innerHTML = STEP2_STEP3_COHORTS.map((c) => {
+    const isSel = c.id === selectedTreemapCohortId;
+    const sharePct = (c.users / STEP2_ELIGIBLE_TOTAL) * 100;
+    const barWidthPct = (c.users / maxUsers) * 100;
+    return `
+      <button type="button" class="cohort-bar-row${isSel ? ' is-selected' : ''}" data-cohort-id="${c.id}" aria-pressed="${isSel}" aria-label="${escapeHtml(c.label)} longest completed break: ${sharePct.toFixed(1)} percent, ${c.users} of 1,972 eligible users" onclick="selectTreemapCohort('${c.id}', false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTreemapCohort('${c.id}', true);}">
+        <span class="cohort-row-label"><span class="cohort-sel-dot" aria-hidden="true"></span>${escapeHtml(c.label)}</span>
+        <span class="cohort-track" aria-hidden="true"><span class="cohort-fill" style="width:${barWidthPct.toFixed(1)}%;"></span></span>
+        <span class="cohort-row-val">${sharePct.toFixed(1)}% <span class="cohort-n">(${c.users.toLocaleString('en-US')})</span></span>
+      </button>
+    `;
+  }).join('');
+
+  // 2. RIGHT: 4 area-proportional circles (area proportional to % of selected cohort)
+  const sel = STEP2_STEP3_COHORTS.find(c => c.id === selectedTreemapCohortId) || STEP2_STEP3_COHORTS[4];
+  const n = sel.users;
+  const lt90 = sel.s3.d0 + sel.s3.d1_89;
+  const lt90Pct = (lt90 / n) * 100;
+
+  if (rightSub) {
+    rightSub.innerHTML = `<strong style="color:var(--accent-ui);font-weight:600;">${escapeHtml(sel.label)} cohort &middot; ${n.toLocaleString('en-US')} users</strong> (share of selected cohort &middot; circle area proportional to %)`;
+  }
+
+  const outcomes = [
+    { key: 'seg-0d', label: 'Active on observation cutoff (0d)', count: sel.s3.d0 },
+    { key: 'seg-1-89', label: '1–89 days', count: sel.s3.d1_89 },
+    { key: 'seg-90-179', label: '90–179 days', count: sel.s3.d90_179 },
+    { key: 'seg-180p', label: '180+ days', count: sel.s3.d180p }
+  ];
+
+  // Fixed reference ceiling (45%) so circle sizes stay comparable across all 5 cohorts!
+  const refMaxPct = 45;
+  const maxDia = 90;
+  const minDia = 20;
+
+  bubblesHost.setAttribute(
+    'aria-label',
+    outcomes.map(o => `${o.label}: ${((o.count / n) * 100).toFixed(1)} percent (${o.count} of ${n} users)`).join(', ')
+  );
+
+  // Reuse existing DOM nodes when present so CSS width/height transitions animate smoothly!
+  if (bubblesHost.children.length !== 4) {
+    bubblesHost.innerHTML = outcomes.map(o => `
+      <div class="outcome-bubble-col" data-outcome-key="${o.key}">
+        <div class="outcome-bubble-stage">
+          <div class="outcome-bubble ${o.key}"></div>
+        </div>
+        <div class="outcome-bubble-pct"></div>
+        <div class="outcome-bubble-count"></div>
+        <div class="outcome-bubble-label">${escapeHtml(o.label)}</div>
+      </div>
+    `).join('');
+  }
+
+  outcomes.forEach((o, i) => {
+    const col = bubblesHost.children[i];
+    if (!col) return;
+    const pct = (o.count / n) * 100;
+    const dia = Math.max(minDia, Math.min(maxDia, maxDia * Math.sqrt(pct / refMaxPct)));
+    const bubble = col.querySelector('.outcome-bubble');
+    if (bubble) {
+      bubble.style.width = `${dia.toFixed(1)}px`;
+      bubble.style.height = `${dia.toFixed(1)}px`;
+      bubble.title = `${o.label}: ${pct.toFixed(1)}% (${o.count.toLocaleString('en-US')} of ${n.toLocaleString('en-US')} users)`;
+    }
+    const pctEl = col.querySelector('.outcome-bubble-pct');
+    const cntEl = col.querySelector('.outcome-bubble-count');
+    if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
+    if (cntEl) cntEl.textContent = `${o.count.toLocaleString('en-US')} users`;
+  });
+
+  if (summaryEl) {
+    summaryEl.textContent = `Of these ${n.toLocaleString('en-US')} users, ${lt90.toLocaleString('en-US')} (${lt90Pct.toFixed(1)}%) ended the observation window with fewer than 90 days of final inactivity.`;
+  }
 }
 
 async function initDashboard() {
@@ -3035,9 +4816,11 @@ async function initDashboard() {
     renderStageKpis(activeTabId);
     renderYearlyTable();
     updateHiatusInspector();
-    renderTransposedTop10();
+    renderFinalInactivityEcdfChart();
+    renderFinalInactivityDistChart();
     renderProfilesTable();
-    selectProfile('Dtach');
+    renderFinalInactivityDistChart();
+    renderCombinedTreemaps();
   } catch (err) {
     const main = document.getElementById('main-content');
     if (main) {
