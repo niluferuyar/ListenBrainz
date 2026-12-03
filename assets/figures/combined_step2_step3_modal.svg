@@ -99,7 +99,7 @@
 
   <!-- Row 5 (Highlighted): >= 365d (368 · 18.7%) | 24.7%, 38.9%, 16.6%, 19.8% | <90d: 63.6% (234) -->
   <rect x="22" y="366" width="940" height="54" rx="8" fill="#11203a" stroke="#ff6b35" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="34" y="390" fill="#ff6b35" font-size="14" font-weight="700">&ge; 365d</text>
+  <text x="34" y="390" fill="#ff6b35" font-size="14" font-weight="700">≥ 365d</text>
   <text x="34" y="407" fill="#cbd5e1" font-size="12">368 users (18.7%)</text>
   <rect x="190.0" y="374" width="156.6" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
   <text x="268.3" y="397" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">24.7%</text>
