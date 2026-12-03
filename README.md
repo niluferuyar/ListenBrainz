@@ -1,5 +1,7 @@
 <h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="48" align="absmiddle" />&nbsp;&nbsp;ListenBrainz | Exploring Behavioural Churn Through Listening Data</h1>
 
+> **Live Interactive Portfolio:** [**View Interactive Dashboard & Case Study ↗**](https://niluferuyar.github.io/ListenBrainz/)
+
 **Project Overview**
 
 This project investigates whether historical ListenBrainz listening records (2006–2017) can support a reliable measure of behavioural churn. It examines completed breaks, subsequent returns to recorded listening activity, and final inactivity before evaluating whether recorded listening activity is a valid proxy for platform engagement.
