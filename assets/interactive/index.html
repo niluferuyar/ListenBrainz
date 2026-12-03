@@ -3903,7 +3903,7 @@ function updateStep3CompactKpi() {
   const fullStrip = document.querySelector(`#tab-${activeTabId} .stage-kpi-strip`);
   if (!chrome || !compactBar) return;
 
-  const chromeH = Math.round(chrome.getBoundingClientRect().height);
+  const chromeH = Math.round(chrome.getBoundingClientRect().bottom);
   document.documentElement.style.setProperty('--chrome-h', `${chromeH}px`);
 
   const shouldShow = window.innerWidth > 960
