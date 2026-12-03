@@ -148,8 +148,8 @@
     --row-highlight-bg: rgba(234, 88, 12, 0.09);
     --col-highlight-bg: rgba(79, 70, 229, 0.07);
     --col-highlight-border: rgba(79, 70, 229, 0.55);
-    --compact-kpi-bg: #e7ecf3;
-    --compact-kpi-border: #d5dde8;
+    --compact-kpi-bg: #ffffff;
+    --compact-kpi-border: #e2e8f0;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -207,22 +207,26 @@
 
   /* V2-adapted Sticky Topbar */
   .top-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: var(--bg-glass);
-    backdrop-filter: blur(12px);
+    position: static;
+    background: var(--bg-surface);
     border-bottom: 1px solid var(--border-subtle);
   }
   .top-header-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 20px 24px;
+    max-width: none;
+    margin: 0;
+    padding: 20px 38px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
+  }
+  .header-intro {
+    margin: 0;
+    padding: 0 49px 15px 101px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
   }
   .brand-bar {
     display: flex;
@@ -232,7 +236,7 @@
     flex: 1 1 320px;
   }
   .brand-logo {
-    height: 50px;
+    height: 55px;
     width: auto;
     display: block;
     flex-shrink: 0;
@@ -277,12 +281,16 @@
     align-items: center;
     gap: 2px;
   }
+  .top-header-inner .header-icon-group {
+    margin-right: 4px;
+  }
   .icon-btn {
     appearance: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 11px;
+    height: 34px;
+    padding: 0 11px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
@@ -290,6 +298,8 @@
     font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
@@ -452,35 +462,50 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     margin: 22px 0 var(--space-section);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-  }
-  .kpi-card {
     background: transparent;
     border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: none;
+    overflow: visible;
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08)) drop-shadow(0 1px 3px rgba(15, 23, 42, 0.05));
+    transition: opacity 0.14s ease;
+  }
+  .kpi-card {
+    background: var(--bg-surface);
+    border: none;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
     border-radius: 0;
-    padding: 15px 18px 16px;
+    padding: 13px 18px 13px;
     box-shadow: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--border-strong) 75%, transparent) 0 4.5px,
-      transparent 4.5px 9px
-    );
-    background-size: 1px 100%;
-    background-position: right top;
-    background-repeat: no-repeat;
+  }
+  .kpi-card:not(:last-child) {
+    -webkit-mask-image:
+      linear-gradient(#000, #000),
+      repeating-linear-gradient(to bottom, #000 0 4.5px, transparent 4.5px 9px);
+    -webkit-mask-position: left top, right top;
+    -webkit-mask-size: calc(100% - 2px) 100%, 2px 100%;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-image:
+      linear-gradient(#000, #000),
+      repeating-linear-gradient(to bottom, #000 0 4.5px, transparent 4.5px 9px);
+    mask-position: left top, right top;
+    mask-size: calc(100% - 2px) 100%, 2px 100%;
+    mask-repeat: no-repeat, no-repeat;
+  }
+  .kpi-card:first-child {
+    border-left: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
   }
   .kpi-card:last-child {
-    background-image: none;
+    border-right: 1px solid var(--border-subtle);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   }
   .kpi-card.tone-primary {
-    background: color-mix(in srgb, var(--accent-primary) 4%, transparent);
+    background: color-mix(in srgb, var(--accent-primary) 4.5%, var(--bg-surface));
   }
   .kpi-label {
     display: inline-flex;
@@ -528,18 +553,34 @@
     line-height: 1.4;
   }
 
-  /* Sticky Site Chrome (Header + Navigation Tabs) */
+  /* Sticky Site Chrome (Floating Card Header + Navigation Tabs) */
   .site-chrome-sticky {
     position: sticky;
     top: 0;
     z-index: 80;
-    background: var(--bg-surface);
+    padding: 5px 12px 0;
+    background: linear-gradient(to bottom, var(--bg-canvas) 0, var(--bg-canvas) 15px, transparent 15px);
     margin-bottom: var(--space-section);
+  }
+  .site-chrome-card {
+    max-width: 1310px;
+    margin: 0 auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11), 0 3px 8px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
   }
   .tab-bar {
     background: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: none;
     margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-right: 38px;
+    flex-wrap: wrap;
   }
   .stage-sticky-top {
     position: static;
@@ -559,9 +600,8 @@
     left: 0;
     right: 0;
     z-index: 70;
-    background: var(--compact-kpi-bg);
-    border-bottom: 1px solid var(--compact-kpi-border);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    padding: 10px 24px 0;
+    background: transparent;
     opacity: 0;
     transform: translateY(-6px);
     pointer-events: none;
@@ -570,15 +610,19 @@
   .compact-kpi-bar.visible {
     opacity: 1;
     transform: translateY(0);
+  }
+  .compact-kpi-bar.visible .compact-kpi-inner {
     pointer-events: auto;
   }
   .compact-kpi-inner {
-    max-width: 1280px;
+    max-width: 1232px;
     margin: 0 auto;
-    padding: 8px 24px;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-items: center;
+    align-items: stretch;
+    background: transparent;
+    filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.13)) drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
   }
   @media (min-width: 961px) {
     .kpi-strip[data-kpi-stage="step3"] {
@@ -590,18 +634,35 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 10px;
-    padding: 4px 16px;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--border-strong) 75%, transparent) 0 4.5px,
-      transparent 4.5px 9px
-    );
-    background-size: 1px 100%;
-    background-position: right top;
-    background-repeat: no-repeat;
+    padding: 12px 20px;
+    background: var(--compact-kpi-bg);
+    border-top: 1px solid var(--compact-kpi-border);
+    border-bottom: 1px solid var(--compact-kpi-border);
   }
-  .compact-kpi-item:first-child { padding-left: 4px; }
-  .compact-kpi-item:last-child { background-image: none; padding-right: 4px; }
+  .compact-kpi-item:not(:last-child) {
+    -webkit-mask-image:
+      linear-gradient(#000, #000),
+      repeating-linear-gradient(to bottom, #000 0 4.5px, transparent 4.5px 9px);
+    -webkit-mask-position: left top, right top;
+    -webkit-mask-size: calc(100% - 2px) 100%, 2px 100%;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-image:
+      linear-gradient(#000, #000),
+      repeating-linear-gradient(to bottom, #000 0 4.5px, transparent 4.5px 9px);
+    mask-position: left top, right top;
+    mask-size: calc(100% - 2px) 100%, 2px 100%;
+    mask-repeat: no-repeat, no-repeat;
+  }
+  .compact-kpi-item:first-child {
+    padding-left: 22px;
+    border-left: 1px solid var(--compact-kpi-border);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  }
+  .compact-kpi-item:last-child {
+    padding-right: 22px;
+    border-right: 1px solid var(--compact-kpi-border);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
   .compact-kpi-lbl {
     font-size: 12.5px;
     font-weight: 500;
@@ -624,8 +685,8 @@
     .compact-kpi-bar { display: none !important; }
   }
   .nav-tabs {
-    max-width: 1280px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 0 24px;
     display: flex;
     align-items: center;
@@ -639,7 +700,7 @@
     color: var(--text-muted);
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 11px 14px;
+    padding: 13.5px 14px;
     font-family: var(--font-sans);
     font-size: var(--text-nav);
     font-weight: 500;
@@ -1335,7 +1396,7 @@
   .table-wrap::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
   .table-wrap::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
   .table-wrap.collapsed-scroll {
-    max-height: 310px;
+    max-height: 346px;
     overflow-y: auto;
   }
   .table-wrap.collapsed-scroll thead th {
@@ -2119,7 +2180,7 @@
   }
   .brief-modal-backdrop.open {
     background: var(--modal-backdrop);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(2px);
     visibility: visible;
     pointer-events: auto;
     transition:
@@ -2171,7 +2232,7 @@
     width: 100%;
     height: 100%;
     background: transparent;
-    padding: 40px 56px 56px;
+    padding: 28px 56px 64px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2282,7 +2343,7 @@
     color: var(--text-muted);
   }
   .hex-window-inner .callout {
-    margin: 14px 26px 0;
+    margin: 14px 0 0;
     padding: 12px 16px;
     font-size: 13.5px;
     line-height: 1.52;
@@ -2308,11 +2369,22 @@
   .hex-window-inner .brief-actions .btn-primary-subtle {
     padding: 10px 20px;
     font-size: 14px;
+    background: color-mix(in srgb, var(--accent-primary) 13%, var(--bg-surface));
+    border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  }
+  .hex-window-inner .brief-actions .btn-primary-subtle:hover {
+    background: color-mix(in srgb, var(--accent-primary) 22%, var(--bg-surface));
+    border-color: var(--accent-primary);
   }
 
   @media (max-width: 960px) {
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .kpi-card:nth-child(2n) { background-image: none; }
+    .kpi-card:nth-child(2n) { -webkit-mask-image: none; mask-image: none; border-right: 1px solid var(--border-subtle); }
+    .kpi-card:nth-child(odd) { border-left: 1px solid var(--border-subtle); }
+    .kpi-card:first-child { border-radius: var(--radius-lg) 0 0 0; }
+    .kpi-card:nth-child(2) { border-radius: 0 var(--radius-lg) 0 0; }
+    .kpi-card:nth-child(3) { border-radius: 0 0 0 var(--radius-lg); }
+    .kpi-card:last-child { border-radius: 0 0 var(--radius-lg) 0; }
     .kpi-card:nth-child(n+3) { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
     .step2-split,
     .step2-split.reverse { grid-template-columns: 1fr; }
@@ -2419,7 +2491,9 @@
   }
   @media (max-width: 480px) {
     .kpi-strip { grid-template-columns: 1fr; }
-    .kpi-card { background-image: none; }
+    .kpi-card { -webkit-mask-image: none; mask-image: none; border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); border-radius: 0; }
+    .kpi-card:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .kpi-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
     .kpi-card + .kpi-card { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
   }
 </style>
@@ -2427,6 +2501,7 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="site-chrome-sticky" id="site-chrome-sticky">
+<div class="site-chrome-card">
 <header class="top-header">
   <div class="top-header-inner">
     <div class="brand-bar">
@@ -2436,50 +2511,34 @@
         <p class="brand-subtitle">An independent analytical case study &middot; ListenBrainz &middot; 2006–2017</p>
       </div>
     </div>
-    <div class="header-utils">
-      <button type="button" class="icon-btn accent-brief" id="btn-open-brief" aria-label="Open Project Brief" onclick="openBriefModal()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
-          <path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>
+    <div class="header-icon-group">
+      <a class="icon-btn icon-only" href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+          <path d="M9 18c-4.51 2-5-2-7-2"/>
         </svg>
-        <span>Project Brief</span>
-      </button>
-      <a class="icon-btn" id="link-open-dashboard" href="./dashboard.html" aria-label="Open interactive overview dashboard" title="Open unified single-page dashboard">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="7" height="9" x="3" y="3" rx="1"/>
-          <rect width="7" height="5" x="14" y="3" rx="1"/>
-          <rect width="7" height="9" x="14" y="12" rx="1"/>
-          <rect width="7" height="5" x="3" y="16" rx="1"/>
-        </svg>
-        <span>Dashboard</span>
       </a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <div class="header-icon-group">
-        <a class="icon-btn icon-only" href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-            <path d="M9 18c-4.51 2-5-2-7-2"/>
+      <a class="icon-btn icon-only" href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn profile" title="LinkedIn profile">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect width="4" height="12" x="2" y="9"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+      <button type="button" class="icon-btn icon-only" id="btn-theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+        <span id="theme-toggle-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
-        </a>
-        <a class="icon-btn icon-only" href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn profile" title="LinkedIn profile">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect width="4" height="12" x="2" y="9"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-        <button type="button" class="icon-btn icon-only" id="btn-theme-toggle" aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
-          <span id="theme-toggle-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-              <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-            </svg>
-          </span>
-        </button>
-      </div>
+        </span>
+      </button>
     </div>
   </div>
+  <p class="header-intro">
+    This project investigates whether historical ListenBrainz listening records can support a reliable measure of behavioural churn. It examines completed breaks, subsequent returns and final inactivity before evaluating whether recorded listening activity is a valid proxy for platform engagement.
+  </p>
 </header>
 
 <div class="tab-bar">
@@ -2489,6 +2548,25 @@
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step3" data-tab="step3" onclick="switchTab('step3', this)">Final Inactivity</button>
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-conclusion" data-tab="conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
   </nav>
+  <div class="header-utils">
+    <button type="button" class="icon-btn accent-brief" id="btn-open-brief" aria-label="Open Project Brief" onclick="openBriefModal()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="16" height="20" x="4" y="2" rx="2" ry="2"/>
+        <path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>
+      </svg>
+      <span>Project Brief</span>
+    </button>
+    <a class="icon-btn" id="link-open-dashboard" href="./dashboard.html" aria-label="Open interactive overview dashboard" title="Open unified single-page dashboard">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="7" height="9" x="3" y="3" rx="1"/>
+        <rect width="7" height="5" x="14" y="3" rx="1"/>
+        <rect width="7" height="9" x="14" y="12" rx="1"/>
+        <rect width="7" height="5" x="3" y="16" rx="1"/>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+  </div>
+</div>
 </div>
 </div>
 
@@ -2654,7 +2732,7 @@
           At shorter thresholds, <strong>65.01%</strong> had a completed break of at least <strong>30 days</strong>, and <strong>43.26%</strong> had one of at least <strong>90 days</strong>.
         </p>
         <p>
-          These observed returns show why a prolonged gap alone is insufficient evidence of churn. A substantial proportion of eligible users (<strong>18.66%</strong>) experienced a break of at least 365 days followed by a return to recorded listening activity.
+          Because long breaks can be followed by another recorded listen, gap duration alone does not establish permanent departure.
         </p>
         <p>
           <strong>The next step examines each user&rsquo;s longest completed break</strong> to explore how widely the duration of these breaks varies across users.
@@ -2746,10 +2824,10 @@
           Users&rsquo; longest completed inactivity gaps vary widely, with a median of <strong>60 days</strong>, a 90th percentile of <strong>664.6 days</strong>, and an overall longest gap of <strong>3,507 days</strong>.
         </p>
         <p>
-          These gaps do not necessarily mean users stopped listening to music or using ListenBrainz, as they may track their listening inconsistently or upload listening histories retrospectively. The data describes recorded listening patterns but does not, on its own, reliably establish user churn or platform engagement.
+          By definition, completed gaps end with a return to recorded listening activity and therefore exclude each user&rsquo;s final inactivity interval where no return is observed within the study window.
         </p>
         <p>
-          To explore these recorded listening patterns further, <strong>Step 3 examines users&rsquo; final inactivity periods</strong>, measured from each user&rsquo;s last recorded listening date to the observation cutoff of <strong>31 December 2017</strong>.
+          To examine those open intervals across all <strong>2,039 scoped users</strong>, <strong>Step 3 measures each user&rsquo;s final inactivity period</strong> from their last recorded listening date to the observation cutoff of <strong>31 December 2017</strong>.
         </p>
       </aside>
     </div>
@@ -2782,7 +2860,7 @@
       <div class="side-eyebrow" style="font-size:var(--text-step);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-primary);margin-bottom:6px;">3.1 &middot; FINAL INACTIVITY DISTRIBUTION</div>
       <h3 style="font-size:var(--text-section);font-weight:600;color:var(--text-primary);margin:0 0 8px;line-height:1.3;">Most final gaps are short, with a long right-censored tail</h3>
       <p class="explorer-desc" style="margin-bottom:8px;">
-        Across all <strong>2,039 scoped users</strong>, final inactivity periods are <strong>right-censored at the observation cutoff of 31 December 2017</strong>. <strong>69.6%</strong> (1,419 users) have a final inactivity period under 90 days&mdash;including <strong>32.8%</strong> (669 users) active on the cutoff date&mdash;and <strong>90.3%</strong> fall under 180 days.
+        Across all <strong>2,039 scoped users</strong>, final inactivity periods end at the fixed observation cutoff of <strong>31 December 2017</strong>, so subsequent behaviour is unobserved. <strong>69.6%</strong> (1,419 users) have a final inactivity period under 90 days&mdash;including <strong>32.8%</strong> (669 users) active on the cutoff date&mdash;and <strong>90.3%</strong> fall under 180 days.
       </p>
       <p class="explorer-desc" style="margin-bottom:0;">
         The remaining <strong>9.7%</strong> form a long right-hand tail extending to <strong>3,657 days</strong>, with <strong>62 users (3.0%)</strong> having no recorded listening activity for <strong>1,080 days or longer</strong>.
@@ -2866,7 +2944,7 @@
       <div class="side-eyebrow" style="font-size:var(--text-step);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-primary);margin-bottom:6px;">3.2 &middot; USER PROFILE EXPLORER</div>
       <h3 style="font-size:var(--text-section);font-weight:600;color:var(--text-primary);margin:0 0 8px;line-height:1.3;">Interactive User Profile Explorer</h3>
       <p class="explorer-desc" style="margin-bottom:8px;">
-        Explore <strong>50 selected user profiles</strong>: The 10 with the longest final inactivity periods, 10 long-tenure users (8–12y span) with contrasting activity and volume, 8 high-volume users with multi-year breaks, 2 extreme bulk-upload examples, and 20 additional examples across extended, intermediate, and recent activity.
+        Explore <strong>50 selected user profiles</strong>: the 10 with the longest final inactivity periods, 10 long-tenure users (8–12y span) with contrasting activity and volume, 8 high-volume users with multi-year breaks, 2 extreme daily-volume examples, and 20 additional examples across extended, intermediate, and recent activity.
       </p>
       <p class="explorer-desc" style="margin-bottom:0;">
         These profiles illustrate different recorded listening patterns and are not a statistically representative sample of all <strong>2,039 scoped users</strong>.
@@ -2983,37 +3061,34 @@
           Synthesis of findings across Step 1, Step 2, and Step 3 and the methodological decision to discontinue churn analysis.
         </p>
       </div>
-
-      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="conclusion" aria-label="Conclusion Key Metrics"></div>
     </div>
-    <div class="conclusion-grid">
-      <div class="card conclusion-card">
-        <div class="side-eyebrow">ORIGINAL RESEARCH QUESTIONS</div>
-        <h3>Why the four business questions remain unanswered</h3>
-        <p>The initial objective of this study was to answer four key business questions:</p>
-        <ul>
-          <li>What was the monthly churn rate between 2006 and 2017?</li>
-          <li>Why do users take breaks from the platform, and do they eventually return?</li>
-          <li>What could be done to keep users engaged with the platform?</li>
-          <li>How could user disengagement and churn be prevented?</li>
-        </ul>
-        <p>
-          Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records in this dataset cannot establish.
-        </p>
-      </div>
 
-      <div class="card conclusion-card">
-        <div class="side-eyebrow">ANALYTICAL DECISION</div>
-        <h3>Discontinue unsupported churn analysis</h3>
-        <div class="callout" style="margin:0;">
-          <p class="conclusion-decision">
-            Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
-          </p>
-        </div>
-        <p>
-          Recorded inactivity was initially treated as a potential proxy for user churn. However, further investigation showed that the available listening records could not reliably distinguish platform disengagement from inconsistent tracking or retrospective uploads. The proposed measure therefore lacked sufficient validity for estimating churn.
+    <div class="card conclusion-card" style="margin-top:22px;margin-bottom:var(--space-section);">
+      <div class="side-eyebrow">ANALYTICAL DECISION</div>
+      <h3>Discontinue unsupported churn analysis</h3>
+      <div class="callout" style="margin:0;">
+        <p class="conclusion-decision">
+          Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
         </p>
       </div>
+      <p>
+        Recorded inactivity was initially treated as a potential proxy for user churn. However, further investigation showed that the available listening records could not reliably distinguish platform disengagement from inconsistent tracking or retrospective uploads. The proposed measure therefore lacked sufficient validity for estimating churn.
+      </p>
+    </div>
+
+    <div class="card conclusion-card" style="margin-bottom:var(--space-section);">
+      <div class="side-eyebrow">ORIGINAL RESEARCH QUESTIONS</div>
+      <h3>Why the four business questions remain unanswered</h3>
+      <p>The initial objective of this study was to answer four key business questions:</p>
+      <ul>
+        <li>What was the monthly churn rate between 2006 and 2017?</li>
+        <li>Why do users take breaks from the platform, and do they eventually return?</li>
+        <li>What could be done to keep users engaged with the platform?</li>
+        <li>How could user disengagement and churn be prevented?</li>
+      </ul>
+      <p>
+        Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records in this dataset cannot establish.
+      </p>
     </div>
 
     <div class="card conclusion-card" style="margin-bottom:var(--space-section);">
@@ -3037,7 +3112,7 @@
   <span>Scoped window: 2006–2017 &middot; Cutoff: 31 Dec 2017 &middot; <a href="./dashboard.html">Dashboard</a> &middot; <a href="https://github.com/niluferuyar/ListenBrainz" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a> &middot; <a href="https://www.linkedin.com/in/nsuyar/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a></span>
 </footer>
 
-<div id="brief-modal" class="brief-modal-backdrop open" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" onclick="if(event.target===this) closeBriefModal()">
+<div id="brief-modal" class="brief-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title" onclick="if(event.target===this) closeBriefModal()">
   <div class="hex-frame-shadow">
     <div class="hex-window-outer">
       <svg class="hex-bg-svg" viewBox="0 0 1060 1000" preserveAspectRatio="none" aria-hidden="true">
@@ -3047,7 +3122,7 @@
             <stop offset="100%" stop-color="#ea580c" stop-opacity="0.68"/>
           </linearGradient>
         </defs>
-        <path d="M 520 9 Q 530 4 540 9 L 1047 235 Q 1056 240 1056 250 L 1056 750 Q 1056 760 1047 765 L 540 991 Q 530 996 520 991 L 13 765 Q 4 760 4 750 L 4 250 Q 4 240 13 235 Z" fill="var(--bg-surface)" stroke="url(#hexBorderGrad)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M 518 74 Q 530 70 542 74 L 1047 235 Q 1056 239 1056 250 L 1056 750 Q 1056 761 1047 765 L 542 926 Q 530 930 518 926 L 13 765 Q 4 761 4 750 L 4 250 Q 4 239 13 235 Z" fill="var(--bg-surface)" stroke="url(#hexBorderGrad)" stroke-width="2.8" stroke-linejoin="round"/>
       </svg>
       <div class="hex-window-inner">
         <div class="hex-window-apex">
@@ -3755,7 +3830,7 @@ function renderStageKpis(tabId) {
       { icon: 'users', label: 'Eligible Users', value: '1,972', sub: '96.71% of 2,039 scoped users (\u22651 gap)' },
       { icon: 'clock', label: 'Median Inactivity Gap', value: '1', unit: ' day', sub: 'Median of users\u2019 median gaps \u00b7 P90: 5 days' },
       { icon: 'span', label: 'Typical Longest Break', value: '60', unit: ' days', sub: 'Median of users\u2019 longest completed gaps' },
-      { icon: 'returnGap', label: 'Users with a Year or Longer Break', value: '18.66%', sub: '368 of 1,972 eligible users', tone: 'primary', accent: true }
+      { icon: 'returnGap', label: 'Users with a Year or Longer Break', value: '18.7%', sub: '368 of 1,972 eligible users', tone: 'primary', accent: true }
     ],
     step3: [
       { icon: 'users', label: 'Scoped Users', value: '2,039', sub: 'All scoped users through 31 Dec 2017' },
@@ -3793,7 +3868,7 @@ function renderStageKpis(tabId) {
       { label: 'Eligible Users', value: '1,972' },
       { label: 'Median Gap', value: '1 day' },
       { label: 'Longest Break', value: '60 days' },
-      { label: 'Gap \u2265 365d', value: '18.66%', accent: true }
+      { label: 'Gap \u2265 365d', value: '18.7%', accent: true }
     ],
     step3: [
       { label: 'Scoped Users', value: '2,039' },
@@ -3833,8 +3908,12 @@ function updateStep3CompactKpi() {
 
   const shouldShow = window.innerWidth > 960
     && Boolean(fullStrip)
-    && fullStrip.getBoundingClientRect().top <= chromeH;
+    && fullStrip.getBoundingClientRect().top <= chromeH - 20;
 
+  if (fullStrip) {
+    fullStrip.style.opacity = shouldShow ? '0' : '';
+    fullStrip.style.pointerEvents = shouldShow ? 'none' : '';
+  }
   compactBar.classList.toggle('visible', shouldShow);
   compactBar.setAttribute('aria-hidden', String(!shouldShow));
   const compactH = shouldShow ? Math.round(compactBar.getBoundingClientRect().height) : 0;
