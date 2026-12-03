@@ -2496,6 +2496,349 @@
     .kpi-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
     .kpi-card + .kpi-card { border-top: 1px dashed color-mix(in srgb, var(--border-strong) 72%, transparent); }
   }
+  /* Embedded Dashboard Tab Styles (scoped under #tab-dashboard) */
+  @media (min-width: 961px) {
+    #tab-dashboard .stage-sticky-top {
+      position: sticky;
+      top: var(--chrome-h, 190px);
+      z-index: 65;
+      background: var(--bg-canvas);
+      padding: 12px 0 14px;
+      margin: -12px 0 14px;
+    }
+    #tab-dashboard .stage-sticky-top .kpi-strip {
+      margin: 14px 0 0;
+    }
+  }
+  #tab-dashboard .dash-finding-lead {
+    padding: 13px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 3.5px solid var(--accent-ui);
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    box-shadow: var(--shadow-card);
+    margin: 0;
+  }
+  #tab-dashboard .dash-chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  #tab-dashboard .dash-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #tab-dashboard .dash-card-title {
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0;
+  }
+  #tab-dashboard .dash-card-q {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  #tab-dashboard .dash-enlarge-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  #tab-dashboard .dash-enlarge-btn:hover {
+    border-color: var(--accent-ui);
+    color: var(--accent-ui);
+    background: color-mix(in srgb, var(--accent-ui) 8%, var(--bg-surface));
+  }
+  #tab-dashboard .dash-highlight-box {
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #tab-dashboard .dash-highlight-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+  #tab-dashboard .dash-highlight-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  #tab-dashboard .dash-highlight-num.neutral { color: var(--text-primary); }
+  #tab-dashboard .dash-highlight-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  #tab-dashboard .dash-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  #tab-dashboard .dash-seg-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: var(--radius-md);
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    gap: 2px;
+  }
+  #tab-dashboard .dash-seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  #tab-dashboard .dash-seg-btn.active {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+  #tab-dashboard .dash-chart-stage {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+  }
+  #tab-dashboard .dash-chart-stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  #tab-dashboard .dash-chart-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+  #tab-dashboard .dash-percentile-block {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  #tab-dashboard .dash-percentile-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  #tab-dashboard .dash-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #tab-dashboard .dash-chips-row .stat-chip {
+    padding: 2px 6.5px;
+    font-size: 11px;
+  }
+  #tab-dashboard .dash-explorer-head {
+    margin: 26px 0 12px;
+  }
+  #tab-dashboard .dash-explorer-head h2 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin: 0 0 4px;
+  }
+  #tab-dashboard .dash-explorer-head p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+  }
+  #tab-dashboard .dash-table-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+  }
+  #tab-dashboard .dash-table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  #tab-dashboard .dash-table-card th {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  #tab-dashboard .dash-table-card th.num,
+  #tab-dashboard .dash-table-card td.num { text-align: right; }
+  #tab-dashboard .dash-table-card tbody tr.dash-user-row {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+  #tab-dashboard .dash-table-card tbody tr.dash-user-row:hover td {
+    background: var(--bg-hover);
+  }
+  #tab-dashboard .dash-table-card tbody tr.dash-user-row.is-selected td {
+    background: color-mix(in srgb, var(--accent-ui) 11%, var(--bg-surface));
+  }
+  #tab-dashboard .dash-table-card tbody tr.dash-user-row td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  #tab-dashboard .dash-table-card tbody tr.dash-detail-row td {
+    padding: 12px 18px 14px 36px;
+    background: var(--bg-inset);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: normal;
+  }
+  #tab-dashboard .dash-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 20px;
+    font-size: 12.5px;
+  }
+  #tab-dashboard .dash-detail-item .dl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  #tab-dashboard .dash-detail-item .dv {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  #tab-dashboard .dash-row-chevron {
+    display: inline-block;
+    width: 14px;
+    color: var(--text-muted);
+    font-size: 11px;
+    transition: transform 0.15s ease;
+  }
+  #tab-dashboard .dash-user-row.is-selected .dash-row-chevron {
+    transform: rotate(90deg);
+    color: var(--accent-ui);
+  }
+  #tab-dashboard .dash-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  #tab-dashboard .dash-method-drawer {
+    margin-top: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  #tab-dashboard .dash-method-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+  }
+  #tab-dashboard .dash-method-drawer > summary::-webkit-details-marker { display: none; }
+  #tab-dashboard .dash-method-drawer > summary:hover { background: var(--bg-hover); }
+  #tab-dashboard .dash-method-body {
+    padding: 16px 22px 22px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  #tab-dashboard .dash-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  #tab-dashboard .dash-method-card {
+    padding: 13px 15px;
+    border-radius: var(--radius-md);
+    background: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+  #tab-dashboard .dash-method-card h4 {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text-primary);
+    margin: 0 0 5px;
+  }
+  #tab-dashboard .dash-github-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 13px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  #tab-dashboard .dash-github-links a {
+    color: var(--accent-ui);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  #tab-dashboard .dash-github-links a:hover { text-decoration: underline; }
+  @media (max-width: 860px) {
+    #tab-dashboard .dash-detail-grid,
+    #tab-dashboard .dash-method-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -2543,7 +2886,8 @@
 
 <div class="tab-bar">
   <nav class="nav-tabs" role="tablist" aria-label="Analysis Stages">
-    <button type="button" class="tab-btn active" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-step1" data-tab="step1" onclick="switchTab('step1', this)">Data Overview</button>
+    <button type="button" class="tab-btn active" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-dashboard" data-tab="dashboard" onclick="switchTab('dashboard', this)">Dashboard</button>
+    <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step1" data-tab="step1" onclick="switchTab('step1', this)">Data Overview</button>
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step2" data-tab="step2" onclick="switchTab('step2', this)">Inactivity &amp; Returns</button>
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-step3" data-tab="step3" onclick="switchTab('step3', this)">Final Inactivity</button>
     <button type="button" class="tab-btn" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-conclusion" data-tab="conclusion" onclick="switchTab('conclusion', this)">Conclusion</button>
@@ -2556,15 +2900,6 @@
       </svg>
       <span>Project Brief</span>
     </button>
-    <a class="icon-btn" id="link-open-dashboard" href="./dashboard.html" aria-label="Open interactive overview dashboard" title="Open unified single-page dashboard">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="7" height="9" x="3" y="3" rx="1"/>
-        <rect width="7" height="5" x="14" y="3" rx="1"/>
-        <rect width="7" height="9" x="14" y="12" rx="1"/>
-        <rect width="7" height="5" x="3" y="16" rx="1"/>
-      </svg>
-      <span>Dashboard</span>
-    </a>
   </div>
 </div>
 </div>
@@ -2575,8 +2910,241 @@
 </div>
 
 <main id="main-content" class="app-shell">
+  <!-- TAB 0: DASHBOARD (LANDING PAGE) -->
+  <section id="tab-dashboard" class="section-panel active" role="tabpanel">
+    <div class="stage-sticky-top">
+      <p class="dash-finding-lead">
+        Recorded listening histories show gaps in activity and subsequent returns, but do not provide sufficient evidence to determine platform churn.
+      </p>
+      <div class="kpi-strip stage-kpi-strip" data-kpi-stage="dashboard" aria-label="Dashboard Key Metrics"></div>
+    </div>
+
+    <!-- MAIN 2-COLUMN ANALYTICAL ROW -->
+    <div class="grid-2">
+      <!-- LEFT: COMPLETED BREAKS & RETURNS -->
+      <article class="card dash-chart-card">
+        <div class="dash-card-top">
+          <div>
+            <h2 class="dash-card-title">Completed Breaks &amp; Returns</h2>
+            <div class="dash-card-q">How many users experienced a break this long and returned?</div>
+          </div>
+          <button type="button" class="dash-enlarge-btn" onclick="openChartModal('dashHiatus')" aria-label="Enlarge Completed Breaks and Returns chart">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9.5" y2="6.5"/><line x1="2" y1="14" x2="6.5" y2="9.5"/></svg>
+            Enlarge
+          </button>
+        </div>
+
+        <div class="dash-highlight-box" id="dash-hiatus-stat" aria-live="polite">
+          <div class="dash-highlight-main">
+            <strong id="dash-hiatus-thresh">&ge; 365 days</strong>
+            <span class="dash-highlight-num" id="dash-hiatus-pct">18.66%</span>
+            <span style="color:var(--text-secondary);" id="dash-hiatus-users">(368 of 1,972 users)</span>
+          </div>
+          <div class="dash-highlight-sub" id="dash-hiatus-rec">Secondary: 15,690,428 records (11.31% of scoped)</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div class="dash-controls-row">
+            <label for="dash-hiatus-slider" style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">Minimum completed break threshold</label>
+            <button type="button" class="icon-btn" style="height:28px;font-size:12px;padding:0 10px;" id="dash-btn-reset-hiatus" onclick="resetDashHiatus()">Reset to all eligible (&ge;1d)</button>
+          </div>
+          <input type="range" id="dash-hiatus-slider" class="threshold-range" min="-1" max="12" step="1" value="11" aria-label="Minimum completed break threshold" oninput="setDashHiatusIndex(this.value)">
+          <div class="threshold-range-ticks" aria-hidden="true">
+            <span>&ge; 1d (all eligible)</span>
+            <span>&ge; 395d</span>
+          </div>
+        </div>
+
+        <div class="dash-chart-stage" id="dash-hiatus-stage">
+          <svg id="dash-hiatus-svg" viewBox="0 0 600 225" role="img" aria-label="Share of 1,972 eligible users experiencing at least one completed inactivity gap at each duration threshold"></svg>
+          <div id="dash-hiatus-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+        </div>
+
+        <p class="dash-chart-note">
+          <strong>Denominator: 1,972 users with at least one completed inactivity gap.</strong> Each bar counts the percentage of eligible users who had at least one completed break meeting or exceeding that duration (an observed incidence across eligible users, not a conditional return probability).
+        </p>
+
+        <div class="dash-percentile-block">
+          <div class="dash-percentile-label">Separate Summary &middot; Users&rsquo; Longest Completed Break (1,972 eligible)</div>
+          <div class="dash-chips-row">
+            <span class="stat-chip amber">P50: 60d</span>
+            <span class="stat-chip emerald">P75: 242d</span>
+            <span class="stat-chip amber">P90: 664.6d</span>
+            <span class="stat-chip emerald">P95: 1,103.2d</span>
+            <span class="stat-chip emerald">P99: 2,120.5d</span>
+            <span class="stat-chip emerald">Max: 3,507d</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- RIGHT: FINAL INACTIVITY AT CUTOFF -->
+      <article class="card dash-chart-card">
+        <div class="dash-card-top">
+          <div>
+            <h2 class="dash-card-title">Final Inactivity at Cutoff</h2>
+            <div class="dash-card-q">How long had users been without recorded activity at the cutoff?</div>
+          </div>
+          <button type="button" class="dash-enlarge-btn" onclick="openChartModal('dashFinal')" aria-label="Enlarge Final Inactivity at Cutoff chart">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 2 14 2 14 6"/><polyline points="6 14 2 14 2 10"/><line x1="14" y1="2" x2="9.5" y2="6.5"/><line x1="2" y1="14" x2="6.5" y2="9.5"/></svg>
+            Enlarge
+          </button>
+        </div>
+
+        <div class="dash-highlight-box">
+          <div class="dash-highlight-main">
+            <span class="dash-highlight-num neutral">90.3%</span>
+            <span style="color:var(--text-secondary);">had a final inactivity period under 180 days.</span>
+          </div>
+          <div class="dash-highlight-sub">All 2,039 scoped users &middot; Cutoff: 31 Dec 2017</div>
+        </div>
+
+        <div class="dash-controls-row">
+          <div class="dash-seg-group" role="tablist" aria-label="Final inactivity chart view">
+            <button type="button" class="dash-seg-btn active" role="tab" aria-selected="true" id="dash-btn-final-hist" onclick="setDashFinalMode('hist')">90-Day Intervals</button>
+            <button type="button" class="dash-seg-btn" role="tab" aria-selected="false" id="dash-btn-final-ecdf" onclick="setDashFinalMode('ecdf')">Cumulative Distribution</button>
+          </div>
+          <span class="selected-user-pill" id="dash-final-user-pill" hidden></span>
+        </div>
+
+        <div class="dash-chart-stage" id="dash-final-stage">
+          <svg id="dash-final-svg" viewBox="0 0 600 225" role="img" aria-label="Final inactivity periods at 31 December 2017 across all 2,039 scoped users"></svg>
+          <div id="dash-final-tooltip" class="chart-tooltip multiline" role="status" aria-live="polite"></div>
+        </div>
+
+        <p class="dash-chart-note">
+          Right-censored at 31 Dec 2017: subsequent returns beyond the observation cutoff are unobserved, so open final gaps cannot separate temporary breaks from permanent departure.
+        </p>
+
+        <div class="dash-percentile-block">
+          <div class="dash-percentile-label">Final Inactivity Percentiles (All 2,039 scoped users)</div>
+          <div class="dash-chips-row">
+            <span class="stat-chip amber">P50: 8d</span>
+            <span class="stat-chip emerald">P75: 123d</span>
+            <span class="stat-chip amber">P90: 171d</span>
+            <span class="stat-chip emerald">P95: 660d</span>
+            <span class="stat-chip emerald">P99: 2,285.5d</span>
+            <span class="stat-chip emerald">Max: 3,657d</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- EXPLORE SELECTED USER PROFILES -->
+    <div class="dash-explorer-head">
+      <h2>Explore Selected User Profiles</h2>
+      <p>
+        These <strong>50 selected profiles</strong> illustrate different recorded listening patterns and are not a statistically representative sample of all <strong>2,039 scoped users</strong>. Select any row to inspect prior gaps and 30-day activity windows, and to highlight that user&rsquo;s interval in the Final Inactivity chart above.
+      </p>
+    </div>
+
+    <div class="controls-bar" style="margin-bottom:12px;">
+      <div class="control-group" style="flex-wrap:wrap;gap:10px;">
+        <label for="dash-segment-filter">User Group:</label>
+        <select id="dash-segment-filter" onchange="renderDashProfilesTable()">
+          <option value="all">All 50 Selected Profiles</option>
+          <option value="top10_longest_final_inactivity">Top 10 Longest Final Inactivity (2,829–3,657d)</option>
+          <option value="long_tenure_contrasting_patterns">Long-Tenure Contrasting Activity &amp; Volume (8–12y span)</option>
+          <option value="high_volume_long_breaks">High-Volume Users with Multi-Year Breaks (8–12y span)</option>
+          <option value="bulk_upload_or_extreme_burst">Extreme Daily Record Counts (30K–45K events/day)</option>
+          <option value="sporadic_or_extended_inactivity">Extended Inactivity (372–2,797d)</option>
+          <option value="intermediate_final_inactivity">Intermediate Final Inactivity (71–179d)</option>
+          <option value="recent_active_moderate_frequency">Recent Activity (2–27d Final Gap)</option>
+          <option value="recent_active_high_frequency">Active on Cutoff (0d — 31 Dec 2017)</option>
+        </select>
+        <div class="quick-filter-group" role="group" aria-label="Quick pattern filters">
+          <button type="button" class="quick-filter-btn dash-qf-btn" data-segment="long_tenure_contrasting_patterns" aria-pressed="false" onclick="toggleDashQuickFilter('long_tenure_contrasting_patterns')">Long-Tenure Contrast</button>
+          <button type="button" class="quick-filter-btn dash-qf-btn" data-segment="high_volume_long_breaks" aria-pressed="false" onclick="toggleDashQuickFilter('high_volume_long_breaks')">Multi-Year Breaks</button>
+          <button type="button" class="quick-filter-btn dash-qf-btn" data-segment="bulk_upload_or_extreme_burst" aria-pressed="false" onclick="toggleDashQuickFilter('bulk_upload_or_extreme_burst')">Extreme Daily Record Counts</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="badge neutral" id="dash-profiles-count-badge">Showing 10 of 50 sample</span>
+      </div>
+    </div>
+
+    <div class="dash-table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>First &rarr; Last Active</th>
+            <th class="num">Active Days</th>
+            <th class="num">Listening Events</th>
+            <th class="num">Events / Active Day</th>
+            <th class="num">Final Gap</th>
+          </tr>
+        </thead>
+        <tbody id="dash-profiles-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="dash-table-footer">
+      <span>Click or press Enter on any row to expand prior gaps and 30-day activity windows. Orange marks &ge;500 events/active day; em dash (&mdash;) denotes unavailable history, distinct from 0.</span>
+      <button type="button" class="btn-secondary" id="dash-profiles-toggle-btn" onclick="toggleDashProfilesExpand()">Show all 50 profiles</button>
+    </div>
+
+    <!-- EXPANDABLE DATA COVERAGE & METHODOLOGY DRAWER -->
+    <details class="dash-method-drawer" id="dash-methodology-drawer">
+      <summary>
+        <div>
+          <div style="font-size:15.5px;font-weight:650;color:var(--text-primary);">Data Coverage &amp; Methodology</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Annual listening volume &amp; users (1970–2018), included/excluded years, SQL metric definitions &amp; repository links</div>
+        </div>
+        <span class="badge cyan">Expand &#9662;</span>
+      </summary>
+      <div class="dash-method-body">
+        <div class="dash-controls-row">
+          <div class="dash-seg-group" role="tablist" aria-label="Annual coverage metric">
+            <button type="button" class="dash-seg-btn active" role="tab" aria-selected="true" id="dash-btn-ov-rec" onclick="setDashOverviewMetric('records')">Yearly Listening Volume</button>
+            <button type="button" class="dash-seg-btn" role="tab" aria-selected="false" id="dash-btn-ov-usr" onclick="setDashOverviewMetric('users')">Annual Distinct Users</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text-muted);">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span id="dash-ov-legend-dot" style="width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--svg-series-blue);"></span>Included (2006–2017)</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--svg-series-excluded);"></span>Excluded (1970–2005, 2018)</span>
+          </div>
+        </div>
+        <div class="dash-chart-stage" style="min-height:190px;">
+          <svg id="dash-overview-svg" viewBox="0 0 960 220" role="img" aria-label="Annual ListenBrainz dataset coverage 1970–2018"></svg>
+          <div id="dash-overview-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="dash-method-grid">
+          <div class="dash-method-card">
+            <h4>Scoped Observation Window (2006–2017)</h4>
+            Full archive (1970–2018): <code>146,914,257</code> records across <code>2,684</code> distinct users. Filtering to <code>2006–2017</code> retains <code>138,695,873</code> records (<code>94.41%</code>) across <code>2,039</code> users, excluding 1970 Unix Epoch placeholders (<code>369,886</code> records), sparse pre-2005 outliers, the partial 2005 ramp-up year, and the truncated 2018 year.
+          </div>
+          <div class="dash-method-card">
+            <h4>Completed Inactivity Gaps</h4>
+            Daily listens per user are deduplicated to UTC active dates. Gaps are measured as <code>DATE_DIFF(next_active_date, active_date, DAY) - 1</code> and filtered to <code>next_active_date IS NOT NULL AND inactive_days &ge; 1</code>, yielding <code>1,972</code> eligible users (<code>67</code> scoped users had either 1 active day or strictly consecutive active days).
+          </div>
+          <div class="dash-method-card">
+            <h4>Final Inactivity Period</h4>
+            Measured as the calendar-day difference from each user&rsquo;s last recorded active date to the fixed observation cutoff: <code>DATE_DIFF('2017-12-31', MAX(active_date), DAY)</code> across all <code>2,039</code> scoped users. A value of <code>0</code> means active on 31 Dec 2017.
+          </div>
+          <div class="dash-method-card">
+            <h4>30-Day Activity Windows (P1–P3)</h4>
+            Active days in three consecutive 30-day windows ending on each user&rsquo;s last active date <code>L</code>: <code>P1</code> (<code>L&minus;29</code> to <code>L</code>), <code>P2</code> (<code>L&minus;59</code> to <code>L&minus;30</code>), and <code>P3</code> (<code>L&minus;89</code> to <code>L&minus;60</code>). Shown only when observed span covers the window; <code>&mdash;</code> indicates unavailable history, distinct from <code>0</code>.
+          </div>
+        </div>
+
+        <div class="dash-github-links" aria-label="SQL and methodology links on GitHub">
+          <a href="https://github.com/niluferuyar/ListenBrainz#readme" target="_blank" rel="noopener noreferrer">Methodology &amp; README &#8599;</a>
+          <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/01_yearly_record_counts.sql" target="_blank" rel="noopener noreferrer">SQL 01 &middot; Yearly Coverage &#8599;</a>
+          <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/02_inactivity_gap_summary_stats.sql" target="_blank" rel="noopener noreferrer">SQL 02 &middot; Completed Gaps &#8599;</a>
+          <a href="https://github.com/niluferuyar/ListenBrainz/blob/main/sql/04_step3_final_inactivity_analysis.sql" target="_blank" rel="noopener noreferrer">SQL 04 &middot; Final Inactivity &amp; Profiles &#8599;</a>
+        </div>
+      </div>
+    </details>
+
+    <div class="stage-next-row">
+      <button type="button" class="btn-primary-subtle" onclick="switchTab('step1', document.querySelector('.tab-btn[data-tab=&quot;step1&quot;]'), true); window.scrollTo({ top: 0, behavior: 'smooth' });">
+        Continue to Data Overview <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
   <!-- TAB 1: STEP 1 -->
-  <section id="tab-step1" class="section-panel active" role="tabpanel">
+  <section id="tab-step1" class="section-panel" role="tabpanel">
     <div class="stage-sticky-top">
       <div class="stage-header">
         <div class="stage-eyebrow">STEP 01 / 03</div>
@@ -3188,7 +3756,7 @@ let DASHBOARD_DATA = null;
 let lastFocusedElement = null;
 let selectedProfileUser = 'Dtach';
 let activeModalKey = null;
-let activeTabId = 'step1';
+let activeTabId = 'dashboard';
 const svgCache = new Map();
 
 function escapeHtml(value) {
@@ -3648,6 +4216,20 @@ const ENLARGEABLE_CHARTS = {
       { label: 'Max: 3,657 days', tone: 'emerald' }
     ],
     stats: 'Distribution of final inactivity periods across N = 2,039 scoped users through 31 December 2017'
+  },
+  dashHiatus: {
+    inlineSvgId: 'dash-hiatus-svg',
+    title: 'Completed Breaks & Returns (1,972 eligible users)',
+    alt: 'Completed Breaks and Returns chart',
+    caption: 'Share of 1,972 eligible users experiencing at least one completed inactivity gap at each duration threshold (2006–2017).',
+    stats: 'Denominator: 1,972 eligible users with ≥1 completed inactivity gap (observed incidence, not a conditional return probability).'
+  },
+  dashFinal: {
+    inlineSvgId: 'dash-final-svg',
+    title: 'Final Inactivity at Cutoff (31 Dec 2017 · 2,039 scoped users)',
+    alt: 'Final Inactivity at Cutoff chart',
+    caption: '90.3% of all 2,039 scoped users ended the observation window with fewer than 180 days of final inactivity; intervals are right-censored at 31 December 2017.',
+    stats: 'All 2,039 scoped users · P50: 8d · P75: 123d · P90: 171d · Max: 3,657d'
   }
 };
 
@@ -3820,6 +4402,12 @@ function renderStageKpis(tabId) {
   };
 
   const STAGE_KPIS = {
+    dashboard: [
+      { icon: 'users', label: 'Scoped Users', value: '2,039', sub: '2006\u20132017 observation window' },
+      { icon: 'clock', label: 'Median Inactivity Gap', value: '1', unit: ' day', sub: 'Median of users\u2019 median completed gaps \u00b7 1,972 eligible users' },
+      { icon: 'returnGap', label: 'Users with a Year or Longer Break', value: '18.7%', sub: '368 of 1,972 eligible users', tone: 'primary', accent: true },
+      { icon: 'span', label: 'Median Final Inactivity', value: '8', unit: ' days', sub: '2,039 users \u00b7 Cutoff: 31 Dec 2017' }
+    ],
     step1: [
       { icon: 'archive', label: 'Full Archive Records', value: '146.9', unit: 'M', title: '146,914,257 listening records', sub: '2,684 distinct users \u00b7 1970\u20132018' },
       { icon: 'filter', label: 'Scoped Records', value: '138.7', unit: 'M', title: '138,695,873 listening records', sub: '94.41% of archive \u00b7 2006\u20132017' },
@@ -3858,6 +4446,12 @@ function renderStageKpis(tabId) {
     `).join('');
   });
   const COMPACT_STAGE_KPIS = {
+    dashboard: [
+      { label: 'Scoped Users', value: '2,039' },
+      { label: 'Median Gap', value: '1 day' },
+      { label: 'Gap \u2265 365d', value: '18.7%', accent: true },
+      { label: 'Median Final Gap', value: '8 days' }
+    ],
     step1: [
       { label: 'Full Archive', value: '146.9M', title: '146,914,257 listening records' },
       { label: 'Scoped Records', value: '138.7M', title: '138,695,873 listening records' },
@@ -3885,8 +4479,8 @@ function renderStageKpis(tabId) {
 
   const compactHost = document.getElementById('step3-compact-kpi-inner');
   if (compactHost) {
-    const activeKey = tabId || activeTabId || 'step1';
-    const compactItems = COMPACT_STAGE_KPIS[activeKey] || COMPACT_STAGE_KPIS.step1;
+    const activeKey = tabId || activeTabId || 'dashboard';
+    const compactItems = COMPACT_STAGE_KPIS[activeKey] || COMPACT_STAGE_KPIS.dashboard;
     compactHost.style.gridTemplateColumns = `repeat(${compactItems.length}, minmax(0, 1fr))`;
     compactHost.innerHTML = compactItems.map(c => `
       <div class="compact-kpi-item">
@@ -3907,6 +4501,7 @@ function updateStep3CompactKpi() {
   document.documentElement.style.setProperty('--chrome-h', `${chromeH}px`);
 
   const shouldShow = window.innerWidth > 960
+    && activeTabId !== 'dashboard'
     && Boolean(fullStrip)
     && fullStrip.getBoundingClientRect().top <= chromeH - 20;
 
@@ -4884,6 +5479,458 @@ function renderCombinedTreemaps() {
   }
 }
 
+/* =========================================================
+   EMBEDDED DASHBOARD TAB (LANDING VIEW)
+   ========================================================= */
+let dashHiatusIdx = 11;
+let dashFinalMode = 'hist';
+let dashSelectedUser = null;
+let dashProfilesExpanded = false;
+let dashOverviewMetric = 'records';
+
+function dashSvgEl(tag, attrs = {}, text = null) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== null) el.textContent = text;
+  return el;
+}
+
+function dashShowTip(tipId, stageId, ev, html) {
+  const tip = document.getElementById(tipId);
+  const stage = document.getElementById(stageId);
+  if (!tip || !stage) return;
+  tip.innerHTML = html;
+  tip.classList.add('visible');
+  const rect = stage.getBoundingClientRect();
+  const x = Math.max(8, Math.min(ev.clientX - rect.left + 12, rect.width - 230));
+  const y = Math.max(8, ev.clientY - rect.top - 36);
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+}
+
+function dashHideTip(tipId) {
+  const tip = document.getElementById(tipId);
+  if (tip) tip.classList.remove('visible');
+}
+
+function renderDashHiatusChart() {
+  const svg = document.getElementById('dash-hiatus-svg');
+  if (!svg || !DASHBOARD_DATA?.hiatus_incidence) return;
+  const rows = DASHBOARD_DATA.hiatus_incidence;
+  const eligible = 1972;
+
+  if (dashHiatusIdx === -1) {
+    const eligRec = DASHBOARD_DATA.per_user_percentiles?.eligible_record_count ?? 138035235;
+    const eligPct = DASHBOARD_DATA.per_user_percentiles?.eligible_record_pct ?? 99.52;
+    document.getElementById('dash-hiatus-thresh').textContent = '\u2265 1 day (all eligible)';
+    document.getElementById('dash-hiatus-pct').textContent = '100.0%';
+    document.getElementById('dash-hiatus-users').textContent = '(1,972 of 1,972 users)';
+    document.getElementById('dash-hiatus-rec').textContent = `Secondary: ${Number(eligRec).toLocaleString('en-US')} records (${Number(eligPct).toFixed(2)}% of scoped)`;
+  } else {
+    const r = rows[dashHiatusIdx];
+    const days = r.label.replace('>= ', '').replace('d', '');
+    document.getElementById('dash-hiatus-thresh').textContent = `\u2265 ${days} days`;
+    document.getElementById('dash-hiatus-pct').textContent = `${Number(r.user_pct).toFixed(2)}%`;
+    document.getElementById('dash-hiatus-users').textContent = `(${Number(r.user_count).toLocaleString('en-US')} of ${eligible.toLocaleString('en-US')} users)`;
+    document.getElementById('dash-hiatus-rec').textContent = `Secondary: ${Number(r.record_count).toLocaleString('en-US')} records (${Number(r.record_pct).toFixed(2)}% of scoped)`;
+  }
+
+  svg.innerHTML = '';
+  const W = 600, H = 225, padL = 44, padR = 12, padT = 22, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB, maxPct = 80;
+
+  [0, 20, 40, 50, 60, 80].forEach(v => {
+    const y = padT + plotH - (v / maxPct) * plotH;
+    svg.appendChild(dashSvgEl('line', {
+      x1: padL, y1: y, x2: W - padR, y2: y,
+      stroke: v === 50 ? 'var(--border-strong)' : 'var(--svg-grid)',
+      'stroke-width': 1,
+      'stroke-dasharray': v === 50 ? '4 4' : ''
+    }));
+    svg.appendChild(dashSvgEl('text', {
+      x: padL - 7, y: y + 3.5, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': 10.5
+    }, `${v}%`));
+  });
+
+  svg.appendChild(dashSvgEl('text', {
+    x: 12, y: padT + plotH / 2, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': 10.5, 'font-weight': 600,
+    transform: `rotate(-90 12 ${padT + plotH / 2})`
+  }, '% of Eligible Users'));
+
+  const slotW = plotW / rows.length;
+  const barW = Math.min(26, slotW * 0.62);
+
+  rows.forEach((r, idx) => {
+    const sel = idx === dashHiatusIdx;
+    const days = r.label.replace('>= ', '').replace('d', '');
+    const cx = padL + slotW * idx + slotW / 2;
+    const x = cx - barW / 2;
+    const bh = (Number(r.user_pct) / maxPct) * plotH;
+    const y = padT + plotH - bh;
+
+    const g = dashSvgEl('g', { style: 'cursor:pointer;' });
+    g.appendChild(dashSvgEl('rect', {
+      x, y, width: barW, height: Math.max(2, bh), rx: 5.5,
+      fill: sel ? 'var(--hiatus-bar-sel-fill)' : 'var(--hiatus-bar-fill)',
+      stroke: sel ? 'var(--hiatus-bar-sel-stroke)' : 'var(--hiatus-bar-stroke)',
+      'stroke-width': sel ? 2 : 1.7
+    }));
+    if (sel) {
+      g.appendChild(dashSvgEl('text', {
+        x: cx, y: y - 6, 'text-anchor': 'middle', fill: 'var(--hiatus-bar-sel-text)', 'font-size': 10.5, 'font-weight': 700
+      }, `${Number(r.user_pct).toFixed(2)}%`));
+    }
+    g.appendChild(dashSvgEl('text', {
+      x: cx, y: padT + plotH + 16, 'text-anchor': 'middle',
+      fill: sel ? 'var(--text-primary)' : 'var(--text-muted)',
+      'font-size': 9.5, 'font-weight': sel ? 700 : 500
+    }, `\u2265${days}d`));
+
+    g.addEventListener('click', () => setDashHiatusIndex(idx));
+    g.addEventListener('mousemove', ev => dashShowTip('dash-hiatus-tooltip', 'dash-hiatus-stage', ev,
+      `<strong>\u2265 ${days} days</strong><br>${Number(r.user_pct).toFixed(2)}% (${Number(r.user_count).toLocaleString('en-US')} of 1,972 users)<br>${Number(r.record_pct).toFixed(2)}% of scoped records`));
+    g.addEventListener('mouseleave', () => dashHideTip('dash-hiatus-tooltip'));
+    svg.appendChild(g);
+  });
+}
+
+function setDashHiatusIndex(val) {
+  dashHiatusIdx = Number(val);
+  const sl = document.getElementById('dash-hiatus-slider');
+  if (sl) sl.value = String(dashHiatusIdx);
+  renderDashHiatusChart();
+}
+function resetDashHiatus() { setDashHiatusIndex(-1); }
+
+function renderDashFinalChart() {
+  const svg = document.getElementById('dash-final-svg');
+  if (!svg || !DASHBOARD_DATA) return;
+  const pill = document.getElementById('dash-final-user-pill');
+  const profiles = DASHBOARD_DATA.step3_profiles.profiles;
+  const selObj = dashSelectedUser ? profiles.find(p => p.user_name === dashSelectedUser) : null;
+
+  if (pill) {
+    if (selObj) {
+      pill.hidden = false;
+      pill.innerHTML = `User: <strong>${escapeHtml(selObj.user_name)}</strong> &middot; ${Number(selObj.final_inactive_days).toLocaleString('en-US')}d <button type="button" onclick="clearDashSelectedUser()" aria-label="Clear selected user">&times;</button>`;
+    } else {
+      pill.hidden = true;
+      pill.innerHTML = '';
+    }
+  }
+
+  svg.innerHTML = '';
+  const W = 600, H = 225;
+
+  if (dashFinalMode === 'hist') {
+    const rawBins = DASHBOARD_DATA.step3_profiles.histogram_90d_bins || [];
+    const bins = [];
+    let tailUsers = 0, tailPct = 0;
+    rawBins.forEach(b => {
+      if (Number(b.bin_start) < 1080) {
+        bins.push({
+          label: `${b.bin_start}\u2013${b.bin_end}`,
+          user_count: Number(b.user_count || 0),
+          user_pct: Number(b.user_pct || 0)
+        });
+      } else {
+        tailUsers += Number(b.user_count || 0);
+        tailPct += Number(b.user_pct || 0);
+      }
+    });
+    bins.push({ label: '1,080+', user_count: tailUsers, user_pct: (tailUsers / 2039) * 100 });
+
+    const padL = 42, padR = 12, padT = 22, padB = 46;
+    const plotW = W - padL - padR, plotH = H - padT - padB, maxPct = 80;
+    const selBinIdx = selObj ? Math.min(12, Math.floor(Number(selObj.final_inactive_days) / 90)) : -1;
+
+    [0, 20, 40, 60, 80].forEach(v => {
+      const y = padT + plotH - (v / maxPct) * plotH;
+      svg.appendChild(dashSvgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--svg-grid)', 'stroke-width': 1 }));
+      svg.appendChild(dashSvgEl('text', { x: padL - 7, y: y + 3.5, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': 10.5 }, `${v}%`));
+    });
+    svg.appendChild(dashSvgEl('text', {
+      x: 12, y: padT + plotH / 2, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': 10.5, 'font-weight': 600,
+      transform: `rotate(-90 12 ${padT + plotH / 2})`
+    }, '% of Scoped Users'));
+
+    const slotW = plotW / bins.length;
+    const barW = Math.min(26, slotW * 0.62);
+
+    bins.forEach((b, i) => {
+      const cx = padL + slotW * i + slotW / 2;
+      const x = cx - barW / 2;
+      const pct = b.user_pct;
+      const bh = Math.max(3, (pct / maxPct) * plotH);
+      const y = padT + plotH - bh;
+      const isSel = i === selBinIdx;
+
+      const g = dashSvgEl('g', { style: 'cursor:pointer;' });
+      g.appendChild(dashSvgEl('rect', {
+        x, y, width: barW, height: bh, rx: bh >= 10 ? 5.5 : 2.5,
+        fill: isSel ? 'color-mix(in srgb, var(--accent-ui) 24%, var(--svg-bg))' : 'var(--hiatus-bar-fill)',
+        stroke: isSel ? 'var(--accent-ui)' : 'var(--hiatus-bar-stroke)',
+        'stroke-width': isSel ? 2 : 1.7
+      }));
+      if (i === 0 || i === 1 || i === bins.length - 1 || isSel) {
+        g.appendChild(dashSvgEl('text', {
+          x: cx, y: y - 5, 'text-anchor': 'middle',
+          fill: isSel ? 'var(--accent-ui)' : 'var(--text-primary)',
+          'font-size': 10, 'font-weight': 700
+        }, `${pct.toFixed(1)}%`));
+      }
+      g.appendChild(dashSvgEl('text', {
+        x: cx, y: padT + plotH + 14, 'text-anchor': 'end',
+        fill: isSel ? 'var(--accent-ui)' : 'var(--text-muted)',
+        'font-size': 9.2, 'font-weight': isSel ? 700 : 500,
+        transform: `rotate(-32 ${cx} ${padT + plotH + 14})`
+      }, b.label));
+
+      g.addEventListener('mousemove', ev => dashShowTip('dash-final-tooltip', 'dash-final-stage', ev,
+        `<strong>${b.label} days</strong><br>${b.user_count.toLocaleString('en-US')} users (${pct.toFixed(1)}% of 2,039)`));
+      g.addEventListener('mouseleave', () => dashHideTip('dash-final-tooltip'));
+      svg.appendChild(g);
+    });
+  } else {
+    const s3 = DASHBOARD_DATA.step3_profiles.summary_stats;
+    const rawBins = DASHBOARD_DATA.step3_profiles.histogram_90d_bins || [];
+    const maxDay = Number(s3.max || 3657);
+    const ptsMap = new Map();
+    const addPt = (d, p) => { const k = Number(d.toFixed(1)); if (!ptsMap.has(k) || p > ptsMap.get(k)) ptsMap.set(k, p); };
+    addPt(0, Number(s3.active_on_cutoff_0d_pct || 32.81));
+    addPt(Number(s3.p50), 50); addPt(Number(s3.p75), 75); addPt(Number(s3.p90), 90);
+    addPt(Number(s3.p95), 95); addPt(Number(s3.p99), 99); addPt(maxDay, 100);
+    rawBins.forEach(b => { if (b.bin_end > 0 && b.bin_end < maxDay) addPt(Number(b.bin_end), Number(b.cumulative_pct || 0)); });
+    const pts = []; let mx = 0;
+    Array.from(ptsMap.entries()).sort((a, b) => a[0] - b[0]).forEach(([d, p]) => { mx = Math.max(mx, p); pts.push({ days: d, cum_pct: mx }); });
+
+    const padL = 44, padR = 16, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xMap = d => padL + (Math.min(maxDay, Math.max(0, d)) / maxDay) * plotW;
+    const yMap = p => padT + plotH - (p / 100) * plotH;
+
+    const defs = dashSvgEl('defs');
+    const grad = dashSvgEl('linearGradient', { id: 'dashEcdfGrad', x1: 0, y1: 0, x2: 0, y2: 1 });
+    grad.appendChild(dashSvgEl('stop', { offset: '0%', 'stop-color': 'var(--svg-series-blue)', 'stop-opacity': 0.28 }));
+    grad.appendChild(dashSvgEl('stop', { offset: '100%', 'stop-color': 'var(--svg-series-blue)', 'stop-opacity': 0.02 }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    [0, 25, 50, 75, 100].forEach(p => {
+      const y = yMap(p);
+      svg.appendChild(dashSvgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--svg-grid)', 'stroke-width': 1 }));
+      svg.appendChild(dashSvgEl('text', { x: padL - 7, y: y + 3.5, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': 10.5 }, `${p}%`));
+    });
+    [0, 1000, 2000, 3000, maxDay].forEach(d => {
+      const x = xMap(d);
+      svg.appendChild(dashSvgEl('line', { x1: x, y1: padT, x2: x, y2: padT + plotH, stroke: 'var(--svg-grid)', 'stroke-width': 1 }));
+      svg.appendChild(dashSvgEl('text', { x, y: padT + plotH + 16, 'text-anchor': 'middle', fill: 'var(--text-muted)', 'font-size': 10 }, d === 0 ? '0d' : `${d.toLocaleString('en-US')}d`));
+    });
+
+    const lineD = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${xMap(pt.days).toFixed(1)} ${yMap(pt.cum_pct).toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L ${xMap(pts[pts.length - 1].days).toFixed(1)} ${yMap(0).toFixed(1)} L ${xMap(pts[0].days).toFixed(1)} ${yMap(0).toFixed(1)} Z`;
+    svg.appendChild(dashSvgEl('path', { d: areaD, fill: 'url(#dashEcdfGrad)' }));
+    svg.appendChild(dashSvgEl('path', { d: lineD, fill: 'none', stroke: 'var(--svg-series-blue)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+
+    [{ d: 8, p: 50, lbl: 'P50: 8d' }, { d: 171, p: 90, lbl: 'P90: 171d' }].forEach(m => {
+      const mxX = xMap(m.d), myY = yMap(m.p);
+      svg.appendChild(dashSvgEl('line', { x1: mxX, y1: padT, x2: mxX, y2: padT + plotH, stroke: 'var(--svg-series-amber)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+      svg.appendChild(dashSvgEl('circle', { cx: mxX, cy: myY, r: 4, fill: 'var(--svg-series-amber)', stroke: 'var(--svg-bg)', 'stroke-width': 1.5 }));
+      svg.appendChild(dashSvgEl('text', { x: mxX + 7, y: myY + 4, fill: 'var(--svg-series-amber)', 'font-size': 10.5, 'font-weight': 700 }, m.lbl));
+    });
+
+    if (selObj) {
+      const ux = xMap(Number(selObj.final_inactive_days));
+      svg.appendChild(dashSvgEl('line', { x1: ux, y1: padT, x2: ux, y2: padT + plotH, stroke: 'var(--accent-ui)', 'stroke-width': 2, 'stroke-dasharray': '4 2' }));
+    }
+  }
+}
+
+function setDashFinalMode(mode) {
+  dashFinalMode = mode;
+  document.getElementById('dash-btn-final-hist')?.classList.toggle('active', mode === 'hist');
+  document.getElementById('dash-btn-final-ecdf')?.classList.toggle('active', mode === 'ecdf');
+  document.getElementById('dash-btn-final-hist')?.setAttribute('aria-selected', String(mode === 'hist'));
+  document.getElementById('dash-btn-final-ecdf')?.setAttribute('aria-selected', String(mode === 'ecdf'));
+  renderDashFinalChart();
+}
+
+function clearDashSelectedUser() {
+  dashSelectedUser = null;
+  renderDashFinalChart();
+  renderDashProfilesTable();
+}
+
+function toggleDashQuickFilter(seg) {
+  const sel = document.getElementById('dash-segment-filter');
+  if (!sel) return;
+  sel.value = sel.value === seg ? 'all' : seg;
+  dashProfilesExpanded = false;
+  renderDashProfilesTable();
+}
+
+function toggleDashProfilesExpand() {
+  dashProfilesExpanded = !dashProfilesExpanded;
+  renderDashProfilesTable();
+}
+
+function toggleDashProfileRow(userName) {
+  dashSelectedUser = (dashSelectedUser === userName) ? null : userName;
+  renderDashFinalChart();
+  renderDashProfilesTable();
+}
+
+function renderDashProfilesTable() {
+  const tbody = document.getElementById('dash-profiles-tbody');
+  const sel = document.getElementById('dash-segment-filter');
+  if (!tbody || !sel || !DASHBOARD_DATA) return;
+  const seg = sel.value;
+
+  document.querySelectorAll('.dash-qf-btn').forEach(btn => {
+    const active = btn.getAttribute('data-segment') === seg;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  const all = DASHBOARD_DATA.step3_profiles.profiles;
+  const filtered = all.filter(p => seg === 'all' ? true : p.segment === seg);
+  if (dashSelectedUser && !filtered.some(p => p.user_name === dashSelectedUser)) {
+    dashSelectedUser = null;
+  }
+  renderDashFinalChart();
+
+  const limit = 10;
+  const needsExpand = filtered.length > limit;
+  const visibleRows = (needsExpand && !dashProfilesExpanded) ? filtered.slice(0, limit) : filtered;
+
+  const badge = document.getElementById('dash-profiles-count-badge');
+  if (badge) {
+    badge.textContent = visibleRows.length < filtered.length
+      ? `Showing ${visibleRows.length} of ${filtered.length} sample`
+      : `${filtered.length} of ${all.length} sample shown`;
+  }
+  const toggleBtn = document.getElementById('dash-profiles-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.style.display = needsExpand ? '' : 'none';
+    toggleBtn.textContent = dashProfilesExpanded ? `Show first ${limit} profiles` : `Show all ${filtered.length} profiles`;
+  }
+
+  const fmtGap = v => {
+    if (v === null || v === undefined) return '<span class="null-val">&mdash;</span>';
+    const n = Number(v), s = n.toLocaleString('en-US');
+    return n >= 365 ? `<strong style="color:var(--text-primary);font-weight:600;">${s}d</strong>` : `${s}d`;
+  };
+  const fmtP = v => (v === null || v === undefined) ? '<span class="null-val">&mdash;</span>' : `${Number(v).toLocaleString('en-US')}d`;
+  const fmtRate = (ev, d) => {
+    if (!d || d <= 0) return '<span class="null-val">&mdash;</span>';
+    const r = Number(ev) / Number(d);
+    const s = r >= 100 ? Math.round(r).toLocaleString('en-US') : r.toFixed(1);
+    return r >= 500 ? `<strong style="color:var(--accent-primary);font-weight:600;">${s}</strong>` : s;
+  };
+
+  const DASH_SEGMENT_LABELS = {
+    top10_longest_final_inactivity: 'Top 10 Longest Final Inactivity (2,829\u20133,657d)',
+    long_tenure_contrasting_patterns: 'Long-Tenure Contrasting Activity & Volume (8\u201312y span)',
+    high_volume_long_breaks: 'High-Volume Users with Multi-Year Breaks (8\u201312y span)',
+    bulk_upload_or_extreme_burst: 'Extreme Daily Record Counts (30K\u201345K events/day)',
+    sporadic_or_extended_inactivity: 'Extended Inactivity (372\u20132,797d)',
+    intermediate_final_inactivity: 'Intermediate Final Inactivity (71\u2013179d)',
+    recent_active_moderate_frequency: 'Recent Activity (2\u201327d Final Gap)',
+    recent_active_high_frequency: 'Active on Cutoff (0d \u2014 31 Dec 2017)'
+  };
+
+  tbody.innerHTML = visibleRows.map(p => {
+    const isSel = p.user_name === dashSelectedUser;
+    const span = `${p.first_active_date} &rarr; ${p.last_active_date}`;
+    const safeU = escapeHtml(p.user_name);
+    const evCount = p.total_listen_events;
+    const grpLabel = DASH_SEGMENT_LABELS[p.segment] || p.segment;
+    const rowHtml = `
+      <tr class="dash-user-row${isSel ? ' is-selected' : ''}" tabindex="0" aria-expanded="${isSel}" data-dash-user="${safeU}">
+        <td><span class="dash-row-chevron" aria-hidden="true">&#9656;</span><strong style="color:var(--text-primary);font-weight:600;">${safeU}</strong></td>
+        <td class="mono">${span}</td>
+        <td class="num mono">${Number(p.total_active_days).toLocaleString('en-US')}</td>
+        <td class="num mono">${Number(evCount).toLocaleString('en-US')}</td>
+        <td class="num mono">${fmtRate(evCount, p.total_active_days)}</td>
+        <td class="num mono">${Number(p.final_inactive_days).toLocaleString('en-US')}d</td>
+      </tr>`;
+    if (!isSel) return rowHtml;
+    return rowHtml + `
+      <tr class="dash-detail-row">
+        <td colspan="6">
+          <div class="dash-detail-grid">
+            <div class="dash-detail-item"><div class="dl">Prior Completed Gaps (Prev 1 / 2 / 3)</div><div class="dv">${fmtGap(p.previous_gap_1)} / ${fmtGap(p.previous_gap_2)} / ${fmtGap(p.previous_gap_3)}</div></div>
+            <div class="dash-detail-item"><div class="dl">30-Day Activity Windows (P1 / P2 / P3)</div><div class="dv">${fmtP(p.active_days_per_month_1)} / ${fmtP(p.active_days_per_month_2)} / ${fmtP(p.active_days_per_month_3)}</div></div>
+            <div class="dash-detail-item"><div class="dl">Illustrative Pattern Group</div><div class="dv">${escapeHtml(grpLabel)}</div></div>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('tr.dash-user-row').forEach(tr => {
+    const u = tr.getAttribute('data-dash-user');
+    tr.addEventListener('click', () => toggleDashProfileRow(u));
+    tr.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        toggleDashProfileRow(u);
+      }
+    });
+  });
+}
+
+function renderDashOverviewChart() {
+  const svg = document.getElementById('dash-overview-svg');
+  if (!svg || !DASHBOARD_DATA?.yearly_counts) return;
+  const rows = DASHBOARD_DATA.yearly_counts;
+  const isRec = dashOverviewMetric === 'records';
+  const dot = document.getElementById('dash-ov-legend-dot');
+  if (dot) dot.style.background = isRec ? 'var(--svg-series-blue)' : 'var(--svg-series-emerald)';
+
+  svg.innerHTML = '';
+  const W = 960, H = 220, padL = 52, padR = 16, padT = 22, padB = 36;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = isRec ? 18000000 : 2100;
+  const ticks = isRec ? [0, 6000000, 12000000, 18000000] : [0, 700, 1400, 2100];
+
+  ticks.forEach(v => {
+    const y = padT + plotH - (v / maxVal) * plotH;
+    svg.appendChild(dashSvgEl('line', { x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--svg-grid)', 'stroke-width': 1 }));
+    svg.appendChild(dashSvgEl('text', { x: padL - 8, y: y + 3.5, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': 10.5 },
+      isRec ? (v === 0 ? '0' : `${(v / 1e6).toFixed(0)}M`) : v.toLocaleString('en-US')));
+  });
+
+  const slotW = plotW / rows.length;
+  const barW = Math.min(30, slotW * 0.62);
+  rows.forEach((r, i) => {
+    const val = isRec ? Number(r.record_count) : Number(r.distinct_users);
+    const inScope = Boolean(r.included_in_scope);
+    const cx = padL + slotW * i + slotW / 2;
+    const x = cx - barW / 2;
+    const bh = Math.max(3, (val / maxVal) * plotH);
+    const y = padT + plotH - bh;
+    const strokeCol = inScope ? (isRec ? 'var(--svg-series-blue)' : 'var(--svg-series-emerald)') : 'var(--svg-series-excluded)';
+    const fillCol = `color-mix(in srgb, ${strokeCol} ${inScope ? '22%' : '18%'}, var(--svg-bg))`;
+
+    const g = dashSvgEl('g', { style: 'cursor:pointer;' });
+    g.appendChild(dashSvgEl('rect', { x, y, width: barW, height: bh, rx: bh >= 10 ? 5.5 : 2, fill: fillCol, stroke: strokeCol, 'stroke-width': inScope ? 1.8 : 1.5 }));
+    g.appendChild(dashSvgEl('text', { x: cx, y: padT + plotH + 16, 'text-anchor': 'middle', fill: inScope ? 'var(--text-primary)' : 'var(--text-muted)', 'font-size': 10, 'font-weight': inScope ? 600 : 400 }, String(r.year)));
+    g.addEventListener('mousemove', ev => dashShowTip('dash-overview-tooltip', 'dash-methodology-drawer', ev,
+      `<strong>${r.year} (${inScope ? 'Included' : 'Excluded'})</strong><br>Records: ${Number(r.record_count).toLocaleString('en-US')}<br>Users: ${Number(r.distinct_users).toLocaleString('en-US')}`));
+    g.addEventListener('mouseleave', () => dashHideTip('dash-overview-tooltip'));
+    svg.appendChild(g);
+  });
+}
+
+function setDashOverviewMetric(m) {
+  dashOverviewMetric = m;
+  document.getElementById('dash-btn-ov-rec')?.classList.toggle('active', m === 'records');
+  document.getElementById('dash-btn-ov-usr')?.classList.toggle('active', m === 'users');
+  document.getElementById('dash-btn-ov-rec')?.setAttribute('aria-selected', String(m === 'records'));
+  document.getElementById('dash-btn-ov-usr')?.setAttribute('aria-selected', String(m === 'users'));
+  renderDashOverviewChart();
+}
+
 async function initDashboard() {
   initThemeToggle();
   initTabsKeyboard();
@@ -4893,6 +5940,10 @@ async function initDashboard() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     DASHBOARD_DATA = await res.json();
     renderStageKpis(activeTabId);
+    updateStep3CompactKpi();
+    renderDashHiatusChart();
+    renderDashProfilesTable();
+    renderDashOverviewChart();
     renderYearlyTable();
     updateHiatusInspector();
     renderFinalInactivityEcdfChart();
