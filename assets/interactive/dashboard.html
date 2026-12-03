@@ -234,6 +234,23 @@
     gap: 18px;
   }
 
+  /* Sticky Summary Band (Finding Lead + 4-KPI Strip on desktop) */
+  .dash-sticky-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (min-width: 981px) {
+    .dash-sticky-summary {
+      position: sticky;
+      top: var(--dash-header-h, 97px);
+      z-index: 65;
+      padding: 12px 0 12px;
+      margin: -12px 0 -6px;
+      background: var(--bg-canvas);
+    }
+  }
+
   /* Concise Finding Strip */
   .finding-lead {
     padding: 12px 16px;
@@ -1060,6 +1077,7 @@
 </header>
 
 <main class="dash-shell" id="main-content">
+  <div class="dash-sticky-summary" id="dash-sticky-summary">
   <!-- 1. CONCISE FINDING -->
   <p class="finding-lead">
     Recorded listening histories show gaps in activity and subsequent returns, but do not provide sufficient evidence to determine platform churn.
@@ -1088,6 +1106,7 @@
       <div class="kpi-sub">2,039 users &middot; Cutoff: 31 Dec 2017</div>
     </div>
   </section>
+  </div>
 
   <!-- 3. MAIN ANALYTICAL ROW -->
   <section class="grid-2" aria-label="Main Analytical Charts">
@@ -1962,9 +1981,17 @@ function closeModal() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+function syncDashHeaderHeight() {
+  const hdr = document.querySelector('.top-header');
+  if (!hdr) return;
+  document.documentElement.style.setProperty('--dash-header-h', `${Math.round(hdr.getBoundingClientRect().height)}px`);
+}
+window.addEventListener('resize', syncDashHeaderHeight, { passive: true });
+
 /* INIT */
 (async function init() {
   syncThemeIcon(getTheme());
+  syncDashHeaderHeight();
   document.getElementById('btn-theme-toggle').addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
   try {
     const res = await fetch('./dashboard_data.json');

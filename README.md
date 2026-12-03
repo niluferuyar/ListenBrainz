@@ -211,15 +211,9 @@ The table below shows the 10 users with the longest final inactivity periods (th
 
 Cross-tabulating each eligible user's **longest completed break (Step 2)** against their **final inactivity at 31 December 2017 (Step 3)** across all **1,972 eligible users** shows that even users with year-long or multi-year prior breaks predominantly ended the observation window with recent recorded activity:
 
-| Longest Completed Break (Step 2) | Eligible Users (`N = 1,972`) | Active on Cutoff (`0d`) | `1–89d` | `90–179d` | `180+d` | Ended Window `< 90d` |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `1–29d` | 690 (35.0%) | 282 (40.9%) | 218 (31.6%) | 165 (23.9%) | 25 (3.6%) | **72.5%** (500) |
-| `30–89d` | 429 (21.8%) | 151 (35.2%) | 172 (40.1%) | 82 (19.1%) | 24 (5.6%) | **75.3%** (323) |
-| `90–179d` | 242 (12.3%) | 67 (27.7%) | 96 (39.7%) | 54 (22.3%) | 25 (10.3%) | **67.4%** (163) |
-| `180–364d` | 243 (12.3%) | 65 (26.7%) | 97 (39.9%) | 38 (15.6%) | 43 (17.7%) | **66.7%** (162) |
-| **`≥ 365d`** | **368 (18.7%)** | **91 (24.7%)** | **143 (38.9%)** | **61 (16.6%)** | **73 (19.8%)** | **63.6% (234)** |
+![Combined Evidence: Longest Completed Break vs. Final Inactivity at Cutoff](assets/figures/combined_step2_step3_modal.svg)
 
-Of the **368 users** who experienced a completed break of 365 days or longer, **234 (63.6%)** ended the observation window with fewer than 90 days of final inactivity. Recorded inactivity cannot reliably distinguish platform disengagement from interrupted tracking or retrospective submissions, and final inactivity intervals are right-censored at 31 December 2017.
+> Of the **368 users** who experienced a completed break of 365 days or longer, **234 (63.6%)** ended the observation window with fewer than 90 days of final inactivity. Recorded inactivity cannot reliably distinguish platform disengagement from interrupted tracking or retrospective submissions, and final inactivity intervals are right-censored at 31 December 2017.
 
 - Step 3 table documentation: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
 - Reproducible Step 3 BigQuery SQL script: [`sql/04_step3_final_inactivity_analysis.sql`](sql/04_step3_final_inactivity_analysis.sql)

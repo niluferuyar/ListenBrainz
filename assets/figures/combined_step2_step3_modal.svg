@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 446" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="segEmerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="segBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="segIndigo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="segSlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="984" height="446" rx="12" fill="#0b1528"/>
+
+  <!-- Header -->
+  <text x="34" y="42" fill="#f4f6f9" font-size="21" font-weight="650">Combined Evidence: Longest Completed Break vs. Final Inactivity at Cutoff</text>
+  <text x="34" y="66" fill="#94a3b8" font-size="13.5" font-weight="400">Share of each Step 2 cohort (N = 1,972 eligible users) by final inactivity period at 31 December 2017</text>
+
+  <!-- Legend -->
+  <rect x="34" y="84" width="12" height="12" rx="3" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="52" y="94" fill="#e2e9f3" font-size="13" font-weight="500">Active on cutoff (0d)</text>
+
+  <rect x="206" y="84" width="12" height="12" rx="3" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="224" y="94" fill="#e2e9f3" font-size="13" font-weight="500">1–89 days</text>
+
+  <rect x="316" y="84" width="12" height="12" rx="3" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="334" y="94" fill="#e2e9f3" font-size="13" font-weight="500">90–179 days</text>
+
+  <rect x="444" y="84" width="12" height="12" rx="3" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="462" y="94" fill="#c8d6e8" font-size="13" font-weight="500">180+ days</text>
+
+  <!-- Column headers -->
+  <text x="34" y="132" fill="#94a3b8" font-size="11.5" font-weight="600" letter-spacing="0.06em">LONGEST COMPLETED BREAK</text>
+  <text x="950" y="132" fill="#94a3b8" font-size="11.5" font-weight="600" letter-spacing="0.06em" text-anchor="end">ENDED &lt; 90d</text>
+  <line x1="34" y1="142" x2="950" y2="142" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Row 1: 1–29d (690 · 35.0%) | 40.9%, 31.6%, 23.9%, 3.6% | <90d: 72.5% (500) -->
+  <text x="34" y="172" fill="#f4f6f9" font-size="14" font-weight="600">1–29d</text>
+  <text x="34" y="189" fill="#94a3b8" font-size="12">690 users (35.0%)</text>
+  <rect x="190.0" y="156" width="259.3" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="319.6" y="179" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">40.9%</text>
+  <rect x="451.3" y="156" width="200.3" height="38" rx="5" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="551.5" y="179" fill="#f0f9ff" font-size="12.5" font-weight="600" text-anchor="middle">31.6%</text>
+  <rect x="653.6" y="156" width="151.5" height="38" rx="5" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="729.4" y="179" fill="#eef2ff" font-size="12.5" font-weight="600" text-anchor="middle">23.9%</text>
+  <rect x="807.1" y="156" width="22.9" height="38" rx="5" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="950" y="172" fill="#f4f6f9" font-size="14.5" font-weight="700" text-anchor="end">72.5%</text>
+  <text x="950" y="189" fill="#94a3b8" font-size="12" text-anchor="end">500 of 690</text>
+
+  <!-- Row 2: 30–89d (429 · 21.8%) | 35.2%, 40.1%, 19.1%, 5.6% | <90d: 75.3% (323) -->
+  <text x="34" y="226" fill="#f4f6f9" font-size="14" font-weight="600">30–89d</text>
+  <text x="34" y="243" fill="#94a3b8" font-size="12">429 users (21.8%)</text>
+  <rect x="190.0" y="210" width="223.2" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="301.6" y="233" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">35.2%</text>
+  <rect x="415.2" y="210" width="254.2" height="38" rx="5" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="542.3" y="233" fill="#f0f9ff" font-size="12.5" font-weight="600" text-anchor="middle">40.1%</text>
+  <rect x="671.4" y="210" width="121.1" height="38" rx="5" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="732.0" y="233" fill="#eef2ff" font-size="12.5" font-weight="600" text-anchor="middle">19.1%</text>
+  <rect x="794.5" y="210" width="35.5" height="38" rx="5" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="812.2" y="233" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle">5.6%</text>
+  <text x="950" y="226" fill="#f4f6f9" font-size="14.5" font-weight="700" text-anchor="end">75.3%</text>
+  <text x="950" y="243" fill="#94a3b8" font-size="12" text-anchor="end">323 of 429</text>
+
+  <!-- Row 3: 90–179d (242 · 12.3%) | 27.7%, 39.7%, 22.3%, 10.3% | <90d: 67.4% (163) -->
+  <text x="34" y="280" fill="#f4f6f9" font-size="14" font-weight="600">90–179d</text>
+  <text x="34" y="297" fill="#94a3b8" font-size="12">242 users (12.3%)</text>
+  <rect x="190.0" y="264" width="175.6" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="277.8" y="287" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">27.7%</text>
+  <rect x="367.6" y="264" width="251.7" height="38" rx="5" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="493.5" y="287" fill="#f0f9ff" font-size="12.5" font-weight="600" text-anchor="middle">39.7%</text>
+  <rect x="621.3" y="264" width="141.4" height="38" rx="5" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="692.0" y="287" fill="#eef2ff" font-size="12.5" font-weight="600" text-anchor="middle">22.3%</text>
+  <rect x="764.7" y="264" width="65.3" height="38" rx="5" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="797.4" y="287" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">10.3%</text>
+  <text x="950" y="280" fill="#f4f6f9" font-size="14.5" font-weight="700" text-anchor="end">67.4%</text>
+  <text x="950" y="297" fill="#94a3b8" font-size="12" text-anchor="end">163 of 242</text>
+
+  <!-- Row 4: 180–364d (243 · 12.3%) | 26.7%, 39.9%, 15.6%, 17.7% | <90d: 66.7% (162) -->
+  <text x="34" y="334" fill="#f4f6f9" font-size="14" font-weight="600">180–364d</text>
+  <text x="34" y="351" fill="#94a3b8" font-size="12">243 users (12.3%)</text>
+  <rect x="190.0" y="318" width="169.3" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="274.6" y="341" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">26.7%</text>
+  <rect x="361.3" y="318" width="253.0" height="38" rx="5" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="487.8" y="341" fill="#f0f9ff" font-size="12.5" font-weight="600" text-anchor="middle">39.9%</text>
+  <rect x="616.3" y="318" width="98.9" height="38" rx="5" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="665.8" y="341" fill="#eef2ff" font-size="12.5" font-weight="600" text-anchor="middle">15.6%</text>
+  <rect x="717.2" y="318" width="112.8" height="38" rx="5" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="773.6" y="341" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">17.7%</text>
+  <text x="950" y="334" fill="#f4f6f9" font-size="14.5" font-weight="700" text-anchor="end">66.7%</text>
+  <text x="950" y="351" fill="#94a3b8" font-size="12" text-anchor="end">162 of 243</text>
+
+  <!-- Row 5 (Highlighted): >= 365d (368 · 18.7%) | 24.7%, 38.9%, 16.6%, 19.8% | <90d: 63.6% (234) -->
+  <rect x="22" y="366" width="940" height="54" rx="8" fill="#11203a" stroke="#ff6b35" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="34" y="390" fill="#ff6b35" font-size="14" font-weight="700">&ge; 365d</text>
+  <text x="34" y="407" fill="#cbd5e1" font-size="12">368 users (18.7%)</text>
+  <rect x="190.0" y="374" width="156.6" height="38" rx="5" fill="url(#segEmerald)" stroke="#34d399" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="268.3" y="397" fill="#ecfdf5" font-size="12.5" font-weight="600" text-anchor="middle">24.7%</text>
+  <rect x="348.6" y="374" width="246.6" height="38" rx="5" fill="url(#segBlue)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="471.9" y="397" fill="#f0f9ff" font-size="12.5" font-weight="600" text-anchor="middle">38.9%</text>
+  <rect x="597.2" y="374" width="105.2" height="38" rx="5" fill="url(#segIndigo)" stroke="#a5b4fc" stroke-width="1.2" stroke-opacity="0.85"/>
+  <text x="649.8" y="397" fill="#eef2ff" font-size="12.5" font-weight="600" text-anchor="middle">16.6%</text>
+  <rect x="704.4" y="374" width="125.6" height="38" rx="5" fill="url(#segSlate)" stroke="#94a3b8" stroke-width="1.2" stroke-opacity="0.75"/>
+  <text x="767.2" y="397" fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">19.8%</text>
+  <text x="950" y="390" fill="#ff6b35" font-size="14.5" font-weight="700" text-anchor="end">63.6%</text>
+  <text x="950" y="407" fill="#cbd5e1" font-size="12" text-anchor="end">234 of 368</text>
+</svg>
