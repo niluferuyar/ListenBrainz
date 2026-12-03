@@ -2,7 +2,7 @@
 
 **Project Overview**
 
-This project investigates behavioural churn among ListenBrainz users through an exploratory analysis of historical listening records from 2006 to 2017. The objective is to understand users' listening activity, inactivity and return patterns, and assess whether these behaviours can provide meaningful insights into platform engagement and retention.
+This project investigates whether historical ListenBrainz listening records (2006–2017) can support a reliable measure of behavioural churn. It examines completed breaks, subsequent returns to recorded listening activity, and final inactivity before evaluating whether recorded listening activity is a valid proxy for platform engagement.
 
 **The analysis aims to address four key business questions:**
 
@@ -44,7 +44,9 @@ ListenBrainz/
     │   ├── long_hiatus_user_incidence.{svg,png}
     │   └── user_max_inactivity_gaps.{svg,png}
     └── interactive/
-        └── inactivity_gaps_chart.html               
+        ├── index.html                               # Full interactive narrative case study
+        ├── dashboard.html                           # Standalone executive overview dashboard
+        └── dashboard_data.json                      # Verified BigQuery aggregates & 50 curated profiles
 ```
 
 ---
@@ -114,11 +116,13 @@ The percentiles below describe the distribution of **user-level median inactivit
 ---
 
 #### 2.2 Extended Inactivity Gap Incidence Across Users
-Although 99% of users have a typical (median) inactivity gap of 22.4 days or less, most users still take at least one much longer break at some point during the 2006–2017 observation window and later return to the platform. The table below shows the proportion and number of users (out of `N = 1,972`) who experienced at least one completed inactivity gap at or above each duration threshold:
+Although 99% of users have a typical (median) inactivity gap of 22.4 days or less, extended breaks followed by a return to recorded listening activity are common. The table below shows the proportion and number of eligible users (out of `N = 1,972`) who experienced at least one completed inactivity gap at or above each duration threshold:
 
-- **30 to 150 days (1–5 months):** Nearly two-thirds of users (**65.01%**, 1,282 users) return after an inactivity gap of at least 30 days. More than half (**50.25%**, 991 users) return after at least 60 days, **43.26%** (853 users) after 90 days, **38.08%** (751 users) after 120 days, and **34.03%** (671 users) after 150 days.
-- **180 to 330 days (6–11 months):** Almost one-third of users (**30.98%**, 611 users) return after a six-month break (180+ days). Beyond six months, the share of returning users declines gradually by roughly 1.5 to 3 percentage points for each additional 30 days, reaching **21.86%** (431 users) at 300 days and **20.33%** (401 users) at 330 days.
-- **365 to 395 days (1 year+):** Even after a full year or more without listening, **18.66%** of users (368 users) return after at least 365 days of inactivity, and **17.24%** (340 users) return after at least 395 days.
+- **30 to 150 days (1–5 months):** Nearly two-thirds of eligible users (**65.01%**, 1,282 users) had a completed break of at least 30 days. More than half (**50.25%**, 991 users) had one of at least 60 days, **43.26%** (853 users) at least 90 days, **38.08%** (751 users) at least 120 days, and **34.03%** (671 users) at least 150 days.
+- **180 to 330 days (6–11 months):** Almost one-third (**30.98%**, 611 users) had a completed break of at least 180 days, declining gradually to **21.86%** (431 users) at 300 days and **20.33%** (401 users) at 330 days.
+- **365 to 395 days (1 year+):** **18.66% of eligible users (368 of 1,972)** had at least one completed inactivity gap of 365 days or longer before returning to recorded listening activity, and **17.24%** (340 users) had one of at least 395 days.
+
+Because long breaks can be followed by another recorded listen, gap duration alone does not establish permanent departure.
 
 | Minimum Completed Inactivity Gap (Days) | Users Experiencing at Least One Qualifying Gap (%) | Number of Users |
 | :--- | ---: | ---: |
@@ -166,31 +170,24 @@ Examining the distribution of each user's single longest completed inactivity ga
 > *Cohort: N = 1,972 users | P50: 60d · P75: 242d · P90: 664.6d · P95: 1,103.2d · P99: 2,120.5d · Max: 3,507d*
 
 - Full step-by-step analysis: [`docs/02_inactivity_gap_analysis.md`](docs/02_inactivity_gap_analysis.md)
-- Interactive chart widget: [`assets/interactive/inactivity_gaps_chart.html`](assets/interactive/inactivity_gaps_chart.html)
+- Interactive case study & executive dashboard: [`assets/interactive/index.html`](assets/interactive/index.html) · [`assets/interactive/dashboard.html`](assets/interactive/dashboard.html)
 
-### Step 2 Conclusion — Basis for Further Investigation
+### Basis for Step 3 — Moving from Completed Gaps to Final Inactivity
 
-The exploratory analysis of completed inactivity gaps revealed that, although users typically experience short breaks between listening activities, extended periods of inactivity followed by a return are relatively common. For example, **18.66% of the analysed users experienced at least one completed inactivity gap of 365 days or longer before resuming listening activity**.
+By definition, completed gaps end with a return to recorded listening activity and therefore exclude each user's final inactivity interval where no return is observed within the study window.
 
-These findings suggest that users' completed inactivity gaps alone do not provide sufficient evidence to establish a reliable behavioural churn threshold. Furthermore, the analysis considers only inactivity periods followed by an observed return, excluding users' final, incomplete inactivity periods.
-
-Therefore, in **Step 3, users' final incomplete inactivity periods**, measured from their last recorded listening date to the dataset's observation cutoff, will be investigated.
-
-These final inactivity periods will be compared with users' three most recent completed inactivity gaps and their listening frequencies during their three most recent active months.
-
-The aim is to investigate whether identifiable changes in listening behaviour precede prolonged inactivity and, more importantly, whether these patterns can provide additional evidence for defining a behavioural churn threshold.
+To examine those open intervals across all **2,039 scoped users**, **Step 3 measures each user's final inactivity period** from their last recorded listening date to the observation cutoff of **31 December 2017**, alongside each user's three most recent completed inactivity gaps and active listening days across three consecutive 30-day windows (`P1`–`P3`) ending on their last recorded listening date.
 
 ---
 
-### Step 3: Final Inactivity & Pre-Disengagement Behaviour Analysis
+### Step 3: Final Inactivity & Prior Listening Patterns
 
-This step explores the final incomplete inactivity periods of all 2,039 users, measured from their last recorded listening date to the dataset's observation cutoff (31 December 2017, inclusive).
+Across all **2,039 scoped users**, final inactivity periods (`DATE_DIFF('2017-12-31', MAX(active_date), DAY)`) end at the fixed observation cutoff of **31 December 2017**, so subsequent behaviour is unobserved.
 
-To better understand users' listening behaviour before their final recorded activity, the analysis also examines their three most recent completed inactivity gaps, listening frequency during the final three months (three consecutive 30-day periods), total observed activity lifespan (from first to last recorded listening date), and average listening frequency across that lifespan.
+- **Most final gaps are short:** **69.6%** (`1,419` users) have a final inactivity period under 90 days—including **32.8%** (`669` users) active on the cutoff date (`0` days)—and **90.3%** fall under 180 days (**median: 8 days**; **P75: 123 days**; **P90: 171 days**).
+- **Long right-censored tail:** The remaining **9.7%** extend up to **3,657 days**, with **62 users (3.0%)** having no recorded listening activity for **1,080 days or longer**.
 
-By combining these metrics into individual user-level behavioural profiles, the analysis aims to identify patterns of listening activity, changes in engagement, and potential signs of disengagement. By examining these patterns across all users, the analysis aims to gather further evidence to evaluate potential behavioural churn thresholds.
-
-The table below presents sample data from selected user profiles.
+The table below shows the 10 users with the longest final inactivity periods (the interactive case study and dashboard explore 50 curated profiles spanning long-tenure contrast, multi-year breaks, extreme daily record counts, and recent activity; these profiles are illustrative examples rather than a statistically representative sample of all 2,039 scoped users).
 
 #### Sample Data — 10 Longest Final Inactivity Periods
 
@@ -210,18 +207,34 @@ The table below presents sample data from selected user profiles.
 | Active&nbsp;Days&nbsp;—&nbsp;Month&nbsp;2 | 0 | 29 | 29 | 6 | 3 | 0 | 0 | NULL | 0 | 0 |
 | Active&nbsp;Days&nbsp;—&nbsp;Month&nbsp;3 | 0 | 30 | 30 | 15 | NULL | 0 | 0 | NULL | NULL | 0 |
 
-The analysis suggests that the available ListenBrainz data does not provide sufficiently reliable evidence to establish consistent user engagement patterns or define a behavioural churn threshold.
+#### Combined Evidence from Steps 2 and 3 — Long Listening Breaks Do Not Establish Churn
 
-Since ListenBrainz is a voluntary music-tracking platform, users can either track their listening activity continuously or upload their listening history retrospectively. Consequently, prolonged gaps in recorded activity do not necessarily indicate actual inactivity or disengagement from the platform.
+Cross-tabulating each eligible user's **longest completed break (Step 2)** against their **final inactivity at 31 December 2017 (Step 3)** across all **1,972 eligible users** shows that even users with year-long or multi-year prior breaks predominantly ended the observation window with recent recorded activity:
 
-As a result, inactivity gaps and listening frequencies cannot be reliably interpreted as definitive measures of user engagement or churn based on the available records alone.
+| Longest Completed Break (Step 2) | Eligible Users (`N = 1,972`) | Active on Cutoff (`0d`) | `1–89d` | `90–179d` | `180+d` | Ended Window `< 90d` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1–29d` | 690 (35.0%) | 282 (40.9%) | 218 (31.6%) | 165 (23.9%) | 25 (3.6%) | **72.5%** (500) |
+| `30–89d` | 429 (21.8%) | 151 (35.2%) | 172 (40.1%) | 82 (19.1%) | 24 (5.6%) | **75.3%** (323) |
+| `90–179d` | 242 (12.3%) | 67 (27.7%) | 96 (39.7%) | 54 (22.3%) | 25 (10.3%) | **67.4%** (163) |
+| `180–364d` | 243 (12.3%) | 65 (26.7%) | 97 (39.9%) | 38 (15.6%) | 43 (17.7%) | **66.7%** (162) |
+| **`≥ 365d`** | **368 (18.7%)** | **91 (24.7%)** | **143 (38.9%)** | **61 (16.6%)** | **73 (19.8%)** | **63.6% (234)** |
+
+Of the **368 users** who experienced a completed break of 365 days or longer, **234 (63.6%)** ended the observation window with fewer than 90 days of final inactivity. Recorded inactivity cannot reliably distinguish platform disengagement from interrupted tracking or retrospective submissions, and final inactivity intervals are right-censored at 31 December 2017.
 
 - Step 3 table documentation: [`docs/03_final_inactivity_and_disengagement_analysis.md`](docs/03_final_inactivity_and_disengagement_analysis.md)
 - Reproducible Step 3 BigQuery SQL script: [`sql/04_step3_final_inactivity_analysis.sql`](sql/04_step3_final_inactivity_analysis.sql)
 
 ---
 
-### Conclusion
+### Conclusion & Analytical Decision
+
+#### Analytical Decision — Discontinue Unsupported Churn Analysis
+
+> **Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.**
+
+Recorded inactivity was initially treated as a potential proxy for user churn. However, further investigation showed that the available listening records could not reliably distinguish platform disengagement from inconsistent tracking or retrospective uploads. The proposed measure therefore lacked sufficient validity for estimating churn.
+
+#### Why the Four Business Questions Remain Unanswered
 
 The initial objective of this study was to answer four key business questions:
 - What was the monthly churn rate between 2006 and 2017?
@@ -229,8 +242,12 @@ The initial objective of this study was to answer four key business questions:
 - What could be done to keep users engaged with the platform?
 - How could user disengagement and churn be prevented?
 
-However, answering these questions requires reliable evidence of user engagement and disengagement patterns, which the available dataset cannot sufficiently provide.
+Answering these questions requires reliable evidence of platform engagement and permanent departure, which historical listening records in this dataset cannot establish.
 
-Therefore, the decision was made to discontinue the churn investigation rather than impose a churn threshold unsupported by the data.
+#### Key Takeaway
 
-Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can influence the direction of an investigation and inform decisions about whether and how to proceed with further analysis.
+Ultimately, this study demonstrates how findings from the exploratory phase of data analysis can guide the direction of an investigation and inform when to stop rather than force an unsupported metric.
+
+#### Proposed Future Evidence
+
+A separate future churn investigation would require submission-time provenance—metadata separating live listening tracking from bulk or retrospective history uploads (not present in this archive).
