@@ -2394,60 +2394,103 @@
     .conclusion-grid,
     .future-list { grid-template-columns: 1fr; }
   }
-  @media (max-height: 820px) and (min-width: 769px) {
+  @media (max-height: 900px) and (min-width: 769px) {
+    .hex-frame-shadow {
+      width: min(920px, 92vw);
+      height: min(760px, 92vh);
+      aspect-ratio: auto;
+    }
     .hex-window-inner {
-      padding: 36px 46px 48px;
+      padding: 36px 52px 44px;
     }
     .hex-window-apex {
-      gap: 3px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .hex-window-apex img {
+      height: 46px;
+    }
+    .hex-window-apex .stage-eyebrow {
+      font-size: 13px;
+    }
+    .hex-window-title-row {
+      margin-bottom: 8px;
+    }
+    .hex-window-inner .section-title {
+      font-size: 18.5px;
+    }
+    .brief-subhead {
+      font-size: 11px;
+      margin: 8px 0 3px;
+    }
+    .hex-window-inner .subtitle {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .hex-window-inner .intro-questions {
+      margin-top: 10px;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      line-height: 1.42;
+    }
+    .hex-window-inner .intro-questions p {
+      font-size: 12.8px;
+      margin-bottom: 4px;
+    }
+    .hex-window-inner .intro-questions .brief-q-note {
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .hex-window-inner .callout {
+      margin: 10px 0 0;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      line-height: 1.42;
+    }
+    .brief-tools {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .hex-window-inner .brief-actions {
+      margin-top: 12px;
+    }
+    .hex-window-inner .brief-actions .btn-primary-subtle {
+      padding: 8px 18px;
+      font-size: 13.5px;
+    }
+  }
+  @media (max-height: 700px) and (min-width: 769px) {
+    .hex-frame-shadow {
+      width: min(940px, 94vw);
+      height: min(640px, 94vh);
+    }
+    .hex-window-inner {
+      padding: 28px 48px 34px;
+    }
+    .hex-window-apex {
+      gap: 2px;
       margin-bottom: 6px;
     }
     .hex-window-apex img {
       height: 36px;
     }
-    .hex-window-apex .stage-eyebrow {
-      font-size: 12px;
-    }
-    .hex-window-title-row {
-      margin-bottom: 6px;
-    }
     .hex-window-inner .section-title {
-      font-size: 16px;
-    }
-    .brief-about-row {
-      margin: 0 0 6px;
-    }
-    .brief-subhead {
-      font-size: 10px;
-      margin: 6px 0 2px;
+      font-size: 17px;
     }
     .hex-window-inner .subtitle {
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.38;
     }
-    .hex-window-inner .intro-questions {
-      margin-top: 6px;
-      padding: 7px 10px;
-      font-size: 11.5px;
-      line-height: 1.35;
-    }
-    .hex-window-inner .intro-questions p {
-      font-size: 11.5px;
-      margin-bottom: 3px;
-    }
-    .hex-window-inner .intro-questions .brief-q-note {
-      font-size: 11px;
-      margin-top: 4px;
-    }
+    .hex-window-inner .intro-questions,
     .hex-window-inner .callout {
-      margin: 6px 26px 0;
-      padding: 7px 11px;
-      font-size: 11.5px;
-      line-height: 1.36;
+      margin-top: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      line-height: 1.35;
     }
     .brief-tools {
       margin-top: 7px;
-      font-size: 11px;
+      font-size: 11.5px;
     }
     .hex-window-inner .brief-actions {
       margin-top: 8px;
