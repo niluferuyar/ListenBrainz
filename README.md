@@ -1,4 +1,4 @@
-<h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="48" align="absmiddle" />&nbsp;&nbsp;ListenBrainz | Exploring Behavioural Churn Through Listening Data</h1>
+<h1><img src="assets/interactive/listenbrainz_logo.png" alt="ListenBrainz" height="48" align="absmiddle" />&nbsp;&nbsp;Exploring Behavioural Churn Through Listening Data | ListenBrainz </h1>
 
 > **Live Interactive Portfolio:** [**View Interactive Dashboard & Case Study ↗**](https://niluferuyar.github.io/ListenBrainz/)
 
