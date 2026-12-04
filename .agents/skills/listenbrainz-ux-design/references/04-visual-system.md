@@ -1,16 +1,14 @@
 # 04 — Visual System
 
-## Version Ownership
+## Shipped Visual System (Finalized 3 December 2026)
 
-The user has approved adapting V2's visual system and dark/light themes to the V1 narrative app. V1 remains the application structure; V2 provides the target visual language. The two baseline inventories below document what exists before that adaptation. Preserve V1 content and behaviour, rather than preserving its old colours against the approved direction.
+Both `index.html` and `assets/interactive/dashboard.html` share a unified Dark & Light design system persisted via `localStorage` key `lb_theme` (defaulting to system preference with no flash on paint):
 
-## Adaptation Contract
-
-- Map V1 canvas, panels, inset regions, text, borders, buttons, tabs, tables and overlays to semantic roles derived from V2's current theme tokens. Centralise the mapping; avoid mixing hard-coded dark colours with themed surfaces.
-- Adapt V2 typography hierarchy, spacing rhythm, card treatment, radii and elevation to V1's four-stage layout. Preserve readable narrative text rather than copying V2's dense dashboard font sizes blindly.
-- Use one stable project accent treatment drawn from the V2 system. There is no role switch; saved product/analyst preferences must not change the adapted interface. Preserve series/category identities, with theme-appropriate shades where needed for contrast.
-- Keep V1's four KPI roles and four tabs. Style their existing anatomy consistently without adding V2 executive panels or changing metric definitions.
-- Adapt table headers, cell spacing, numeric alignment, controls and focus states to the new theme. Preserve row/column relationships, field mappings and local scrolling.
+- **Floating Sticky Header Card:** `max-width: 1310px` (`5px` top gap with `--bg-canvas` mask above), `12px` radius, subtle drop shadow, `55px` logo (`48px` on standalone `dashboard.html`), inline project introduction (`padding-left: 101px` aligned beneath subtitle), top-right GitHub/LinkedIn/theme icons aligned with the right text edge of the tab-bar CTA, and `34px`-tall uniform action buttons.
+- **Tearable Paper Perforated KPI Strips:** Main `.kpi-strip` and docked `.compact-kpi-bar` cards use `2px × 4.5px` alpha-masked transparent slots along inner seams (`-webkit-mask-image` / `mask-image`) with `filter: drop-shadow(...)` on the strip container so scrolling content shows through the perforations and shadows follow the actual cutout.
+- **Docked Compact KPI Bar (Steps 1–3 only):** `1310px` wide, `10px` below `chrome.getBoundingClientRect().bottom`, white (`#ffffff`) in Light mode / `#111b2e` in Dark mode, cross-fading seamlessly as the main KPI strip scrolls `20px` past the header. Disabled on **Dashboard** (which freezes the full finding banner + 4-KPI strip instead) and **Conclusion** (no KPI strip).
+- **Unified Bar-Chart Language:** All interactive bar charts use rounded corners (`rx="5.5"` / `rx="6"`), dominant `~1.8–2px` stroke, and `20–22%` translucent fill (`--hiatus-bar-fill` / `color-mix`).
+- **Project Brief Hexagonal Modal:** Flattened top/bottom vertices (`y=70`/`y=930` in `1060×1000` viewBox), `2px` backdrop blur, centered footer metadata, and light orange filled **Explore the Analysis →** CTA.
 
 ## Dark and Light Theme Contract
 

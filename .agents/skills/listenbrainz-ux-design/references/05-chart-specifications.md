@@ -15,20 +15,12 @@ Counts, percentages and cumulative values need explicit units and denominators. 
 | Habitual gaps | `assets/figures/habitual_listening_frequency*` | Distribution of per-user median positive completed gaps |
 | Extended-gap incidence | `assets/figures/long_hiatus_user_incidence*` | Share of eligible users with at least one qualifying completed gap |
 | Maximum gaps | `assets/figures/user_max_inactivity_gaps*` | Distribution of each eligible user's longest completed gap |
-| v2 trend | `drawTrendCanvas` in `v2/app.js` | Records or users, selected scope; canvas needs an equivalent values path |
-| v2 distribution | `renderDistributionChart` | Selected median-gap or final-inactivity distribution; different cohorts |
+| Combined Step 2 × Step 3 | `assets/figures/combined_step2_step3_modal.svg` + interactive cohort bars & proportional circles in `index.html` | Cross-tabulation of longest completed break vs. final inactivity at 31 Dec 2017 (`N = 1,972` eligible users; `234 / 368 = 63.6%` of `≥365d` ended `< 90d`) |
+| Final inactivity (90d & ECDF) | Interactive SVG renderers in `index.html` & `dashboard.html` | All `2,039` scoped users, right-censored at `31 December 2017` (`69.6% < 90d`, `90.3% < 180d`, `3.0%` / `62` users `≥ 1,080d`) |
 
-The inventory is a navigation aid. Inspect actual callers before editing a wildcard family; not every family has identical variants or a reproducible generator.
+## GitHub Figure Master (`assets/figures/*_modal.svg`)
 
-## GitHub Figure Master
-
-The user explicitly chose **Annual Distinct Users (1970–2018)** as the styling reference for GitHub charts. The README currently embeds `assets/figures/yearly_distinct_users_modal.svg`.
-
-The inspected master has `viewBox="0 -47 984 543"`, a navy `#0B1528` background rectangle with 12-unit corner radius, title at x=34 with 22-unit size and weight 650, and 14-unit legend/tick text. Use the source's actual geometry as the baseline. Historical estimates of 24px title and 35–45px padding are not more authoritative than this file.
-
-Preserve consistent outer framing, title alignment, font family, radius and visual breathing room across README figures. Allow different plot margins for long category names, axis titles and percentile annotations. A uniform frame does not require identical plot dimensions.
-
-Distinguish SVG coordinate units from rendered CSS pixels. At narrower README widths all text scales; inspect the actual display before choosing a nominal font size. The master includes a negative viewBox origin, so moving its background to y=0 without adjusting the geometry could crop the top region.
+All GitHub README bar charts (`yearly_record_counts_modal.svg`, `yearly_distinct_users_modal.svg`, `long_hiatus_user_incidence_modal.svg`, and `combined_step2_step3_modal.svg`) share the finalized dark-navy (`#0b1528`, `rx="12"`) visual language: rounded bars (`rx="5"`), vertical semi-transparent gradient fills (`48%` top → `12%` bottom), and crisp `1.2px` outlines (`stroke-opacity="0.85"`). Always validate standalone `.svg` files as strict XML (`xml.etree.ElementTree`) and use literal Unicode characters (`≥`, `–`) rather than HTML entities (`&ge;`).
 
 ## Asset Variants and Generation
 

@@ -4,31 +4,25 @@
 
 This portfolio investigates whether historical recorded listening activity can support behavioural churn analysis. Its value includes recognising when the evidence does not support the original business questions. The intended presentation is professional, readable and analytical, with the reasoning visible alongside results.
 
-The repository was inspected on 24 November 2026. This package records a baseline, not a guarantee that the implementation will remain unchanged. It contains instructions, not copies of the datasets, personal profiles or application.
+The repository was finalized and published on **3 December 2026** (`https://niluferuyar.github.io/ListenBrainz/`). This package records the shipped portfolio architecture and verified analytical baseline.
 
 ## Surfaces: Identify Before Editing
 
-| Surface | Repository path | Observed characteristics |
+| Surface | Repository path | Shipped characteristics |
 |---|---|---|
-| Narrative case study | `assets/interactive/index.html` | Four analytical-stage tabs; dark navy/cyan/teal/amber; embedded styles and application logic |
-| v2 dashboard | `assets/interactive/v2/index.html` | Three tabs, scope selector, theme toggle, extra metrics and profile exploration; inspected role switch is scheduled for removal |
-| v2 behaviour | `assets/interactive/v2/app.js` | Data loading, state, renderers and exports |
-| v2 shared shell | `assets/interactive/v2/shell.css`, `shell.js` | Tokens, theme, formatting, tabs, utilities and popovers |
-| v2 components | `assets/interactive/v2/styles.css` | Page grids, chart areas, tables and controls |
-| Standalone widget | `assets/interactive/inactivity_gaps_chart.html` | Separate interactive chart; inspect its own styles and behaviour |
-| GitHub presentation | `README.md`, `docs/`, `assets/figures/` | Markdown narrative plus standalone SVG/PNG assets |
+| Published root app | `index.html` | Served directly at `https://niluferuyar.github.io/ListenBrainz/`; 5 tabs (**Dashboard** landing tab + Data Overview, Inactivity & Returns, Final Inactivity, Conclusion); Dark/Light themes (`lb_theme`); uses root-relative asset paths (`assets/interactive/...`, `assets/figures/...`) |
+| Interactive app source | `assets/interactive/index.html` | Mirror of root `index.html` with local relative paths (`listenbrainz_logo.png`, `./dashboard_data.json`, `../figures/`, `./dashboard.html`); keep in sync with root `index.html` on any edit |
+| Standalone executive dashboard | `assets/interactive/dashboard.html` | Single-page executive overview with floating header, frozen finding banner + 4-KPI perforated strip, Breaks vs. Final Inactivity row, 50-profile explorer, and Methodology drawer |
+| Shipped dataset | `assets/interactive/dashboard_data.json` | Verified BigQuery aggregates & 50 curated illustrative profiles (`yearly_counts`, `per_user_percentiles`, `hiatus_incidence`, `step3_profiles`) |
+| GitHub presentation | `README.md`, `docs/`, `assets/figures/*_modal.svg` | Public GitHub narrative synced with final case study, including `combined_step2_step3_modal.svg` |
 
-The approved application target is V1 (`assets/interactive/index.html`). V2 supplies the visual reference and dark/light theme system; it does not replace V1's narrative structure. For this adaptation, no further version choice is needed. Keep the existing V1 entry point working; do not redirect it to V2 or create a third app unless explicitly requested.
+## Syncing Root `index.html` and `assets/interactive/index.html`
 
-## Approved Visual Adaptation
+Whenever editing the main 5-tab application in `assets/interactive/index.html`, regenerate root `index.html` with the four root-relative path mappings (`listenbrainz_logo.png` → `assets/interactive/listenbrainz_logo.png`, `../figures/` → `assets/figures/`, `./dashboard_data.json` → `./assets/interactive/dashboard_data.json`, `./dashboard.html` → `./assets/interactive/dashboard.html`) so both local preview and GitHub Pages stay identical.
 
-Apply V2's visual language to V1: typography, spacing, surfaces, cards, borders, navigation appearance, table and control styling, hover/selected/focus states, and dark/light themes. V1 owns the four-stage analytical sequence, content and existing exploration features. V2's page composition, perspectives and extra dashboard machinery are not part of the approved transfer.
+## Local Preview
 
-Read V2's current `shell.css`, `styles.css` and relevant theme helpers as visual references; port only the required styling and behaviour. Review dependencies before sharing assets, since blindly loading V2's app scripts can alter tabs, data paths and state. The skill update records this requirement; implementation remains a later Antigravity task.
-
-## Updated Interface Requirements
-
-The user has requested a unified view without Product Lead / Data Analyst controls, and removal of the header “Data through 31 Dec 2017” badge. The original implementation snapshot may still contain these elements until the app is changed. Do not restore them when applying the skill. Preserve the Hide usernames control and the analytical cutoff in the methodology. See [Components and Interactions](06-components-and-interactions.md).
+Run `python3 scripts/serve_dashboard.py` (port `8080`) to preview both `http://localhost:8080/assets/interactive/index.html` and `http://localhost:8080/assets/interactive/dashboard.html` (or `http://localhost:8080/` for root `index.html`).
 
 ## Evidence and Data Lineage
 

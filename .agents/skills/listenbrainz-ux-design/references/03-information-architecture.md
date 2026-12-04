@@ -6,34 +6,21 @@ Keep the analytical progression visible: initial business questions and assumpti
 
 The original business questions concern monthly churn, reasons for breaks and returns, engagement and prevention. Present them as the investigation's questions, not as questions the analysis successfully answered. Readers should understand both the descriptive findings and why those findings do not justify platform-churn conclusions.
 
-## Narrative App
+## Unified 5-Tab App (`index.html` & `assets/interactive/index.html`)
 
-The inspected `assets/interactive/index.html` has four tabs:
+The published app opens on **Dashboard** and progresses through five tabs in the floating header menu bar:
 
-1. **Data Overview** — coverage, exclusions, annual records and distinct users.
-2. **Inactivity & Returns** — typical completed gaps, extended-gap incidence, maximum completed gaps and the reason to investigate final intervals.
-3. **Final Inactivity** — fixed cutoff, incomplete intervals, sample table and representative profile explorer.
-4. **Conclusion** — evidence limitations and the decision to stop.
+1. **Dashboard** *(default landing tab)* — concise finding banner + frozen 4-KPI strip (`2,039`, `1 day`, `18.7%`, `8 days`), 2-column **Completed Breaks & Returns** + **Final Inactivity at Cutoff** (`90-Day Intervals` / `Cumulative Distribution` switch + Enlarge modal), **Explore Selected User Profiles** (6-column table with expandable inline rows), and collapsible **Data Coverage & Methodology** drawer.
+2. **Data Overview** (Step 1) — archive coverage, exclusions, annual records & distinct users charts, and filterable 18-year table (6 rows visible when collapsed).
+3. **Inactivity & Returns** (Step 2) — habitual median gaps (`2.1`), extended breaks & returns interactive slider/chart (`2.2`), and longest completed gaps & basis for Step 3 (`2.3`).
+4. **Final Inactivity** (Step 3) — 3-column KPI strip (`2,039`, `8 days`, `171 days`), side-by-side ECDF + 90-day interval chart (`3.1`), 8-column **Interactive User Profile Explorer** (`3.2`, quick filters + outer orange column frame + sticky expanded header), and **Combined Evaluation** (`Long listening breaks do not establish churn`: Step 2 horizontal cohort bars linked to Step 3 animated proportional circles).
+5. **Conclusion** — decision-first stacked full-width layout (no KPI band): **Analytical Decision** (`Discontinue unsupported churn analysis`) → **Original Research Questions** → **Key Takeaway** → **Proposed Future Evidence** (`submission-time provenance`).
 
-Preserve panel identifiers, navigation wiring and meaningful reading order when changing labels. Do not reintroduce a historical proposed label such as “Completed Gaps” merely to make this package's wording match the interface.
+The **Project Brief** hexagonal modal is triggered exclusively from the **Project Brief** button on the right of the tab bar (never auto-opened on load).
 
-The narrative app uses a four-column KPI strip at wider widths. Preserve all metric meanings and supporting context; reflow cards as width decreases. Earlier discussions suggested moving maximum-gap detail into its relevant section to avoid an orphaned fifth card. Treat that as a layout option when requested, not a mandate to remove a current card.
+## Standalone Dashboard (`assets/interactive/dashboard.html`)
 
-## Approved Target: V1 Structure with V2 Presentation
-
-Keep the four V1 destinations and their analytical content. Apply V2's navigation treatment to the four existing tabs without changing their labels, panel associations or reading order. Preserve the introduction, questions, assumption, KPI meanings, scope explanation, chart sequence, threshold slider, top-ten table, profile explorer and conclusion.
-
-Adapt V2's visual hierarchy to those roles: its card and table treatments can improve V1 without adding executive hero panels, drawers, rules-engine recommendations or a scope selector merely because they exist in V2. Existing V1 year-table filtering remains local to that table. Importing a theme does not require importing another information architecture.
-
-The following v2 section describes the reference implementation, not the target navigation for the adapted V1.
-
-## v2 Dashboard
-
-The inspected v2 has **Overview**, **Methodology & Scope** and **User Profiles**. Overview combines executive panels, additional metric cards, trend, deep-dive charts and a summary table. Methodology contains scope/exclusion audit and findings. Profiles contains selected user records and inspection.
-
-Replace the Product Lead / Data Analyst perspectives with one unified presentation, as requested by the user. Remove the role-switch controls and role-dependent hiding or switching, while retaining useful analytical content and its qualifications. The scope switch remains a separate control: it changes which metrics are available and does not authorise extrapolating scoped metrics to the full archive. Remove the header data-through badge; keep cutoff information in methodology and relevant analytical context.
-
-Use v2 as a visual reference while keeping its separate page intact unless requested otherwise. The approved change adapts V1's appearance; it does not migrate V1 into v2's three-tab navigation.
+Maintains the same executive overview layout as the Dashboard tab for standalone sharing, with a **Full Case Study** link back to `./index.html`, floating header card, frozen finding banner + 4-KPI strip, and synced `lb_theme` preference.
 
 ## Reading and Detail
 
